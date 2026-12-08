@@ -1,0 +1,71 @@
+# Known answers for UPS, read by hand from the filed financial statements (EDGAR rendered
+# statement pages), NOT from companyfacts or the normalizer. USD millions as printed.
+# Expected ratios are written as numerator/denominator from these inputs; the test divides
+# at 34 significant digits. Read 2026-12-08 via web fetch; owner review pending.
+issuer: UPS
+as_of: "2026-11-30T00:00:00Z"
+reviewed_by: pending-owner
+sources:
+  q3_2026_10q:
+    accession: 0001628280-26-070246
+    balance_sheet: https://www.sec.gov/Archives/edgar/data/1090727/000162828026070246/R2.htm
+    income: https://www.sec.gov/Archives/edgar/data/1090727/000162828026070246/R4.htm
+    cash_flow: https://www.sec.gov/Archives/edgar/data/1090727/000162828026070246/R6.htm
+  fy2025_10k:
+    accession: 0001628280-26-008432
+    balance_sheet: https://www.sec.gov/Archives/edgar/data/1090727/000162828026008432/R3.htm
+    income: https://www.sec.gov/Archives/edgar/data/1090727/000162828026008432/R5.htm
+    cash_flow: https://www.sec.gov/Archives/edgar/data/1090727/000162828026008432/R7.htm
+periods:
+  - period_end: "2026-09-30"
+    label: Q3 FY2026
+    statement_values:  # row label -> {source, column, value}
+      cash: {row: Cash and cash equivalents, source: q3_2026_10q, column: "Sep. 30, 2026", value: 6837}
+      current_debt: {row: Current maturities of long-term debt and finance leases, source: q3_2026_10q, column: "Sep. 30, 2026", value: 957}
+      noncurrent_debt: {row: Long-Term Debt and Finance Leases, source: q3_2026_10q, column: "Sep. 30, 2026", value: 25121}
+      ebit_9m_2026: {row: Operating Profit, source: q3_2026_10q, column: 9M Sep. 30 2026, value: 3941}
+      ebit_9m_2025: {row: Operating Profit, source: q3_2026_10q, column: 9M Sep. 30 2025, value: 5292}
+      ebit_fy2025: {row: Operating Profit, source: fy2025_10k, column: FY 2025, value: 7867}
+      da_9m_2026: {row: Depreciation and amortization, source: q3_2026_10q, column: 9M Sep. 30 2026, value: 2930}
+      da_9m_2025: {row: Depreciation and amortization, source: q3_2026_10q, column: 9M Sep. 30 2025, value: 2774}
+      da_fy2025: {row: Depreciation and amortization, source: fy2025_10k, column: FY 2025, value: 3746}
+      interest_9m_2026: {row: Interest expense, source: q3_2026_10q, column: 9M Sep. 30 2026, value: 827}
+      interest_9m_2025: {row: Interest expense, source: q3_2026_10q, column: 9M Sep. 30 2025, value: 751}
+      interest_fy2025: {row: Interest expense, source: fy2025_10k, column: FY 2025, value: 1017}
+      cfo_9m_2026: {row: Net cash from operating activities, source: q3_2026_10q, column: 9M Sep. 30 2026, value: 5986}
+      cfo_9m_2025: {row: Net cash from operating activities, source: q3_2026_10q, column: 9M Sep. 30 2025, value: 5148}
+      cfo_fy2025: {row: Net cash from operating activities, source: fy2025_10k, column: FY 2025, value: 8450}
+      capex_9m_2026: {row: Capital expenditures (printed negative), source: q3_2026_10q, column: 9M Sep. 30 2026, value: 2221}
+      capex_9m_2025: {row: Capital expenditures (printed negative), source: q3_2026_10q, column: 9M Sep. 30 2025, value: 2969}
+      capex_fy2025: {row: Capital expenditures (printed negative), source: fy2025_10k, column: FY 2025, value: 3685}
+    # Hand arithmetic: debt 957+25121=26078; EBIT LTM 3941+7867-5292=6516;
+    # D&A LTM 2930+3746-2774=3902; EBITDA 10418; interest LTM 827+1017-751=1093;
+    # CFO LTM 5986+8450-5148=9288; capex LTM 2221+3685-2969=2937.
+    expected_inputs: {total_debt: 26078, cash: 6837, current_debt: 957, ebit_ltm: 6516, d_and_a_ltm: 3902, interest_expense_ltm: 1093, cfo_ltm: 9288, capex_ltm: 2937}
+    expected:
+      gross_leverage: [26078, 10418]
+      net_leverage: [19241, 10418]
+      interest_coverage: [6516, 1093]
+      liquidity_ratio: [6837, 957]
+      fcf_ltm: 6351
+      liquidity_surplus: 5880
+  - period_end: "2025-12-31"
+    label: FY2025
+    statement_values:
+      cash: {row: Cash and cash equivalents, source: fy2025_10k, column: "Dec. 31, 2025", value: 5887}
+      current_debt: {row: Current maturities of long-term debt and finance leases, source: fy2025_10k, column: "Dec. 31, 2025", value: 608}
+      noncurrent_debt: {row: Long-Term Debt and Finance Leases, source: fy2025_10k, column: "Dec. 31, 2025", value: 23519}
+      ebit: {row: Operating Profit, source: fy2025_10k, column: FY 2025, value: 7867}
+      da: {row: Depreciation and amortization, source: fy2025_10k, column: FY 2025, value: 3746}
+      interest: {row: Interest expense, source: fy2025_10k, column: FY 2025, value: 1017}
+      cfo: {row: Net cash from operating activities, source: fy2025_10k, column: FY 2025, value: 8450}
+      capex: {row: Capital expenditures (printed negative), source: fy2025_10k, column: FY 2025, value: 3685}
+    # debt 608+23519=24127; EBITDA 7867+3746=11613; net debt 24127-5887=18240.
+    expected_inputs: {total_debt: 24127, cash: 5887, current_debt: 608, ebit_ltm: 7867, d_and_a_ltm: 3746, interest_expense_ltm: 1017, cfo_ltm: 8450, capex_ltm: 3685}
+    expected:
+      gross_leverage: [24127, 11613]
+      net_leverage: [18240, 11613]
+      interest_coverage: [7867, 1017]
+      liquidity_ratio: [5887, 608]
+      fcf_ltm: 4765
+      liquidity_surplus: 5279

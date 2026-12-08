@@ -13,7 +13,7 @@ P0 = required flagship release; P1 = expansion after P0; P2 = optional. M0/M1 ar
 | ID | Priority | Requirement | Acceptance evidence |
 |---|---|---|---|
 | DATA-01 | P0 | Ingest SEC filings and XBRL for five issuers | Immutable raw artifacts, accession IDs, source hashes; retry does not duplicate |
-| DATA-02 | P0 | Normalize eight quarters of financial facts | Audited fixtures reconcile annual/YTD values and missing data |
+| DATA-02 | P0 | Normalize eight periods (native frequency, ADR-004) of financial facts | Audited fixtures reconcile annual/YTD values and missing data |
 | DATA-03 | P0 | Historical as-of queries | Future filing and revised macro vintage excluded in tests |
 | DATA-04 | P0 | Macro rates, curve and spreads | Units, dates, vintage and missing values retained |
 | DATA-05 | P0 | Synthetic portfolio and instrument master | 20 bonds, explicit synthetic flags, consistent valuation date |

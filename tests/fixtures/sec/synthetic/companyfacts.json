@@ -1,0 +1,21 @@
+{
+  "cik": 1,
+  "entityName": "Synthetic Quarterly Co (synthetic test data)",
+  "facts": {
+    "dei": {"EntityCommonStockSharesOutstanding": {"units": {"shares": [
+      {"end": "2025-04-20", "val": 1000, "accn": "0000000001-25-000010", "form": "10-Q", "filed": "2025-04-29"}
+    ]}}},
+    "us-gaap": {
+      "DebtCurrent": {"units": {"USD": [
+        {"end": "2024-12-31", "val": 100.5, "accn": "0000000001-25-000030", "fy": 2024, "fp": "FY", "form": "10-K", "filed": "2025-02-20"},
+        {"end": "2024-12-31", "val": 100.5, "accn": "0000000001-25-000030", "fy": 2024, "fp": "FY", "form": "10-K", "filed": "2025-02-20"},
+        {"end": "2024-12-31", "val": 100.5, "accn": "0000000001-25-000020", "fy": 2024, "fp": "FY", "form": "DEF 14A", "filed": "2025-03-15"},
+        {"end": "2025-03-31", "val": 110, "accn": "0000000001-25-000010", "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2025-04-29"},
+        {"end": "2025-03-31", "val": 111, "accn": "0000000001-25-999999", "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2025-04-30"}
+      ]}},
+      "OperatingIncomeLoss": {"units": {"USD": [
+        {"start": "2025-01-01", "end": "2025-03-31", "val": 0.1, "accn": "0000000001-25-000010", "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2025-04-29", "frame": "CY2025Q1"}
+      ]}}
+    }
+  }
+}

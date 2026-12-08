@@ -1,0 +1,6 @@
+# Vodafone overrides (verified against filed statements, 2026-12-08).
+# lease_basis: 20-F FY2025 (0001193125-25-136298) note 21 "Borrowings" (R30) states lease
+# liabilities are reported in borrowings; R121 lists lease liabilities 8,480m non-current and
+# 2,346m current at 31 March 2025 within total borrowings of 53,143m.
+lease_basis: all_leases
+items: {}

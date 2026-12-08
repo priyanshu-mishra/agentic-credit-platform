@@ -1,0 +1,51 @@
+# Canonical item -> ordered candidate concept sets. The first candidate whose concepts are ALL
+# present for the period wins; a multi-concept candidate is summed. `proxy: true` adds a
+# "proxy_concept" warning. Units must match the reporting currency. Missing => null, never 0.
+standard: us-gaap
+lease_basis: finance_leases_only # US GAAP: operating lease liabilities are not debt
+items:
+  total_debt:
+    period: instant
+    candidates:
+      - concepts: [DebtAndCapitalLeaseObligations]
+      - concepts: [DebtCurrent, LongTermDebtAndCapitalLeaseObligations]
+      - concepts: [LongTermDebtCurrent, LongTermDebtAndCapitalLeaseObligations]
+  current_debt:
+    period: instant
+    candidates:
+      - concepts: [DebtCurrent]
+      - concepts: [LongTermDebtCurrent]
+  cash:
+    period: instant
+    candidates:
+      - concepts: [CashAndCashEquivalentsAtCarryingValue]
+  ebit:
+    period: duration
+    candidates:
+      - concepts: [OperatingIncomeLoss]
+  d_and_a:
+    period: duration
+    candidates:
+      - concepts: [DepreciationDepletionAndAmortization]
+      - concepts: [DepreciationAndAmortization]
+  interest_expense:
+    period: duration
+    candidates:
+      - concepts: [InterestExpenseNonoperating]
+      - concepts: [InterestExpense]
+      - concepts: [InterestExpenseDebt]
+        proxy: true
+  cfo:
+    period: duration
+    candidates:
+      - concepts: [NetCashProvidedByUsedInOperatingActivities]
+  capex:
+    period: duration
+    sign: outflow_positive # reported as a positive payment
+    candidates:
+      - concepts: [PaymentsToAcquirePropertyPlantAndEquipment]
+  revenue:
+    period: duration
+    candidates:
+      - concepts: [Revenues]
+      - concepts: [RevenueFromContractWithCustomerExcludingAssessedTax]
