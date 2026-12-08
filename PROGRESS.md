@@ -106,6 +106,10 @@ Also: capex sign convention enforced; duplicate facts chosen deterministically.
 - `AEGIS_TEST_DATABASE_URL=...aegis_test uv run pytest -q`: **158 passed** (133 offline incl. known answers, 25 Postgres).
 - Real data: `aegis load`, `aegis metrics --issuer UPS|VOD --as-of 2026-11-30T00:00:00Z --save`, `aegis explain <id>`, as-of check at 2026-10-01: all as recorded above.
 
+### Repository and CI
+- Commit `6c2fb7f` on branch `m1-financial-kernel`, PR https://github.com/priyanshu-mishra/agentic-credit-platform/pull/1 (Auto-fix on).
+- CI run 48149145913: **success** (python: ruff, mypy, alembic on pgvector pg18, full pytest incl. Postgres and known-answer tests from committed raw data; web: lint, typecheck, build, Playwright).
+
 ### Known limitations / follow-ups
 - VOD companyfacts stops at data filed 2025-11-14 (SEC source gap); coverage reports it.
 - Reported EBITDA only; adjusted EBITDA (impairment add-backs) would be `credit-metrics/2`.
