@@ -342,7 +342,10 @@
     "priority": "M0",
     "requirement": "Decisions recorded",
     "acceptance": "ADR-001, ADR-002 and dependency license inventory written and reviewed",
-    "passed": false,
-    "evidence": []
+    "passed": true,
+    "evidence": [
+      "docs/adr/ADR-001-modular-monolith.md and ADR-002-frontend-runtime-boundary.md: owner confirmed text in chat 2026-12-08; status set to Accepted",
+      "docs/LICENSES.md generated from installed package metadata; independent Opus review completed with findings fixed"
+    ]
   }
 ]

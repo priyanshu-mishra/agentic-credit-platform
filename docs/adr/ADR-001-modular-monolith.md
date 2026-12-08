@@ -1,6 +1,6 @@
 # ADR-001: Modular monolith with a separate worker process
 
-Status: Proposed in the approved M0 plan, 2026-12-08; owner to confirm this text.
+Status: Accepted, 2026-12-08 (owner confirmed text).
 
 ## Context
 Aegis has two products (analyst Platform and execution Harness) sharing one financial kernel. Requirements stress reproducibility, immutable snapshots, durable approvals and auditability. It is a single-owner portfolio project with no measured scale requirement.

@@ -1,6 +1,6 @@
 # Progress
 
-## 2026-12-08: M0 foundation (verified locally and in CI; ADR sign-off pending)
+## 2026-12-08: M0 foundation (complete: all M0 acceptance items verified)
 
 ### Changes
 - Repo: `git init`, `.gitignore`, MIT `LICENSE`, README setup section. **No commits yet.**
@@ -31,8 +31,7 @@
 - Local Docker note: `~/.docker/config.json` still has `"credsStore": "desktop"` from an old Docker Desktop install, so pulls fail with `docker-credential-desktop not found`. The checks ran with a temporary empty `DOCKER_CONFIG` plus `DOCKER_HOST` pointing at Colima's socket. Owner fix (not applied): remove the `credsStore` line.
 
 ### Acceptance status
-Verified true: M0-01 through M0-08.
-Still false: **M0-09** (ADR texts await owner confirmation).
+Verified true: M0-01 through M0-09 (owner confirmed ADR-001/002 on 2026-12-08). All original P0/P1 entries remain false.
 
 ### Repository and CI
 - Commit `ab7aeba` pushed to the **private** repo https://github.com/priyanshu-mishra/agentic-credit-platform (renamed from Aegis at the owner's request; the product name inside the code is unchanged). Author is set repo-locally to the GitHub no-reply address.
@@ -50,4 +49,4 @@ M0-01 caveat: compose ran from the working tree, not from a git clone (no commit
 - Open owner decisions (before M3/M4/M6): LLM provider and budget, deployment target, data-redistribution policy for SEC/FRED, assistant-ui vs plain React spike, auth model for public deployment.
 
 ### Next task
-Owner reviews the ADRs (M0-09). Then M1 (financial kernel) only after owner approval.
+M1 (financial kernel: one issuer, raw fixture, canonical facts, as-of, leverage/FCF, evidence IDs) only after owner approval. Plan it in plan mode first.

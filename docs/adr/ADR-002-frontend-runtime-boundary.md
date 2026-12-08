@@ -1,6 +1,6 @@
 # ADR-002: Frontend/runtime boundary
 
-Status: Proposed in the approved M0 plan, 2026-12-08; owner to confirm this text.
+Status: Accepted, 2026-12-08 (owner confirmed text).
 
 ## Context
 The UI must show evidence, calculations, approvals and run progress, but must never compute financial numbers, hold model credentials, or execute model-generated code. UI.md proposes assistant-ui, but RESEARCH.md requires a selection spike first.
