@@ -2,10 +2,10 @@
 # statement pages), NOT from companyfacts or the normalizer. EUR millions as printed.
 # Exception: D&A is not printed on the face of the cash flow statement; d_and_a inputs are the
 # XBRL-tagged values (DepreciationAndAmortisationExpense / AdjustmentsForDepreciationAndAmortisationExpense)
-# and are NOT independently cross-checked. Read 2026-12-08; owner review pending.
+# and are NOT independently cross-checked. Read 2026-12-08; owner reviewed 2026-12-08.
 issuer: VOD
 as_of: "2026-11-30T00:00:00Z"
-reviewed_by: pending-owner
+reviewed_by: owner (2026-12-08)
 sources:
   fy2025_20f:
     accession: 0001193125-25-136298

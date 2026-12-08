@@ -51,7 +51,7 @@ M0-01 caveat: compose ran from the working tree, not from a git clone (no commit
 ### Next task
 M1 (financial kernel: one issuer, raw fixture, canonical facts, as-of, leverage/FCF, evidence IDs) only after owner approval. Plan it in plan mode first.
 
-## 2026-12-08: M1 financial kernel (in progress: code complete on synthetic data, real data pending)
+## 2026-12-08: M1 financial kernel (complete: all M1 acceptance items verified)
 
 ### Changes (uncommitted)
 - SEC source adapter (`data/sources/sec.py`), content-addressed raw store (`data/raw_store.py`) and `aegis ingest sec` (owner-run; needs `AEGIS_SEC_USER_AGENT` in `.env`).
@@ -98,8 +98,8 @@ An independent Opus reviewer (no shared context) found no temporal leakage in me
 Also: capex sign convention enforced; duplicate facts chosen deterministically.
 
 ### Acceptance status
-- True with evidence: M1-01, 02, 03, 04, 05, 07, 08.
-- False: **M1-06** (known answers pass, but owner review of fixtures pending), **M1-09** (ADR-003/004 await owner confirmation). DATA-01..03 and FIN-01 stay false (need the five-plus issuer universe).
+- True with evidence: **M1-01 through M1-09**. Owner reviewed the known-answer fixtures and confirmed ADR-003/004 on 2026-12-08 (VOD D&A caveat accepted).
+- DATA-01..03 and FIN-01 stay false (need the five-plus issuer universe).
 
 ### Commands and results (final, actual)
 - `uv run ruff check .`, `ruff format --check .`: clean. `uv run mypy src tests migrations` (strict): no issues, 68 files.
@@ -118,4 +118,4 @@ Also: capex sign convention enforced; duplicate facts chosen deterministically.
 - Starlette TestClient deprecation warning (httpx2) still open.
 
 ### Next task
-Owner: review known-answer fixtures (set `reviewed_by`) and confirm ADR-003/004 -> M1-06/M1-09. Then commit M1 (with permission) and plan M2 (DHL Group, Deutsche Telekom; more US issuers).
+Owner merges PR #1. Then plan M2 in plan mode: DHL Group and Deutsche Telekom (source decision: ESEF annual vs manual known answers), more US issuers toward the five-plus universe, Parquet only if measured need (ADR-003).

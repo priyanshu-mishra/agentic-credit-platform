@@ -1,6 +1,6 @@
 # ADR-004: Multi-jurisdiction issuer scope (US, UK, Germany)
 
-Status: Proposed, 2026-12-08 (owner widened scope during M1 planning; text awaits confirmation).
+Status: Accepted, 2026-12-08 (owner confirmed text).
 
 ## Context
 CONTEXT.md originally said "US-only" with five US issuers and eight quarters. The owner asked for UK and European, especially German, issuers. Research on 2026-12-08 found:

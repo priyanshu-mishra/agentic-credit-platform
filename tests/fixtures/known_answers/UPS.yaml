@@ -1,10 +1,10 @@
 # Known answers for UPS, read by hand from the filed financial statements (EDGAR rendered
 # statement pages), NOT from companyfacts or the normalizer. USD millions as printed.
 # Expected ratios are written as numerator/denominator from these inputs; the test divides
-# at 34 significant digits. Read 2026-12-08 via web fetch; owner review pending.
+# at 34 significant digits. Read 2026-12-08 via web fetch; owner reviewed 2026-12-08.
 issuer: UPS
 as_of: "2026-11-30T00:00:00Z"
-reviewed_by: pending-owner
+reviewed_by: owner (2026-12-08)
 sources:
   q3_2026_10q:
     accession: 0001628280-26-070246

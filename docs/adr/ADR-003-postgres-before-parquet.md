@@ -1,6 +1,6 @@
 # ADR-003: Postgres for normalized facts before Parquet/DuckDB
 
-Status: Proposed, 2026-12-08 (owner chose "Postgres now, Parquet in M2" during M1 planning; text awaits confirmation).
+Status: Accepted, 2026-12-08 (owner confirmed text).
 
 ## Context
 ARCHITECTURE.md places bulk normalized facts in Parquet read by DuckDB. M1 covers two issuers (UPS, Vodafone): a few tens of thousands of facts. The kernel needs immutability, content-addressed keys, joins from calculation to evidence to artifact, and a single migration owner (Alembic).

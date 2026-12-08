@@ -410,10 +410,12 @@
     "priority": "M1",
     "requirement": "Known-answer tests for UPS and VOD",
     "acceptance": "Expected inputs read from filing statements with locators; owner review recorded",
-    "passed": false,
+    "passed": true,
     "evidence": [
       "tests/fixtures/known_answers/{UPS,VOD}.yaml + tests/unit/test_known_answers.py: UPS FY2025 & Q3 FY2026, VOD FY2025 & H1 FY2026 - 24 metrics and 32 inputs match values read from filed statements; found and fixed UPS D&A mapping bug",
-      "NOT PASSED: fixtures are reviewed_by: pending-owner; VOD D&A is XBRL-tagged (not on statement face) and not independently cross-checked"
+      "Owner reviewed fixtures against cited statement pages 2026-12-08 (reviewed_by set)",
+      "Caveat accepted by owner: VOD D&A is XBRL-tagged (not on statement face) and not independently cross-checked",
+      "CI run 48149145913 green with known-answer tests on committed raw data"
     ]
   },
   {
@@ -444,10 +446,10 @@
     "priority": "M1",
     "requirement": "ADR-003/004 and doc updates",
     "acceptance": "ADRs written and confirmed by owner; CONTEXT/PRD/ROADMAP reflect multi-jurisdiction scope",
-    "passed": false,
+    "passed": true,
     "evidence": [
-      "ADR-003 and ADR-004 written (Status: Proposed); CONTEXT/PRD/ROADMAP scope lines updated",
-      "NOT PASSED: awaiting owner confirmation of ADR-003/004"
+      "ADR-003 (Postgres before Parquet) and ADR-004 (multi-jurisdiction scope): Status Accepted, owner confirmed 2026-12-08",
+      "docs/CONTEXT.md, PRD.md (DATA-02), ROADMAP.md (M2) updated to the multi-jurisdiction scope"
     ]
   }
 ]
