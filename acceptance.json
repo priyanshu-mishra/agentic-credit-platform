@@ -347,5 +347,109 @@
       "docs/adr/ADR-001-modular-monolith.md and ADR-002-frontend-runtime-boundary.md: owner confirmed text in chat 2026-12-08; status set to Accepted",
       "docs/LICENSES.md generated from installed package metadata; independent Opus review completed with findings fixed"
     ]
+  },
+  {
+    "id": "M1-01",
+    "priority": "M1",
+    "requirement": "Allowlisted SEC ingest CLI",
+    "acceptance": "Host allowlist, User-Agent required (fail closed), rate limit, bounded retries; tested offline with a mock transport",
+    "passed": true,
+    "evidence": [
+      "tests/unit/test_sec_client.py (httpx MockTransport): host allowlist, missing/invalid User-Agent refused before any request, 429/5xx retries bounded at 3 with capped backoff, rate spacing; test_ingest.py: CLI exits 2 without AEGIS_SEC_USER_AGENT and never builds a client",
+      "2026-12-08 owner ran `uv run aegis ingest sec --issuer UPS VOD`: 7 artifacts created; manifest checked to contain no User-Agent/personal data"
+    ]
+  },
+  {
+    "id": "M1-02",
+    "priority": "M1",
+    "requirement": "Raw UPS and VOD artifacts stored",
+    "acceptance": "Content-addressed gzip artifacts plus manifest; sha256 of each file verified by test",
+    "passed": true,
+    "evidence": [
+      "data/raw/sec/*.json.gz (7 files, ~420 KB) + data/raw/manifest.json; sha256 is of the uncompressed bytes as served",
+      "tests/unit/test_known_answers.py::test_raw_artifacts_match_manifest_hashes -> RawStore.verify_all passes (hash and byte size)"
+    ]
+  },
+  {
+    "id": "M1-03",
+    "priority": "M1",
+    "requirement": "Normalization and period derivation reconcile",
+    "acceptance": "Derived quarters/halves sum exactly to FY; LTM identities hold; forms filtered; missing acceptance rejected",
+    "passed": true,
+    "evidence": [
+      "tests/unit/test_periods.py: derived quarters sum exactly to FY; LTM identity mid-year and at FY end; discrete-sum fallback; March year-end halves (H2 = FY - H1); 52/53-week tolerance",
+      "tests/unit/test_normalize.py: form allowlist (DEF 14A dropped), acceptance_unknown rejected, exact duplicates, Decimal exactness",
+      "Real data: UPS 26,739 facts / 0 rejected; VOD 7,449 facts / 601 rejected acceptance_unknown (one 2018 20-F absent from SEC submissions)"
+    ]
+  },
+  {
+    "id": "M1-04",
+    "priority": "M1",
+    "requirement": "As-of correctness",
+    "acceptance": "Facts accepted after the cutoff are excluded; restatements respect the cutoff; same-instant conflicts fail closed; real check: UPS Q3 2026 absent at 2026-10-01",
+    "passed": true,
+    "evidence": [
+      "tests/unit/test_periods.py + test_review_regressions.py: future filing excluded until acceptance (1 s granularity), restatement respects cutoff, same-instant conflicts fail closed and block tolerance fallback, LTM refuses mixed restated/unrestated bases",
+      "Real data: UPS at 2026-10-01 newest period is Q2 FY2026; Q3 FY2026 appears only after 10-Q acceptance 2026-11-04T21:53:44Z",
+      "Independent Opus review: 60 cutoffs 2012-2026 on real UPS+VOD, all-facts vs pre-filtered facts give identical outputs, calculation ids and snapshots; coverage-count leak found and fixed"
+    ]
+  },
+  {
+    "id": "M1-05",
+    "priority": "M1",
+    "requirement": "Credit metrics with null semantics",
+    "acceptance": "Gross/net leverage, LTM FCF, interest coverage, liquidity ratio/surplus; missing or invalid inputs give null plus a warning, never zero",
+    "passed": true,
+    "evidence": [
+      "tests/unit/test_credit_metrics.py: six metrics hand-checked; missing input -> null + missing_input (not zero); nonpositive EBITDA/interest -> null + nonpositive_denominator; negative capex -> unexpected_sign; proxy and lease-basis warnings",
+      "Owner decision 2026-12-08: reported EBITDA (no impairment add-back), labelled in formula text and coverage notes"
+    ]
+  },
+  {
+    "id": "M1-06",
+    "priority": "M1",
+    "requirement": "Known-answer tests for UPS and VOD",
+    "acceptance": "Expected inputs read from filing statements with locators; owner review recorded",
+    "passed": true,
+    "evidence": [
+      "tests/fixtures/known_answers/{UPS,VOD}.yaml + tests/unit/test_known_answers.py: UPS FY2025 & Q3 FY2026, VOD FY2025 & H1 FY2026 - 24 metrics and 32 inputs match values read from filed statements; found and fixed UPS D&A mapping bug",
+      "Owner reviewed fixtures against cited statement pages 2026-12-08 (reviewed_by set)",
+      "Caveat accepted by owner: VOD D&A is XBRL-tagged (not on statement face) and not independently cross-checked",
+      "CI run 48149145913 green with known-answer tests on committed raw data"
+    ]
+  },
+  {
+    "id": "M1-07",
+    "priority": "M1",
+    "requirement": "Evidence drilldown",
+    "acceptance": "API and CLI: metric -> calculation -> evidence -> filing -> artifact hash",
+    "passed": true,
+    "evidence": [
+      "tests/integration/test_metrics_drilldown.py (Postgres): API metric -> /v1/calculations -> /v1/evidence -> artifact sha256 in manifest; 34-digit value exact through NUMERIC + JSON",
+      "Real data: `aegis explain` on UPS Q3 FY2026 gross leverage lists 7 facts with accession, acceptance time, JSON pointer, artifact sha256 and EDGAR index URL"
+    ]
+  },
+  {
+    "id": "M1-08",
+    "priority": "M1",
+    "requirement": "Immutability and idempotent reload",
+    "acceptance": "UPDATE/DELETE rejected by triggers; reloading inserts nothing",
+    "passed": true,
+    "evidence": [
+      "tests/integration/test_immutability.py: UPDATE/DELETE raise on source_artifact, filing, financial_fact, evidence, calculation",
+      "tests/integration/test_loader_idempotent.py: second load inserts 0 rows; test_metrics_drilldown.py: repeated metric requests identical",
+      "Calculation id now hashes the full record (review finding 1); regression test proves differing records never share an id"
+    ]
+  },
+  {
+    "id": "M1-09",
+    "priority": "M1",
+    "requirement": "ADR-003/004 and doc updates",
+    "acceptance": "ADRs written and confirmed by owner; CONTEXT/PRD/ROADMAP reflect multi-jurisdiction scope",
+    "passed": true,
+    "evidence": [
+      "ADR-003 (Postgres before Parquet) and ADR-004 (multi-jurisdiction scope): Status Accepted, owner confirmed 2026-12-08",
+      "docs/CONTEXT.md, PRD.md (DATA-02), ROADMAP.md (M2) updated to the multi-jurisdiction scope"
+    ]
   }
 ]

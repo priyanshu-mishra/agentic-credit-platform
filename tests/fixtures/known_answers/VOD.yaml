@@ -1,0 +1,69 @@
+# Known answers for Vodafone Group Plc, read by hand from the filed statements (EDGAR rendered
+# statement pages), NOT from companyfacts or the normalizer. EUR millions as printed.
+# Exception: D&A is not printed on the face of the cash flow statement; d_and_a inputs are the
+# XBRL-tagged values (DepreciationAndAmortisationExpense / AdjustmentsForDepreciationAndAmortisationExpense)
+# and are NOT independently cross-checked. Read 2026-12-08; owner reviewed 2026-12-08.
+issuer: VOD
+as_of: "2026-11-30T00:00:00Z"
+reviewed_by: owner (2026-12-08)
+sources:
+  fy2025_20f:
+    accession: 0001193125-25-136298
+    income: https://www.sec.gov/Archives/edgar/data/839923/000119312525136298/R2.htm
+    balance_sheet: https://www.sec.gov/Archives/edgar/data/839923/000119312525136298/R4.htm
+    cash_flow: https://www.sec.gov/Archives/edgar/data/839923/000119312525136298/R7.htm
+    borrowings_note: https://www.sec.gov/Archives/edgar/data/839923/000119312525136298/R121.htm
+  h1_fy2026_6k:
+    accession: 0001193125-25-281366
+    income: https://www.sec.gov/Archives/edgar/data/839923/000119312525281366/R2.htm
+    balance_sheet: https://www.sec.gov/Archives/edgar/data/839923/000119312525281366/R4.htm
+    cash_flow: https://www.sec.gov/Archives/edgar/data/839923/000119312525281366/R6.htm
+periods:
+  - period_end: "2025-09-30"
+    label: H1 FY2026
+    statement_values:
+      cash: {row: Cash and cash equivalents, source: h1_fy2026_6k, column: "Sep. 30, 2025", value: 7087}
+      current_debt: {row: Borrowings (current liabilities), source: h1_fy2026_6k, column: "Sep. 30, 2025", value: 7276}
+      noncurrent_debt: {row: Borrowings (non-current liabilities), source: h1_fy2026_6k, column: "Sep. 30, 2025", value: 44179}
+      ebit_h1_fy26: {row: Operating profit, source: h1_fy2026_6k, column: 6M Sep. 30 2025, value: 2162}
+      ebit_h1_fy25: {row: Operating profit, source: h1_fy2026_6k, column: 6M Sep. 30 2024, value: 2382}
+      ebit_fy25: {row: Operating (loss)/profit, source: fy2025_20f, column: FY Mar. 31 2025, value: -411}
+      finance_costs_h1_fy26: {row: Financing costs, source: h1_fy2026_6k, column: 6M Sep. 30 2025, value: 1134}
+      finance_costs_h1_fy25: {row: Financing costs, source: h1_fy2026_6k, column: 6M Sep. 30 2024, value: 843}
+      finance_costs_fy25: {row: Financing costs, source: fy2025_20f, column: FY Mar. 31 2025, value: 1931}
+      cfo_h1_fy26: {row: Inflow from operating activities, source: h1_fy2026_6k, column: 6M Sep. 30 2025, value: 5092}
+      cfo_h1_fy25: {row: Inflow from operating activities, source: h1_fy2026_6k, column: 6M Sep. 30 2024, value: 5644}
+      cfo_fy25: {row: Inflow from operating activities, source: fy2025_20f, column: FY Mar. 31 2025, value: 15373}
+      capex_h1_fy26: {row: Purchase of PP&E + purchase of intangible assets (printed negative), source: h1_fy2026_6k, column: 6M Sep. 30 2025, value: 3421}  # 2453 + 968
+      capex_h1_fy25: {row: Purchase of PP&E + purchase of intangible assets (printed negative), source: h1_fy2026_6k, column: 6M Sep. 30 2024, value: 3205}  # 2182 + 1023
+      capex_fy25: {row: Purchase of PP&E + purchase of intangible assets (printed negative), source: fy2025_20f, column: FY Mar. 31 2025, value: 6699}  # 4324 + 2375
+    # debt 44179+7276=51455; EBIT LTM 2162-411-2382=-631; D&A LTM (XBRL) 5960+10804-5238=11526;
+    # EBITDA 10895; interest LTM 1134+1931-843=2222; CFO LTM 5092+15373-5644=14821;
+    # capex LTM 3421+6699-3205=6915; net debt 51455-7087=44368.
+    expected_inputs: {total_debt: 51455, cash: 7087, current_debt: 7276, ebit_ltm: -631, d_and_a_ltm: 11526, interest_expense_ltm: 2222, cfo_ltm: 14821, capex_ltm: 6915}
+    expected:
+      gross_leverage: [51455, 10895]
+      net_leverage: [44368, 10895]
+      interest_coverage: [-631, 2222]
+      liquidity_ratio: [7087, 7276]
+      fcf_ltm: 7906
+      liquidity_surplus: -189
+  - period_end: "2025-03-31"
+    label: FY2025
+    statement_values:
+      cash: {row: Cash and cash equivalents, source: fy2025_20f, column: "Mar. 31, 2025", value: 11001}
+      current_debt: {row: Borrowings (current liabilities), source: fy2025_20f, column: "Mar. 31, 2025", value: 7047}
+      total_debt: {row: Borrowings (note 21 total, R121), source: fy2025_20f, column: "Mar. 31, 2025", value: 53143}
+      ebit: {row: Operating (loss)/profit, source: fy2025_20f, column: FY Mar. 31 2025, value: -411}
+      finance_costs: {row: Financing costs, source: fy2025_20f, column: FY Mar. 31 2025, value: 1931}
+      cfo: {row: Inflow from operating activities, source: fy2025_20f, column: FY Mar. 31 2025, value: 15373}
+      capex: {row: Purchase of PP&E + purchase of intangible assets, source: fy2025_20f, column: FY Mar. 31 2025, value: 6699}
+    # EBITDA -411+10804 (XBRL D&A) = 10393; net debt 53143-11001=42142.
+    expected_inputs: {total_debt: 53143, cash: 11001, current_debt: 7047, ebit_ltm: -411, d_and_a_ltm: 10804, interest_expense_ltm: 1931, cfo_ltm: 15373, capex_ltm: 6699}
+    expected:
+      gross_leverage: [53143, 10393]
+      net_leverage: [42142, 10393]
+      interest_coverage: [-411, 1931]
+      liquidity_ratio: [11001, 7047]
+      fcf_ltm: 8674
+      liquidity_surplus: 3954

@@ -50,3 +50,72 @@ M0-01 caveat: compose ran from the working tree, not from a git clone (no commit
 
 ### Next task
 M1 (financial kernel: one issuer, raw fixture, canonical facts, as-of, leverage/FCF, evidence IDs) only after owner approval. Plan it in plan mode first.
+
+## 2026-12-08: M1 financial kernel (complete: all M1 acceptance items verified)
+
+### Changes (uncommitted)
+- SEC source adapter (`data/sources/sec.py`), content-addressed raw store (`data/raw_store.py`) and `aegis ingest sec` (owner-run; needs `AEGIS_SEC_USER_AGENT` in `.env`).
+- Migration `0002_financial_kernel`: issuer, source_artifact, filing, financial_fact, evidence, snapshot, calculation; immutability triggers. Repository and idempotent loader (`aegis load`).
+- Normalizer (`data/normalize.py`), as-of selection, fiscal calendar, YTD/LTM derivation (`data/periods.py`), credit metrics `credit-metrics/1` (`analytics/credit.py`), pipeline (`analytics/pipeline.py`).
+- API: `GET /v1/issuers`, `/v1/issuers/{id}/metrics?as_of=`, `/v1/calculations/{id}`, `/v1/evidence/{id}`. CLI: `aegis {ingest,load,metrics,explain}`.
+- Configs: `configs/issuers.yaml` (UPS, VOD), concept mappings for us-gaap and ifrs-full.
+- ADR-003 (Postgres before Parquet) and ADR-004 (multi-jurisdiction scope): **Proposed**, awaiting owner confirmation. CONTEXT/PRD/ROADMAP scope lines updated.
+- acceptance.json: M1-01..M1-09 added, all false.
+
+### Commands and results (actual)
+- `uv run ruff check .`, `ruff format --check .`: clean. `uv run mypy src tests migrations` (strict): no issues, 66 files.
+- `AEGIS_TEST_DATABASE_URL=...aegis_test uv run pytest -q`: **140 passed** (115 offline, 25 Postgres), including the synthetic end-to-end drilldown.
+- Work split: Sonnet subagents wrote the SEC client/raw store/ingest (A), schema/repository/loader (B) and API routes (C); Opus wrote normalizer, periods, metrics, pipeline, CLI and the synthetic edge-case tests.
+
+### Blockers / next
+1. Owner: set `AEGIS_SEC_USER_AGENT="Name email@domain"` in `.env`, run `uv run aegis ingest sec --issuer UPS VOD`.
+2. Then: known-answer fixtures from filing statements (M1-06), `aegis load`, real as-of checks (UPS Q3 2026 absent at 2026-10-01; VOD coverage gap after 2025-11-14), Vodafone concept and lease-basis verification.
+3. Independent financial-correctness review, acceptance evidence, commit (with owner permission).
+
+### Real data (owner ran ingest 2026-12-08)
+- `aegis ingest sec --issuer UPS VOD`: 7 artifacts (UPS 3 submissions + companyfacts; VOD 2 + companyfacts), 420 KB gzipped. Manifest contains no User-Agent or personal data (checked).
+- `aegis load`: UPS 107 filings, 26,739 facts, 0 rejected. VOD 1,092 filings, 7,449 facts, 601 rejected `acceptance_unknown`: all from one 2018 20-F (0001104659-18-039071) absent from SEC submissions history, so it is excluded (fail closed).
+- As-of on real data: UPS at 2026-10-01 newest period is Q2 FY2026; Q3 FY2026 appears only after its 10-Q acceptance (2026-11-04T21:53:44Z).
+- `aegis explain` on UPS Q3 FY2026 gross leverage (2.7404x) traces 7 facts to accessions, acceptance times, JSON pointers and the artifact sha256; LTM hand-check matches.
+- VOD findings: FY2025 operating loss of EUR 411m (real, impairment-driven) gives negative interest coverage; `Borrowings` (EUR 53.1bn) is likely to include lease liabilities (EUR 10.8bn tagged separately); reported EBITDA = EBIT + D&A does not add back impairment, which is untagged since FY2023. Methodology decision pending with owner.
+
+### Owner decision and known answers (2026-12-08)
+- Owner chose **reported EBITDA** (EBIT + D&A as tagged, no impairment add-backs) for M1. Formula text says so, every metrics response carries a coverage note, and the formula text is now part of the calculation content ID. Adjusted EBITDA is a candidate for `credit-metrics/2`.
+- Known-answer fixtures `tests/fixtures/known_answers/{UPS,VOD}.yaml`: inputs read from the EDGAR rendered statement pages (URLs and row labels recorded); expected ratios are hand-written numerator/denominator pairs. `tests/unit/test_known_answers.py` runs the committed raw artifacts through the full pipeline offline. UPS FY2025 and Q3 FY2026, VOD FY2025 and H1 FY2026: **all 24 metrics and 32 inputs match**. `reviewed_by: pending-owner`.
+- **Bug found by the known answers and fixed:** for UPS, `DepreciationDepletionAndAmortization` holds a flat 2,300m that is not the cash-flow D&A line (2,930m / 2,774m, tagged `DepreciationAndAmortization`). Fixed with an issuer override in `configs/mappings/issuers/UPS.yaml`. UPS Q3 FY2026 gross leverage corrected from 2.74x to 2.50x. Synthetic tests could not have caught this.
+- **Vodafone lease basis verified:** 20-F note 21 states lease liabilities are reported within borrowings (8,480m + 2,346m at 31 March 2025). Override sets `lease_basis: all_leases`. Caveat: Vodafone does not print D&A on the face of its cash flow statement, so its D&A inputs are XBRL tag values and are not independently cross-checked.
+- Checks: ruff, format and strict mypy clean (67 files); `pytest -q` with the test DB: **144 passed**.
+
+### Independent review and fixes (2026-12-08)
+An independent Opus reviewer (no shared context) found no temporal leakage in metric values: 60 cutoffs on real UPS + VOD gave identical outputs with all facts vs pre-filtered facts. Confirmed findings, all fixed with regression tests in `tests/unit/test_review_regressions.py`:
+1. Calculation id omitted warnings/lease basis/mapping: id now hashes the full record; snapshot id adds formula version, mapping hash and submissions artifacts.
+2. Coverage counts leaked post-cutoff fact totals: now counts only facts available at the cutoff.
+3. An ambiguous exact fact silently fell back to a nearby fact within the 7-day tolerance: now blocks the lookup (`ambiguous_fact`).
+4. LTM could mix a recast prior-year comparative with an unrecast prior FY: derivations now fail closed (`inconsistent_basis`) unless all pieces were reported at or after the first observed recast. Real impact: VOD H1 FY2024 and H1 FY2023 LTM metrics are now null (prior-year comparatives re-presented in later 6-Ks); recent periods unaffected.
+5. February fiscal year ends broke in alternate years: fixed for 28/29.
+6. LTM additions ran at the caller's decimal precision: fixed at 34.
+7. Fallback concepts switched definitions between periods silently: now warned (`mixed_concepts`); IFRS `ShorttermBorrowings` removed (understates current debt).
+Also: capex sign convention enforced; duplicate facts chosen deterministically.
+
+### Acceptance status
+- True with evidence: **M1-01 through M1-09**. Owner reviewed the known-answer fixtures and confirmed ADR-003/004 on 2026-12-08 (VOD D&A caveat accepted).
+- DATA-01..03 and FIN-01 stay false (need the five-plus issuer universe).
+
+### Commands and results (final, actual)
+- `uv run ruff check .`, `ruff format --check .`: clean. `uv run mypy src tests migrations` (strict): no issues, 68 files.
+- `AEGIS_TEST_DATABASE_URL=...aegis_test uv run pytest -q`: **158 passed** (133 offline incl. known answers, 25 Postgres).
+- Real data: `aegis load`, `aegis metrics --issuer UPS|VOD --as-of 2026-11-30T00:00:00Z --save`, `aegis explain <id>`, as-of check at 2026-10-01: all as recorded above.
+
+### Repository and CI
+- Commit `6c2fb7f` on branch `m1-financial-kernel`, PR https://github.com/priyanshu-mishra/agentic-credit-platform/pull/1 (Auto-fix on).
+- CI run 48149145913: **success** (python: ruff, mypy, alembic on pgvector pg18, full pytest incl. Postgres and known-answer tests from committed raw data; web: lint, typecheck, build, Playwright).
+
+### Known limitations / follow-ups
+- VOD companyfacts stops at data filed 2025-11-14 (SEC source gap); coverage reports it.
+- Reported EBITDA only; adjusted EBITDA (impairment add-backs) would be `credit-metrics/2`.
+- Web UI for metrics not built (API only); OpenAPI-generated TS types per ADR-002 still to do.
+- SEC rate limit and retries are tested with mocks only; the single real ingest succeeded without retries.
+- Starlette TestClient deprecation warning (httpx2) still open.
+
+### Next task
+Owner merges PR #1. Then plan M2 in plan mode: DHL Group and Deutsche Telekom (source decision: ESEF annual vs manual known answers), more US issuers toward the five-plus universe, Parquet only if measured need (ADR-003).

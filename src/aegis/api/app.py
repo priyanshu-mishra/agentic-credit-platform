@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from aegis import __version__
-from aegis.api.routes import health
+from aegis.api.routes import calculations, evidence, health, issuers
 from aegis.config import Settings, get_settings
 from aegis.contracts.errors import ErrorResponse
 
@@ -76,4 +76,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     app.include_router(health.router)
+    app.include_router(issuers.router)
+    app.include_router(calculations.router)
+    app.include_router(evidence.router)
     return app

@@ -5,7 +5,7 @@ Proposed 8-12 weeks / 150-300+ hours, subject to owner availability and data com
 |---|---|---|
 | M0 foundation | uv/pnpm workspace, FastAPI health, Next.js shell, compose Postgres, migrations, fixture provider, CI, ADRs | clean setup, health and browser smoke tests, no keys needed |
 | M1 financial kernel | one issuer, raw fixture, canonical facts, as-of, leverage/FCF, evidence IDs, CLI/API | independent known-answer tests and source drilldown |
-| M2 data expansion | five issuers, eight quarters, FRED vintage, synthetic instruments, QuantLib | reconciliation and scenario invariants, data coverage report |
+| M2 data expansion | five-plus issuers incl. DHL Group and Deutsche Telekom (ADR-004), eight native periods, Parquet only if measured need (ADR-003), FRED vintage, synthetic instruments, QuantLib | reconciliation and scenario invariants, data coverage report |
 | M3 retrieval + baseline | section parser, lexical/dense, typed tools, single agent, initial 50 cases | retrieval experiment, baseline results and source-backed draft |
 | M4 durable runtime | LangGraph specialist graph, queue, checkpoint, event stream, budgets | parallel execution, restart/cancel/reconnect tests |
 | M5 verification | structured claims, independent checks, repair, approval, immutable publish | injection/stale approval/unsupported claim tests |

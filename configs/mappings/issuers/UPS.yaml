@@ -1,0 +1,10 @@
+# UPS overrides (verified against filed statements, 2026-12-08).
+# d_and_a: the cash-flow statement line "Depreciation and amortization" is tagged
+# DepreciationAndAmortization (10-Q 0001628280-26-070246, R6.htm: 9M 2026 = 2,930m,
+# 9M 2025 = 2,774m). DepreciationDepletionAndAmortization carries a different, flat 2,300m
+# figure in both periods and must not be used as the EBITDA add-back for UPS.
+items:
+  d_and_a:
+    period: duration
+    candidates:
+      - concepts: [DepreciationAndAmortization]

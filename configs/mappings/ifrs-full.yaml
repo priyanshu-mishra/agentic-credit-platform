@@ -1,0 +1,50 @@
+# See us-gaap.yaml for semantics. IFRS 16 brings most leases on balance sheet; whether an
+# issuer's borrowings include lease liabilities must be verified per issuer (override file).
+standard: ifrs-full
+lease_basis: unverified
+items:
+  total_debt:
+    period: instant
+    candidates:
+      - concepts: [Borrowings]
+      - concepts: [LongtermBorrowings, CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings]
+  current_debt:
+    period: instant
+    candidates:
+      - concepts: [CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings]
+      # ShorttermBorrowings deliberately omitted: it excludes the current portion of long-term
+      # borrowings, so it would understate current debt (review finding 2026-12-08).
+  cash:
+    period: instant
+    candidates:
+      - concepts: [CashAndCashEquivalents]
+  ebit:
+    period: duration
+    candidates:
+      - concepts: [ProfitLossFromOperatingActivities]
+  d_and_a:
+    period: duration
+    candidates:
+      - concepts: [DepreciationAndAmortisationExpense]
+      - concepts: [AdjustmentsForDepreciationAndAmortisationExpense]
+  interest_expense:
+    period: duration
+    candidates:
+      - concepts: [InterestExpense]
+      - concepts: [FinanceCosts]
+        proxy: true
+  cfo:
+    period: duration
+    candidates:
+      - concepts: [CashFlowsFromUsedInOperatingActivities]
+  capex:
+    period: duration
+    sign: outflow_positive
+    candidates:
+      - concepts:
+          - PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities
+          - PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities
+  revenue:
+    period: duration
+    candidates:
+      - concepts: [Revenue]

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "sha256": "fae9ab510b51d90a294d7a1e769c35012ef39127d87ecd36ed99ea60146dce1e",
+      "uri": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001090727.json",
+      "issuer_id": "UPS",
+      "kind": "sec_companyfacts",
+      "fetched_at": "2026-12-08T02:23:06.478286Z",
+      "media_type": "application/json",
+      "byte_size": 4058489,
+      "storage_key": "sec/fae9ab510b51d90a294d7a1e769c35012ef39127d87ecd36ed99ea60146dce1e.json.gz",
+      "license_note": "SEC EDGAR public filing content; free to access and reuse per SEC webmaster FAQ"
+    },
+    {
+      "sha256": "8583abd01af0dbb401f597d25c6fee8d7086daea3f93ad7ab514886cbff7a1b9",
+      "uri": "https://data.sec.gov/submissions/CIK0001090727-submissions-001.json",
+      "issuer_id": "UPS",
+      "kind": "sec_submissions",
+      "fetched_at": "2026-12-08T02:23:05.528393Z",
+      "media_type": "application/json",
+      "byte_size": 296245,
+      "storage_key": "sec/8583abd01af0dbb401f597d25c6fee8d7086daea3f93ad7ab514886cbff7a1b9.json.gz",
+      "license_note": "SEC EDGAR public filing content; free to access and reuse per SEC webmaster FAQ"
+    },
+    {
+      "sha256": "8376cd5dc2bccc3ff6d11ae02ba8cc4676305eafcb50093b3341d68eff3c1701",
+      "uri": "https://data.sec.gov/submissions/CIK0001090727-submissions-002.json",
+      "issuer_id": "UPS",
+      "kind": "sec_submissions",
+      "fetched_at": "2026-12-08T02:23:05.768036Z",
+      "media_type": "application/json",
+      "byte_size": 37958,
+      "storage_key": "sec/8376cd5dc2bccc3ff6d11ae02ba8cc4676305eafcb50093b3341d68eff3c1701.json.gz",
+      "license_note": "SEC EDGAR public filing content; free to access and reuse per SEC webmaster FAQ"
+    },
+    {
+      "sha256": "94abc9b57849624c84b220e35e42c6968a1a143447c51fa36a56f97c19811945",
+      "uri": "https://data.sec.gov/submissions/CIK0001090727.json",
+      "issuer_id": "UPS",
+      "kind": "sec_submissions",
+      "fetched_at": "2026-12-08T02:23:05.226436Z",
+      "media_type": "application/json",
+      "byte_size": 148810,
+      "storage_key": "sec/94abc9b57849624c84b220e35e42c6968a1a143447c51fa36a56f97c19811945.json.gz",
+      "license_note": "SEC EDGAR public filing content; free to access and reuse per SEC webmaster FAQ"
+    },
+    {
+      "sha256": "b2f8d1c7cd4d33c8a40db81f0864e6159b046dc034e3f150842de3dc5c350e26",
+      "uri": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000839923.json",
+      "issuer_id": "VOD",
+      "kind": "sec_companyfacts",
+      "fetched_at": "2026-12-08T02:23:07.675117Z",
+      "media_type": "application/json",
+      "byte_size": 1187182,
+      "storage_key": "sec/b2f8d1c7cd4d33c8a40db81f0864e6159b046dc034e3f150842de3dc5c350e26.json.gz",
+      "license_note": "SEC EDGAR public filing content; free to access and reuse per SEC webmaster FAQ"
+    },
+    {
+      "sha256": "5fee530547f18d2cd3e3743136ea972359a58342aebb64e1f2f50ea361db7c26",
+      "uri": "https://data.sec.gov/submissions/CIK0000839923-submissions-001.json",
+      "issuer_id": "VOD",
+      "kind": "sec_submissions",
+      "fetched_at": "2026-12-08T02:23:07.247418Z",
+      "media_type": "application/json",
+      "byte_size": 69324,
+      "storage_key": "sec/5fee530547f18d2cd3e3743136ea972359a58342aebb64e1f2f50ea361db7c26.json.gz",
+      "license_note": "SEC EDGAR public filing content; free to access and reuse per SEC webmaster FAQ"
+    },
+    {
+      "sha256": "384b4b11938ed9724b2542a1db4acf324cdd50061ff28a2309a1703df6aa874a",
+      "uri": "https://data.sec.gov/submissions/CIK0000839923.json",
+      "issuer_id": "VOD",
+      "kind": "sec_submissions",
+      "fetched_at": "2026-12-08T02:23:06.854331Z",
+      "media_type": "application/json",
+      "byte_size": 168199,
+      "storage_key": "sec/384b4b11938ed9724b2542a1db4acf324cdd50061ff28a2309a1703df6aa874a.json.gz",
+      "license_note": "SEC EDGAR public filing content; free to access and reuse per SEC webmaster FAQ"
+    }
+  ]
+}
