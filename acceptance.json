@@ -330,8 +330,12 @@
     "priority": "M0",
     "requirement": "CI green",
     "acceptance": "GitHub Actions CI (python+db, web+e2e) passes on first push",
-    "passed": false,
-    "evidence": []
+    "passed": true,
+    "evidence": [
+      "GitHub Actions run 47956325045 on commit ab7aeba (priyanshu-mishra/agentic-credit-platform, private): conclusion success",
+      "python job 39s: ruff clean, mypy 32 files no issues, alembic upgrade head on pgvector pg18 service, pytest 39 passed (37 unit + 2 db)",
+      "web job 81s: lint, typecheck, build, Playwright 3 passed"
+    ]
   },
   {
     "id": "M0-09",
