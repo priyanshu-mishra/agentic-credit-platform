@@ -1,0 +1,30 @@
+# Aegis local infrastructure (M0): PostgreSQL + pgvector only.
+# The API and web app run on the host via `uv run uvicorn ...` and `pnpm`
+# (see scripts/dev.sh). Containerised api/worker services come in a later milestone.
+services:
+  db:
+    # Pinned. Do NOT use :latest (it is PG19). pgvector extension is created in M3, not now.
+    image: pgvector/pgvector:0.8.7-pg18
+    environment:
+      POSTGRES_USER: aegis
+      POSTGRES_DB: aegis
+      # Local dev credential only, not a secret. Override with AEGIS_DB_PASSWORD.
+      POSTGRES_PASSWORD: ${AEGIS_DB_PASSWORD:-aegis_dev}
+    ports:
+      # Loopback only; never published on 0.0.0.0.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # PG18+ images changed the data layout: mount the parent /var/lib/postgresql,
+      # NOT /var/lib/postgresql/data (the image manages versioned subdirectories).
+      - aegis_pgdata:/var/lib/postgresql
+      # Creates aegis_test for destructive db tests (first start only).
+      - ./scripts/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis -d aegis"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  aegis_pgdata:

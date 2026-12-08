@@ -1,0 +1,12 @@
+# Compact project context
+Aegis = Agentic Credit & Portfolio Intelligence Platform. Owner: Priyanshu, MSc Financial Technology, targeting the Schroders Public Markets Agentic AI developer for Credit Portfolio Management role. Flagship project, not a classroom chatbot. The supplied job description calls for credit-team agents, workflow discovery, adjacent-team support, ad hoc queries and structuring team data; it states existing AI usage is significant. No internal architecture or data access is assumed. Do not publish the job description or imply affiliation.
+
+Two products share one financial kernel: Platform (analyst workbench) and Harness (durable execution, policy, verification, tracing, evaluation). Core thesis: deterministic tools calculate; agents plan, retrieve and explain; policy controls publication. Measure whether multi-agent specialization and verification justify incremental cost and latency against fair baselines.
+
+Initial universe: Verizon, AT&T, Comcast, UPS, FedEx; eight quarters; 20 synthetic USD fixed-rate bonds. Expand only after accounting normalization works. Ford/GM deferred due to finance subsidiaries. Real SEC filings and macro data; synthetic holdings and model-derived bond prices clearly labelled. US-only, read-only research; no trading or personalized recommendations. Historical as-of support, immutable snapshots, explicit missing data, source hashes and claim-level lineage are mandatory.
+
+Primary workflows: issuer credit memo, peer comparison, portfolio rate/spread stress, filing change review, ad hoc evidence-backed questions. Primary screens: research workspace, issuer explorer, portfolio risk, approval inbox, trace explorer, evaluation lab. Analyst sees evidence, calculation inputs, assumptions, warnings and approval status, not hidden model reasoning.
+
+Proposed stack: Python 3.12/uv, FastAPI, Pydantic, LangGraph, PostgreSQL/pgvector, Parquet/DuckDB, EdgarTools, QuantLib, FRED/ALFRED; Next.js/TypeScript/pnpm, shadcn, assistant-ui, ECharts; Inspect AI, pytest/Hypothesis, OpenTelemetry/Phoenix, Playwright. MCP and AG-UI adapters after stable local contracts. All versions subject to compatibility spike. No framework duplication. Modular monolith plus worker, not microservices.
+
+Success means a runnable reproducible demo, verified financial outputs, durable approvals, transparent limitations, held-out benchmark and public technical write-up. All targets are proposed, not achieved. Keep project context compact; detailed requirements live in separate docs.

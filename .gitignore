@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Node / Next
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+blob-report/
+
+# Env & secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Local tooling / OS
+.DS_Store
+.remember/
+graphify-out/
+.idea/
+.vscode/

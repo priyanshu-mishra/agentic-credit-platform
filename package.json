@@ -1,0 +1,13 @@
+{
+  "name": "aegis",
+  "private": true,
+  "packageManager": "pnpm@11.29.0",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "web:dev": "pnpm --filter @aegis/web dev",
+    "web:build": "pnpm --filter @aegis/web build",
+    "web:lint": "pnpm --filter @aegis/web lint",
+    "web:typecheck": "pnpm --filter @aegis/web typecheck",
+    "web:test:e2e": "pnpm --filter @aegis/web test:e2e"
+  }
+}

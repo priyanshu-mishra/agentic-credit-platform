@@ -1,0 +1,83 @@
+# No network model calls; fixture mode only. No secrets are used.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg18
+        env:
+          POSTGRES_USER: aegis
+          POSTGRES_DB: aegis_test
+          POSTGRES_PASSWORD: aegis_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aegis -d aegis_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      AEGIS_MODE: fixture
+      AEGIS_DATABASE_URL: postgresql+psycopg://aegis:aegis_ci@localhost:5432/aegis_test
+      AEGIS_TEST_DATABASE_URL: postgresql+psycopg://aegis:aegis_ci@localhost:5432/aegis_test
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src tests migrations
+      - run: uv run alembic upgrade head
+      - run: uv run pytest -q
+
+  web:
+    runs-on: ubuntu-latest
+    env:
+      AEGIS_MODE: fixture
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      # Playwright starts the API, so the Python env is needed here too.
+      - run: uv sync --frozen
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @aegis/web lint
+      - run: pnpm --filter @aegis/web typecheck
+      - run: pnpm --filter @aegis/web build
+      - run: pnpm --filter @aegis/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @aegis/web test:e2e
+        env:
+          CI: "true"
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          if-no-files-found: ignore

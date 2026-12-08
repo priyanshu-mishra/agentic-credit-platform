@@ -1,0 +1,344 @@
+[
+  {
+    "id": "DATA-01",
+    "priority": "P0",
+    "requirement": "Ingest SEC filings and XBRL for five issuers",
+    "acceptance": "Immutable raw artifacts, accession IDs, source hashes; retry does not duplicate",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "DATA-02",
+    "priority": "P0",
+    "requirement": "Normalize eight quarters of financial facts",
+    "acceptance": "Audited fixtures reconcile annual/YTD values and missing data",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "DATA-03",
+    "priority": "P0",
+    "requirement": "Historical as-of queries",
+    "acceptance": "Future filing and revised macro vintage excluded in tests",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "DATA-04",
+    "priority": "P0",
+    "requirement": "Macro rates, curve and spreads",
+    "acceptance": "Units, dates, vintage and missing values retained",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "DATA-05",
+    "priority": "P0",
+    "requirement": "Synthetic portfolio and instrument master",
+    "acceptance": "20 bonds, explicit synthetic flags, consistent valuation date",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "DATA-06",
+    "priority": "P1",
+    "requirement": "Incremental filing changes",
+    "acceptance": "New accession triggers diff, no silent overwrite",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "FIN-01",
+    "priority": "P0",
+    "requirement": "Leverage, coverage, FCF and liquidity",
+    "acceptance": "Known-answer fixtures and invalid denominator handling",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "FIN-02",
+    "priority": "P0",
+    "requirement": "Bond price, accrued interest, duration, DV01",
+    "acceptance": "Independent cash-flow reference and QuantLib cross-check",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "FIN-03",
+    "priority": "P0",
+    "requirement": "Portfolio exposure and rate/spread scenarios",
+    "acceptance": "Position P&L sums to portfolio; zero shock gives zero P&L",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "FIN-04",
+    "priority": "P0",
+    "requirement": "Issuer refinancing and EBITDA stress",
+    "acceptance": "Assumptions versioned; only affected debt reprices",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "RAG-01",
+    "priority": "P0",
+    "requirement": "Section-aware filing search",
+    "acceptance": "Evidence passages with accession and stable anchors",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "RAG-02",
+    "priority": "P0",
+    "requirement": "Hybrid retrieval and reranking experiment",
+    "acceptance": "Held-out Recall@K and latency compared with lexical/dense",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "RUN-01",
+    "priority": "P0",
+    "requirement": "Single-agent typed tool baseline",
+    "acceptance": "Same data/tools as multi-agent variant",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "RUN-02",
+    "priority": "P0",
+    "requirement": "Stateful specialist workflow",
+    "acceptance": "Parallel research, join, bounded repair, terminal states",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "RUN-03",
+    "priority": "P0",
+    "requirement": "Durable execution and cancellation",
+    "acceptance": "Restart test, no duplicate publication, cancellation visible",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "RUN-04",
+    "priority": "P0",
+    "requirement": "Typed research output",
+    "acceptance": "Claim IDs, evidence IDs, assumptions, warnings, coverage",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "SAFE-01",
+    "priority": "P0",
+    "requirement": "Verification and publication gate",
+    "acceptance": "Unsupported material claim blocks publication",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "SAFE-02",
+    "priority": "P0",
+    "requirement": "Authenticated approval of exact report revision",
+    "acceptance": "Changed report invalidates approval; duplicate request safe",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "SAFE-03",
+    "priority": "P0",
+    "requirement": "Tool policy and isolation",
+    "acceptance": "Injection, cross-user access and invalid arguments denied",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "UI-01",
+    "priority": "P0",
+    "requirement": "Research workspace with streamed progress",
+    "acceptance": "Browser test disconnect/reconnect, no duplicate events",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "UI-02",
+    "priority": "P0",
+    "requirement": "Issuer and portfolio workspaces",
+    "acceptance": "Charts/tables backed by same calculation IDs as report",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "UI-03",
+    "priority": "P0",
+    "requirement": "Evidence and approval panels",
+    "acceptance": "Click claim to inspect original evidence and assumptions",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "UI-04",
+    "priority": "P0",
+    "requirement": "Trace and evaluation workspaces",
+    "acceptance": "Actual run spans and scored cases, not mock metrics",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "EVAL-01",
+    "priority": "P0",
+    "requirement": "Versioned evaluation corpus",
+    "acceptance": "50+ cases, independent expected results, frozen split",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "EVAL-02",
+    "priority": "P0",
+    "requirement": "Compare architectures and retrieval",
+    "acceptance": "Paired tasks, repeat trials, uncertainty and cost",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "EVAL-03",
+    "priority": "P0",
+    "requirement": "Regression and fault injection",
+    "acceptance": "CI fixtures, policy tests, opt-in live evaluations",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "API-01",
+    "priority": "P1",
+    "requirement": "MCP read-only financial tools",
+    "acceptance": "Schema compatibility and permission tests",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "UI-05",
+    "priority": "P1",
+    "requirement": "AG-UI adapter",
+    "acceptance": "Contract and reconnection tests, no second state authority",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "OPS-01",
+    "priority": "P0",
+    "requirement": "Reproducible deployment",
+    "acceptance": "Clean checkout, lockfiles, migrations, fixture demo",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "OPS-02",
+    "priority": "P0",
+    "requirement": "Public documentation",
+    "acceptance": "Demo, methodology, limitations, attribution, measured results",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "M0-01",
+    "priority": "M0",
+    "requirement": "Clean setup from fresh clone",
+    "acceptance": "uv sync --frozen, pnpm install --frozen-lockfile, compose db healthy, alembic upgrade head succeed; setup time measured, not claimed",
+    "passed": true,
+    "evidence": [
+      "2026-12-08 Colima (docker 29.10.1): docker-compose up -d --wait db -> healthy in 32s incl. first image pull; PostgreSQL 18.7, port 127.0.0.1:5432 only; init script created aegis_test",
+      "uv run alembic upgrade head -> 0001_baseline (head)",
+      "Clean-checkout copy: CI=true AEGIS_TEST_DATABASE_URL=...aegis_test scripts/check.sh --e2e -> rc=0, 25s (warm caches): uv sync --frozen, pnpm install --frozen-lockfile, all checks",
+      "Caveat: compose was run from the working tree, not from a git clone (no commits yet)"
+    ]
+  },
+  {
+    "id": "M0-02",
+    "priority": "M0",
+    "requirement": "API liveness",
+    "acceptance": "GET /healthz returns 200 with mode=fixture, version, synthetic_data=true; no DB access",
+    "passed": true,
+    "evidence": [
+      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+      "pytest tests/unit/test_health.py::test_healthz_exact_body passed (exact JSON, mode=fixture, synthetic_data=true)",
+      "Playwright smoke starts real uvicorn and waits on GET /healthz; 3/3 browser tests passed"
+    ]
+  },
+  {
+    "id": "M0-03",
+    "priority": "M0",
+    "requirement": "API readiness fails closed",
+    "acceptance": "GET /readyz 200 when DB reachable and migrations at head; 503 typed error without credentials when DB down",
+    "passed": true,
+    "evidence": [
+      "pytest -m db: 2 passed (ready after upgrade; 503 'migrations not at head' after downgrade)",
+      "Live uvicorn: /readyz 200 {status:ready, database:ok, migrations:at_head}; db stopped -> 503 not_ready 'database unreachable' in <1s; alembic downgrade base -> 503 'migrations not at head'; upgrade -> 200",
+      "Server log contains no DB password (grep count 0)",
+      "tests/unit/test_readiness_bounds.py: silent loopback server -> 503 within budget"
+    ]
+  },
+  {
+    "id": "M0-04",
+    "priority": "M0",
+    "requirement": "UI shell shows mode",
+    "acceptance": "Next.js shell shows FIXTURE MODE and SYNTHETIC DATA text labels and live API status from server-side fetch",
+    "passed": true,
+    "evidence": [
+      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+      "Playwright: 'shell loads with fixture and synthetic labels' passed (FIXTURE MODE, SYNTHETIC DATA, API: ok from live /healthz)",
+      "Playwright: 'shell shows unreachable state without faking status' passed (MODE UNKNOWN, SYNTHETIC DATA (UNVERIFIED))"
+    ]
+  },
+  {
+    "id": "M0-05",
+    "priority": "M0",
+    "requirement": "Static checks and unit tests",
+    "acceptance": "ruff, ruff format, mypy --strict, pytest, eslint, tsc, next build all pass",
+    "passed": true,
+    "evidence": [
+      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+      "ruff check: All checks passed; ruff format --check clean; mypy strict src tests migrations: no issues in 32 files; pytest -m 'not db': 37 passed, 2 deselected",
+      "eslint (v9.39.5, no peer issues), tsc --noEmit, next build (16.5.1) clean"
+    ]
+  },
+  {
+    "id": "M0-06",
+    "priority": "M0",
+    "requirement": "Browser smoke test",
+    "acceptance": "Playwright smoke passes: labels visible, keyboard focus visible, no console errors, no non-localhost requests",
+    "passed": true,
+    "evidence": [
+      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+      "Playwright 1.65.2 chromium: 3 passed (3.3s); asserts no non-localhost requests, no console errors, visible keyboard focus, single h1"
+    ]
+  },
+  {
+    "id": "M0-07",
+    "priority": "M0",
+    "requirement": "No network or model calls in tests",
+    "acceptance": "Socket guard blocks non-loopback connections; guard test proves an outbound connection is rejected; fixture provider only",
+    "passed": true,
+    "evidence": [
+      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+      "tests/unit/test_network_guard.py: connect, create_connection, getaddrinfo, gethostbyname and UDP sendto to non-loopback all raise NetworkBlockedError",
+      "Known limitation documented in tests/conftest.py: native libpq/uvloop bypass the Python guard; db tests are restricted to loopback *_test databases",
+      "No model SDK installed; FixtureModelProvider raises on unrecorded requests (test_task_fallback_is_off_by_default)"
+    ]
+  },
+  {
+    "id": "M0-08",
+    "priority": "M0",
+    "requirement": "CI green",
+    "acceptance": "GitHub Actions CI (python+db, web+e2e) passes on first push",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "M0-09",
+    "priority": "M0",
+    "requirement": "Decisions recorded",
+    "acceptance": "ADR-001, ADR-002 and dependency license inventory written and reviewed",
+    "passed": false,
+    "evidence": []
+  }
+]
