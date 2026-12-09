@@ -6,24 +6,44 @@
     <title>Aegis v0.1.0 | Deterministic Credit Research &amp; Multi-Agent Workbench</title>
     <meta
       name="description"
-      content="Aegis pairs a filing-backed Python Decimal credit kernel with LangGraph multi-agent orchestration, 9-check deterministic verification, custom Document RAG, and portfolio stress repricing."
+      content="Can an AI multi-agent system write an institutional credit memo without inventing a single financial number? Aegis separates parallel LangGraph reasoning from deterministic Python Decimal arithmetic."
     />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("aegis-docs-theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href="#top">
         <span class="brand-mark">A</span>
-        <span>Aegis</span>
+        <span class="brand-name">Aegis</span>
         <span class="pill-version">v0.1.0</span>
       </a>
       <nav class="nav-links" aria-label="Documentation sections">
-        <a href="#architecture">5-Step Pipeline</a>
-        <a href="#tour">Platform Tour</a>
-        <a href="#status">Scope &amp; Status</a>
-        <a href="#api">API Reference</a>
-        <a href="#quickstart">Quickstart</a>
+        <a href="#overview">In 60 Seconds</a>
+        <a href="#architecture">Multi-Agent System</a>
+        <a href="#tour">Workspaces</a>
+        <a href="#status">Honest Status</a>
+        <a href="#api">API</a>
+        <a href="#quickstart">Run Locally</a>
         <a href="https://github.com/priyanshu-mishra/agentic-credit-platform" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button id="theme-toggle" type="button" class="theme-btn" aria-label="Toggle light and dark theme">
+          Light mode
+        </button>
       </nav>
     </header>
 
@@ -31,71 +51,159 @@
       <section class="hero">
         <canvas id="hero-canvas" aria-hidden="true"></canvas>
         <div class="hero-inner">
-          <div class="eyebrow">Deterministic Credit Research &amp; Multi-Agent Orchestration · v0.1.0</div>
-          <h1>Credit research that proves every number.</h1>
+          <div class="eyebrow">Multi-Agent Credit Research &amp; Deterministic Financial Kernel · v0.1.0</div>
+          <h1>Can an AI multi-agent system write a credit memo without inventing a single number?</h1>
           <p class="hero-lede">
-            Aegis pairs a point-in-time Python <code>Decimal</code> financial kernel (SEC EDGAR + ESEF XBRL) with
-            parallel LangGraph specialist agents on Gemini, a 9-check deterministic verifier, custom Document RAG,
-            and full-revaluation bond portfolio stress testing.
+            We built Aegis to separate parallel AI reasoning from deterministic Python <code>Decimal</code> arithmetic,
+            then wrapped it in a live full-stack workbench backed by real SEC EDGAR and ESEF filings, a 9-check
+            deterministic verifier, and an exact-revision SHA-256 human approval gate.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#quickstart">Run locally</a>
-            <a class="btn" href="#architecture">Explore 5-step pipeline</a>
+            <a class="btn btn-primary" href="#quickstart">Run it locally</a>
+            <a class="btn" href="#overview">Aegis in 60 seconds</a>
+            <a class="btn" href="#architecture">Multi-agent orchestration</a>
             <a class="btn" href="https://github.com/priyanshu-mishra/agentic-credit-platform" target="_blank" rel="noopener noreferrer">View repository</a>
-            <button id="motion-toggle" type="button" class="btn" style="margin-left:auto">Pause motion</button>
+            <button id="motion-toggle" type="button" class="btn btn-subtle">Pause motion</button>
           </div>
+
+          <div class="integrity-note" role="note" aria-label="Data and integrity note">
+            <span class="integrity-tag">Data &amp; Integrity Note</span>
+            <p>
+              Core credit metrics for <code>UPS</code>, <code>VOD</code>, and <code>CMCSA</code> come from real
+              <strong>SEC EDGAR</strong> and <strong>ESEF XBRL</strong> filings. The <code>/portfolio</code> engine uses an
+              explicitly labelled 12-bond <code>[SYNTHETIC PORTFOLIO]</code> book, <code>/rag</code> preloads 3
+              <code>[SYNTHETIC SAMPLE]</code> notes in memory, and <code>/harness</code> paired benchmarks are flagged
+              <code>PLACEHOLDER SIMULATION</code> until live paired graph runs are wired.
+            </p>
+          </div>
+
           <div class="kpi-strip">
-            <div class="kpi-cell"><div class="kpi-label">Kernel Arithmetic</div><div class="kpi-val mint">Python Decimal</div></div>
-            <div class="kpi-cell"><div class="kpi-label">Unit Tests</div><div class="kpi-val">301 passed</div></div>
-            <div class="kpi-cell"><div class="kpi-label">Playwright E2E</div><div class="kpi-val">10/10 passed</div></div>
-            <div class="kpi-cell"><div class="kpi-label">Model Failover</div><div class="kpi-val blue">Gemini 429 chain</div></div>
-            <div class="kpi-cell"><div class="kpi-label">Approval Gate</div><div class="kpi-val amber">SHA-256 rev_</div></div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Kernel Arithmetic</div>
+              <div class="kpi-val mint">Python Decimal</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Unit Tests</div>
+              <div class="kpi-val">305 unit tests</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Full Pytest + E2E</div>
+              <div class="kpi-val">364 + 10/10 E2E</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Gemini Resilience</div>
+              <div class="kpi-val blue">429/503 · 30s breaker</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Approval Gate</div>
+              <div class="kpi-val amber">SHA-256 rev_</div>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section id="overview" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / Plain-English Explainer</div>
+            <h2>Aegis in 60 seconds</h2>
+            <p class="section-sub">
+              You do not need a Wall Street background to understand the problem Aegis solves.
+            </p>
+          </div>
+        </div>
+        <div class="explainer-grid">
+          <article class="frame explainer-card">
+            <div class="eyebrow">1. The Domain</div>
+            <h3>What corporate credit research is</h3>
+            <p>
+              When a bank or fund lends to a company like UPS, Vodafone, or Comcast, analysts read audited filings
+              (10-K, 10-Q, 20-F) to judge whether the borrower can comfortably repay its debt. They compute ratios like
+              gross leverage and interest coverage, compare peers side by side, and write a credit memo for sign-off.
+            </p>
+          </article>
+          <article class="frame explainer-card">
+            <div class="eyebrow vermilion">2. The Failure Mode</div>
+            <h3>Why standard LLMs fail at it</h3>
+            <p>
+              Language models summarize prose well, but they approximate arithmetic, blend numbers from different
+              reporting dates, gloss over US-GAAP vs. IFRS accounting differences, and emit figures that an auditor
+              cannot trace back to an official regulatory filing.
+            </p>
+          </article>
+          <article class="frame explainer-card">
+            <div class="eyebrow mint">3. The Architecture</div>
+            <h3>How Aegis fixes it</h3>
+            <p>
+              Python <code>Decimal</code> computes every ratio from raw filings filtered strictly at <code>&lt;= as_of</code>
+              and stamps each number with a SHA-256 <code>calculation_id</code>. Parallel LangGraph agents draft the memo,
+              a 9-check deterministic verifier audits every claim, and a human signs off on the exact revision hash.
+            </p>
+          </article>
         </div>
       </section>
 
       <section id="architecture" class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">01 / Architecture Walkthrough</div>
-            <h2>Five deterministic stages from filing to sign-off</h2>
-            <p class="section-sub">Inspect each stage of the Aegis multi-agent orchestration and verification pipeline.</p>
+            <div class="eyebrow">02 / Multi-Agent Orchestration</div>
+            <h2>How the multi-agent system works</h2>
+            <p class="section-sub">
+              A durable LangGraph 5-stage state machine (<code>PostgresSaver</code>) executed by a leased worker and
+              streamed over resumable Server-Sent Events (<code>Last-Event-ID</code>). Every diagram below is marked
+              <code>ILLUSTRATIVE EXAMPLE</code>.
+            </p>
           </div>
         </div>
         <div class="tabs" role="tablist" aria-label="Architecture steps" id="arch-tabs">
           <button class="tab-btn" role="tab" aria-selected="true" data-step="0">01 · Filing Kernel</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-step="1">02 · Parallel Analysts</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-step="2">03 · Verifier &amp; Repair</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-step="2">03 · 9-Check Verifier &amp; Repair</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-step="3">04 · RAG &amp; Portfolio Stress</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-step="4">05 · Human Approval Gate</button>
         </div>
         <div class="arch-grid">
           <div class="frame" id="arch-copy"></div>
-          <div class="frame" id="arch-svg"></div>
+          <div class="frame svg-frame" id="arch-svg"></div>
+        </div>
+        <div class="frame failover-banner">
+          <div class="eyebrow blue">Gemini Harness · Rate-Limit Failover &amp; 30s Circuit Breaker</div>
+          <p>
+            By default, <code>AEGIS_MODEL_FAILOVER=off</code> fails closed so models are never swapped silently.
+            Setting <code>AEGIS_MODEL_FAILOVER=disclosed</code> enables opt-in fallback across
+            <code>AEGIS_GEMINI_FALLBACK_MODELS</code> on transient HTTP <code>429</code>/<code>503</code> errors with a
+            <strong>30-second per-model cooldown circuit breaker</strong>. Every span and SSE frame discloses the exact
+            answering model, and canonical SHA-256 request recording in <code>demo-flash-lite.json</code> enables
+            offline deterministic replay.
+          </p>
         </div>
       </section>
 
       <section id="tour" class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">02 / Live Workbench Tour</div>
+            <div class="eyebrow">03 / Platform Workspaces</div>
             <h2>Every surface built for Portfolio Managers &amp; Developers</h2>
+            <p class="section-sub">
+              Inspect live LangGraph DAG execution, swarm runs, deterministic portfolio stress, custom document RAG, and
+              SEC EDGAR issuer discovery. Press <code>Cmd+Shift+D</code> inside the app for raw SSE and hash telemetry.
+            </p>
           </div>
         </div>
         <div class="tabs" role="tablist" aria-label="Workbench views" id="tour-tabs">
           <button class="tab-btn" role="tab" aria-selected="true" data-img="assets/aegis-overview.png" data-cap="Overview · 5-Chapter 3D Particle Nebula &amp; Custom SVG Blueprints">Overview</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-live-run.png" data-cap="Live Run · Interactive Pan/Zoom LangGraph DAG, Node Inspector &amp; PM Peer Matrix">LangGraph DAG</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-harness.png" data-cap="Harness Studio · Split-Pane Parallel Batch Launcher &amp; Live SVG Topology Preview">Swarm Harness</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-benchmarks.png" data-cap="Benchmarks · Paired Single-Agent vs Multi-Agent ECharts Telemetry">Benchmarks</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-portfolio.png" data-cap="Portfolio Stress · Deterministic Python DV01, Duration &amp; Full-Revaluation Crisis P&amp;L">Portfolio Stress</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-rag.png" data-cap="Document RAG · 3-Agent Retrieval, Risk Extraction &amp; Chunk-Cited Synthesis">Document RAG</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-discovery.png" data-cap="SEC Discovery · Live SEC EDGAR Public Ticker/CIK Search &amp; On-Demand Ingest">SEC Discovery</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-benchmarks.png" data-cap="Benchmarks · Paired Single-Agent vs Multi-Agent Telemetry (PLACEHOLDER SIMULATION)">Benchmarks</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-portfolio.png" data-cap="Portfolio Stress · Deterministic Python DV01, Duration &amp; Full-Revaluation P&amp;L ([SYNTHETIC PORTFOLIO])">Portfolio Stress</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-rag.png" data-cap="Document RAG · 3-Agent Retrieval, Risk Extraction &amp; Chunk-Cited Synthesis ([SYNTHETIC SAMPLE])">Document RAG</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-img="assets/aegis-discovery.png" data-cap="SEC Discovery · Live SEC EDGAR Public Ticker/CIK Search &amp; On-Demand Preview">SEC Discovery</button>
         </div>
         <div class="frame">
           <img id="tour-img" src="./assets/aegis-overview.png" alt="Aegis Workbench Screenshot" />
           <div class="caption">
             <span id="tour-cap">Overview · 5-Chapter 3D Particle Nebula &amp; Custom SVG Blueprints</span>
-            <span>Ink &amp; Warm Bone · 1440×900</span>
+            <span>Workbench Capture · 1440×900</span>
           </div>
         </div>
       </section>
@@ -103,28 +211,34 @@
       <section id="status" class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">03 / Honest Engineering Scope</div>
-            <h2>What works today in v0.1.0, and what is still in progress</h2>
+            <div class="eyebrow">04 / Honest Engineering Scope</div>
+            <h2>Honest status: what works and what does not yet</h2>
+            <p class="section-sub">
+              Verified by <strong>305 Python unit tests</strong>, <strong>59 PostgreSQL integration tests</strong>
+              (<strong>364 total pytest cases</strong>), and <strong>10/10 Playwright E2E browser tests</strong>.
+            </p>
           </div>
         </div>
         <div class="status-grid">
           <div class="frame">
-            <div class="eyebrow mint">Working &amp; Verified</div>
+            <div class="eyebrow mint">Working &amp; Verified in v0.1.0</div>
             <ul class="status-list">
-              <li><strong>Deterministic Credit Kernel (M1):</strong> 8-period SEC/ESEF metrics for <code>UPS</code>, <code>VOD</code>, and <code>CMCSA</code> with exact <code>as-of</code> cutoffs and SEC filing drill-down.</li>
-              <li><strong>Durable Multi-Agent Runtime (M4/M5):</strong> LangGraph parallel analyst fan-out, PostgresSaver checkpoints, leased worker, SSE <code>Last-Event-ID</code> reconnect, and 9-check verifier + bounded repair.</li>
-              <li><strong>Gemini Harness with Opt-In Failover:</strong> Per-model RPM pacing, opt-in disclosed HTTP 429 failover (<code>AEGIS_MODEL_FAILOVER=off</code> by default), and offline fixture replay.</li>
-              <li><strong>Portfolio Risk &amp; Stress Engine:</strong> Deterministic Python <code>Decimal</code> DV01, modified duration, and full-revaluation rate/spread shocks with currency-separated USD and EUR totals.</li>
-              <li><strong>Document RAG, Benchmarks &amp; SEC Preview:</strong> 3-agent document Q&amp;A and covenant studio (<code>/rag</code>), placeholder-flagged paired benchmarks (<code>/harness</code>), and live SEC EDGAR directory search with preview fetch (<code>/issuers</code>).</li>
+              <li><strong>SEC / ESEF Credit Kernel:</strong> Complete 8/8 period point-in-time metrics for <code>UPS</code>, <code>VOD</code>, and <code>CMCSA</code> in Python <code>Decimal</code> with filing evidence drill-down.</li>
+              <li><strong>Durable Multi-Agent Runtime:</strong> LangGraph parallel analyst fan-out via <code>Send</code>, <code>PostgresSaver</code> checkpoints, leased worker with fencing, and resumable SSE (<code>Last-Event-ID</code>).</li>
+              <li><strong>9-Check Verifier &amp; Bounded Repair:</strong> Independent Python recomputation at <code>as_of</code>, cutoff and attribution checks, comparability disclosures, and up to 2 bounded repair cycles.</li>
+              <li><strong>Gemini Harness &amp; Circuit Breaker:</strong> Per-model RPM pacing, opt-in disclosed <code>429</code>/<code>503</code> failover with 30-second cooldown, and offline SHA-256 fixture replay.</li>
+              <li><strong>Exact-Revision Approval Gate:</strong> <code>POST /v1/runs/{id}/approvals</code> requires <code>Idempotency-Key</code> and exact <code>rev_&lt;sha256&gt;</code>; stale hashes fail closed with <code>409 Conflict</code>.</li>
+              <li><strong>Portfolio Stress &amp; Document RAG:</strong> Exact <code>Decimal</code> DV01/duration/shock P&amp;L (USD and EUR kept separate) and 3-agent chunk-cited RAG with honest fallback labels.</li>
             </ul>
           </div>
           <div class="frame">
-            <div class="eyebrow amber">Known Limitations &amp; Roadmap</div>
+            <div class="eyebrow amber">Known Limitations &amp; Not Yet Built</div>
             <ul class="status-list">
-              <li><strong>Issuer Mapping Gaps:</strong> <code>VZ</code> and <code>FDX</code> raw filings are ingested but currently yield 0/8 complete periods pending XBRL tag overrides; <code>ATT</code>, <code>DHL</code>, and <code>DTE</code> filings are not yet ingested.</li>
-              <li><strong>Synthetic Datasets Explicitly Labelled:</strong> <code>/portfolio</code> uses a 12-bond <code>[SYNTHETIC PORTFOLIO]</code> book and <code>/rag</code> preloads 3 <code>[SYNTHETIC SAMPLE]</code> notes in memory (pgvector persistence planned for M3/M8).</li>
-              <li><strong>Authentication &amp; Multi-Tenancy:</strong> Single-reviewer local mode (<code>reviewer="owner"</code>); RBAC and SSO are out of scope for v0.1.0.</li>
-              <li><strong>Cost Accounting &amp; Multi-Worker Locks:</strong> Model prices in <code>configs/models.yaml</code> remain <code>null</code> (reported as <code>cost unknown</code>) until verified; RPM pacing locks are per-process.</li>
+              <li><strong>Issuer XBRL Mapping Gaps:</strong> <code>VZ</code> and <code>FDX</code> are ingested but yield 0/8 complete periods pending XBRL tag mappings; <code>ATT</code>, <code>DHL</code>, and <code>DTE</code> filings are not yet ingested.</li>
+              <li><strong>Placeholder Benchmarks:</strong> Paired Single-Agent vs. Multi-Agent benchmarks on <code>/harness</code> are explicitly flagged <code>PLACEHOLDER SIMULATION</code> (<code>simulated=true</code>) until live paired runs are wired.</li>
+              <li><strong>Synthetic Portfolio &amp; In-Memory RAG:</strong> <code>/portfolio</code> uses a labelled 12-bond <code>[SYNTHETIC PORTFOLIO]</code> book and <code>/rag</code> preloads 3 <code>[SYNTHETIC SAMPLE]</code> notes in memory (<code>pgvector</code> persistence planned).</li>
+              <li><strong>SEC Discovery Preview Only:</strong> Live SEC EDGAR lookup on <code>/issuers</code> returns <code>status="previewed"</code> without persisting new issuers to PostgreSQL yet.</li>
+              <li><strong>Auth, Cost &amp; Locks:</strong> Single-reviewer local mode (<code>reviewer="owner"</code>, no RBAC/SSO); model prices in <code>configs/models.yaml</code> stay <code>null</code> (<code>cost unknown</code>); RPM locks are process-local.</li>
             </ul>
           </div>
         </div>
@@ -133,7 +247,7 @@
       <section id="api" class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">04 / Backend Surface</div>
+            <div class="eyebrow">05 / Backend Surface</div>
             <h2>REST &amp; SSE API Reference</h2>
           </div>
         </div>
@@ -158,26 +272,33 @@
       <section id="quickstart" class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">05 / Local Setup</div>
-            <h2>Boot Aegis in 60 seconds</h2>
+            <div class="eyebrow">06 / Local Setup</div>
+            <h2>Run it locally</h2>
+            <p class="section-sub">
+              Default <code>AEGIS_MODE=fixture</code> replays <code>data/model-fixtures/demo-flash-lite.json</code> with
+              zero API keys. Switch to <code>AEGIS_MODE=live</code> with <code>AEGIS_MODEL_FAILOVER=disclosed</code> for
+              live Gemini runs with 429/503 circuit-breaker failover.
+            </p>
           </div>
         </div>
         <div class="code-block">
           <button class="copy-btn" data-copy="cmd-setup">Copy</button>
-          <pre id="cmd-setup">cp .env.example .env
+          <pre id="cmd-setup"># 1. Bootstrap PostgreSQL 18, Python 3.12 (uv), and Next.js 16 (pnpm)
+cp .env.example .env
 docker compose up -d --wait db
 uv sync --frozen && uv run alembic upgrade head
 corepack pnpm install --frozen-lockfile
 
-# Terminal 1: FastAPI backend (use AEGIS_MODE=fixture for zero-key offline replay)
-AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite \
+# 2. Offline fixture mode (zero API keys, replays demo-flash-lite.json)
+uv run uvicorn aegis.api.app:create_app --factory --host 127.0.0.1 --port 8000
+uv run aegis worker
+corepack pnpm --filter @aegis/web dev
+
+# 3. Live Gemini mode (set AEGIS_GEMINI_API_KEY in .env; opt-in disclosed failover)
+AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite AEGIS_MODEL_FAILOVER=disclosed \
   uv run uvicorn aegis.api.app:create_app --factory --host 127.0.0.1 --port 8000
-
-# Terminal 2: Durable LangGraph multi-agent worker
-AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite uv run aegis worker
-
-# Terminal 3: Next.js institutional workbench (http://127.0.0.1:3000)
-corepack pnpm --filter @aegis/web dev</pre>
+AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite AEGIS_MODEL_FAILOVER=disclosed \
+  uv run aegis worker</pre>
         </div>
       </section>
     </main>

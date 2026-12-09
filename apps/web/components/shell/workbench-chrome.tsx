@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Nav } from "@/components/shell/nav";
 import { OnboardingGuide } from "@/components/shell/onboarding-guide";
 import { useDevMode } from "@/components/shell/dev-mode-provider";
+import { ThemeToggleButton } from "@/components/shell/theme-provider";
 import { cn } from "@/lib/utils";
 
 export type WorkbenchChromeProps = {
@@ -155,6 +156,7 @@ export function WorkbenchChrome(props: WorkbenchChromeProps) {
               >
                 Guide
               </button>
+              <ThemeToggleButton />
             </div>
           </header>
 
@@ -205,6 +207,7 @@ export function WorkbenchChrome(props: WorkbenchChromeProps) {
               >
                 Guide
               </button>
+              <ThemeToggleButton compact />
               <DevToggleButton />
               <span className="flex items-center gap-2 font-readout text-[11px] text-[#A8A69F]" data-testid="api-status">
                 <span

@@ -8,6 +8,7 @@ import {
   ChapterBlueprint,
   type BlueprintChapter,
 } from "@/components/landing/chapter-blueprints";
+import type { StageNudge } from "@/components/landing/network-stage";
 import { fmtTime } from "@/lib/format";
 import type { RunRecord, RunStatus } from "@/lib/types";
 
@@ -16,8 +17,16 @@ const NetworkStage = dynamic(
   { ssr: false },
 );
 
-const EASE_OUT: readonly [number, number, number, number] = [0.23, 1, 0.32, 1];
+const EASE_OUT: readonly [number, number, number, number] = [0.32, 0.72, 0, 1];
 const VIEWPORT_ONCE = { once: true, amount: 0.15 } as const;
+
+const STAGE_NUDGES: readonly StageNudge[] = [
+  { x: -0.45, y: 0.25, z: -0.3 },
+  { x: 0.55, y: -0.18, z: -0.45 },
+  { x: -0.5, y: -0.22, z: -0.5 },
+  { x: 0.48, y: 0.3, z: -0.25 },
+  { x: 0.0, y: 0.42, z: -0.4 },
+] as const;
 
 type ArchStep = {
   index: BlueprintChapter;
@@ -40,12 +49,12 @@ const ARCH_STEPS: readonly ArchStep[] = [
     num: "01",
     tabLabel: "Official Filings",
     eyebrow: "STAGE 01 · DATA & DATE BOUNDARY",
-    title: "Official company filings, locked to a single date.",
+    title: "Official company filings, locked to one cutoff date.",
     explanation:
-      "Every run starts with verified corporate reports from SEC EDGAR and European ESEF filings. Before any AI agent reads a line, Aegis locks the run to a point-in-time cutoff date so future earnings or later news can never leak into the analysis.",
+      "Every run starts with verified corporate reports from SEC EDGAR and European ESEF filings. Before any AI agent reads a single line, Aegis locks the run to a point-in-time cutoff date so later earnings or news can never leak into the review.",
     exampleLabel: "Concrete example",
     exampleText:
-      "If you ask Aegis to evaluate UPS as of December 31, 2025, any filing published in 2026 is blocked at the tool boundary before an agent ever sees it.",
+      "If you evaluate UPS as of December 31, 2025, any filing published in 2026 is physically blocked at the tool boundary before an agent ever sees it.",
     specA: { label: "Math engine", value: "Python Decimal" },
     specB: { label: "Source records", value: "SEC & ESEF filings" },
     blueprintCaption: "Illustrative example: temporal cutoff gate and Python Decimal kernel",
@@ -54,14 +63,14 @@ const ARCH_STEPS: readonly ArchStep[] = [
   {
     index: 1,
     num: "02",
-    tabLabel: "Parallel Analysts",
-    eyebrow: "STAGE 02 · CONCURRENT EXECUTION",
-    title: "Isolated AI analysts research each company at once.",
+    tabLabel: "Parallel Fan-Out",
+    eyebrow: "STAGE 02 · MULTI-AGENT ORCHESTRATION",
+    title: "A planner dispatches isolated AI analysts in parallel.",
     explanation:
-      "When you compare multiple companies, a planner dispatches one isolated analyst per company in parallel. Each analyst gathers revenue, debt, cash flow, and accounting notes using only allowlisted tools, then hands structured inputs to Python for ratio calculations.",
+      "Instead of cramming three companies into one prompt, a planner fans out one dedicated analyst per company at the same time. Each analyst gathers debt, cash flow, and accounting footnotes through allowlisted tools, then sends structured inputs to Python for exact ratio math.",
     exampleLabel: "Concrete example",
     exampleText:
-      "Comparing UPS, Vodafone, and Comcast runs three separate analyst branches simultaneously under one cutoff date, keeping US-GAAP and IFRS figures cleanly separated.",
+      "Comparing UPS, Vodafone, and Comcast launches three concurrent analyst branches under one cutoff date, keeping US-GAAP and IFRS figures cleanly separated.",
     specA: { label: "Orchestration", value: "LangGraph parallel fan-out" },
     specB: { label: "Tool access", value: "Strict allowlist only" },
     blueprintCaption: "Illustrative example: LangGraph parallel fan-out and policy gates",
@@ -71,13 +80,13 @@ const ARCH_STEPS: readonly ArchStep[] = [
     index: 2,
     num: "03",
     tabLabel: "9-Check Verifier",
-    eyebrow: "STAGE 03 · AUTOMATED AUDIT",
+    eyebrow: "STAGE 03 · DETERMINISTIC AUDIT",
     title: "Nine Python checks verify every number before review.",
     explanation:
-      "Before a draft memo ever reaches a human reader, nine deterministic Python checks recompute every cited ratio in exact Decimal arithmetic, verify accounting basis disclosures, and confirm that each claim points to a real filing excerpt.",
+      "Before a draft memo ever reaches a human reader, nine deterministic Python checks recompute every cited ratio in exact Decimal arithmetic, confirm accounting basis disclosures, and verify that each claim points to a real filing passage.",
     exampleLabel: "Concrete example",
     exampleText:
-      "If a draft omits a US-GAAP vs. IFRS note or mismatches a computed net-leverage ratio, Aegis triggers a bounded repair loop (max 2 tries) or fails closed rather than publishing an error.",
+      "If a draft omits a US-GAAP vs. IFRS note or mismatches a computed net-leverage ratio, Aegis runs a bounded repair loop (max 2 tries) or fails closed instead of publishing an error.",
     specA: { label: "Verification", value: "9 deterministic checks" },
     specB: { label: "Repair policy", value: "Bounded max 2, fail closed" },
     blueprintCaption: "Illustrative example: 9-check deterministic verifier and repair loop",
@@ -86,14 +95,14 @@ const ARCH_STEPS: readonly ArchStep[] = [
   {
     index: 3,
     num: "04",
-    tabLabel: "Credit Studios",
-    eyebrow: "STAGE 04 · SPECIALIZED WORKSPACES",
+    tabLabel: "Credit Workspaces",
+    eyebrow: "STAGE 04 · SPECIALIZED DESKS",
     title: "Covenant extraction, stress testing, and EDGAR in one desk.",
     explanation:
-      "Beyond peer memos, Aegis includes focused tools for day-to-day credit work. Upload credit agreements for paragraph-cited covenant extraction, stress-test bond portfolios with USD and EUR books kept strictly separate, or search live SEC filings directly.",
+      "Beyond peer memos, Aegis offers focused desks for daily credit work. Upload credit agreements for paragraph-cited covenant extraction, stress-test bond books with USD and EUR totals kept separate, or query live SEC filings directly.",
     exampleLabel: "Concrete example",
     exampleText:
-      "Upload a bond indenture to Document RAG to pull change-of-control clauses with exact paragraph links, then simulate a +100 bps rate shock in Portfolio Stress.",
+      "Upload a bond indenture to Document RAG to pull change-of-control clauses with exact paragraph links, then model a +100 bps rate shock in Portfolio Stress.",
     specA: { label: "Document RAG", value: "Paragraph-level citations" },
     specB: { label: "Stress engine", value: "Separate USD & EUR totals" },
     blueprintCaption: "Illustrative example: Document RAG pipeline and concurrent harness",
@@ -106,10 +115,10 @@ const ARCH_STEPS: readonly ArchStep[] = [
     eyebrow: "STAGE 05 · IMMUTABLE APPROVAL",
     title: "Nothing publishes without exact-revision human sign-off.",
     explanation:
-      "Verified memos wait in the approval queue sealed with a SHA-256 revision hash. A portfolio manager inspects every calculation, formula input, and filing span before approving. If the draft changes mid-review, publication stops with a 409 Conflict.",
+      "Verified memos wait in the approval queue sealed with a SHA-256 revision hash. A portfolio manager inspects every calculation, formula input, and filing span before signing off. If the draft changes mid-review, publication stops with a 409 Conflict.",
     exampleLabel: "Concrete example",
     exampleText:
-      "Every published credit memo records who approved it, when they approved it, and the exact cryptographic hash of the document they inspected.",
+      "Every published credit memo records who approved it, when they approved it, and the exact cryptographic hash of the document they reviewed.",
     specA: { label: "Revision seal", value: "SHA-256 content hash" },
     specB: { label: "Stale draft guard", value: "409 Conflict fail-closed" },
     blueprintCaption: "Illustrative example: exact-revision SHA-256 human approval gate",
@@ -133,28 +142,28 @@ const WORKSPACE_CARDS: readonly WorkspaceCardSpec[] = [
     num: "01",
     title: "Research Workbench",
     href: "/research",
-    ctaLabel: "Open Workbench",
+    ctaLabel: "Launch Workbench",
     accentColor: "#2DD4BF",
     description:
-      "Compare companies side-by-side and watch parallel AI analysts build a verified credit memo in real time.",
+      "Compare companies side by side and watch parallel AI analysts build a Python-verified credit memo in real time.",
   },
   {
     num: "02",
     title: "Multi-Agent Harness",
     href: "/harness",
     ctaLabel: "Open Harness",
-    accentColor: "#6C9CFF",
+    accentColor: "#38BDF8",
     description:
-      "Launch parallel batches of research runs and compare multi-agent vs. single-agent evaluation benchmarks.",
+      "Dispatch concurrent batches of research runs and benchmark multi-agent teams against single-agent baselines.",
   },
   {
     num: "03",
     title: "Document RAG Studio",
     href: "/rag",
     ctaLabel: "Open RAG Studio",
-    accentColor: "#6C9CFF",
+    accentColor: "#38BDF8",
     description:
-      "Upload credit agreements, memos, or transcripts and extract covenant risks with exact paragraph citations.",
+      "Upload credit agreements, memos, or call transcripts and extract covenant risks with exact paragraph citations.",
   },
   {
     num: "04",
@@ -163,16 +172,16 @@ const WORKSPACE_CARDS: readonly WorkspaceCardSpec[] = [
     ctaLabel: "Open Stress Desk",
     accentColor: "#2DD4BF",
     description:
-      "Simulate interest-rate and credit-spread shocks on a bond book with USD and EUR totals kept separate.",
+      "Simulate interest-rate and credit-spread shocks across a bond book with USD and EUR totals kept strictly separate.",
   },
   {
     num: "05",
     title: "Issuers & SEC Discovery",
     href: "/issuers",
     ctaLabel: "Explore Companies",
-    accentColor: "#F5F2EB",
+    accentColor: "#EDEAE3",
     description:
-      "Inspect 8 covered companies with historical ratios, or search live SEC EDGAR filings for any public US company.",
+      "Inspect 8 covered companies with historical credit ratios, or search live SEC EDGAR filings for any US public company.",
   },
   {
     num: "06",
@@ -183,22 +192,26 @@ const WORKSPACE_CARDS: readonly WorkspaceCardSpec[] = [
     secondaryLabel: "Run Traces",
     accentColor: "#F59E0B",
     description:
-      "Audit every agent step, verify exact SHA-256 report hashes, and approve memos before publication.",
+      "Audit every agent step, verify exact SHA-256 report hashes, and approve verified memos before publication.",
   },
 ] as const;
 
+const PARALLEL_ANALYSTS = [
+  { ticker: "UPS", role: "US-GAAP", accent: "#38BDF8" },
+  { ticker: "VOD", role: "IFRS", accent: "#34D399" },
+  { ticker: "CMCSA", role: "US-GAAP", accent: "#F59E0B" },
+] as const;
+
 const HERO_DISPLAY_STYLE: CSSProperties = {
-  fontSize: "clamp(34px, 5vw, 64px)",
-  lineHeight: 1.04,
+  fontSize: "clamp(34px, 5.2vw, 66px)",
+  lineHeight: 1.03,
   letterSpacing: "-0.03em",
-  fontVariationSettings: '"wdth" 114',
 };
 
 const SECTION_HEADING_STYLE: CSSProperties = {
   fontSize: "clamp(26px, 3.2vw, 42px)",
   lineHeight: 1.08,
   letterSpacing: "-0.025em",
-  fontVariationSettings: '"wdth" 112',
 };
 
 function statusDotClass(status: RunStatus): string {
@@ -212,7 +225,7 @@ function statusDotClass(status: RunStatus): string {
       return "bg-[#F87171]";
     case "running":
     case "queued":
-      return "bg-[#6C9CFF]";
+      return "bg-[#38BDF8]";
     default:
       return "bg-[#8B929C]";
   }
@@ -237,10 +250,10 @@ export function LandingExperience({
   apiOnline: boolean;
 }) {
   const progressRef = useRef(0);
+  const stageNudgeRef = useRef<StageNudge>({ x: 0, y: 0, z: 0 });
   const [selectedStep, setSelectedStep] = useState<BlueprintChapter>(0);
   const { scrollYProgress } = useScroll();
 
-  // Drive the fixed 3D nebula camera smoothly from continuous page scroll
   useEffect(() => {
     const syncScroll = () => {
       const maxScroll = Math.max(
@@ -260,6 +273,12 @@ export function LandingExperience({
     };
   }, []);
 
+  const handleSelectStep = (stepIndex: BlueprintChapter) => {
+    setSelectedStep(stepIndex);
+    const nudge = STAGE_NUDGES[stepIndex];
+    stageNudgeRef.current = { x: nudge.x, y: nudge.y, z: nudge.z };
+  };
+
   const totalCount = apiOnline ? runs.length : null;
   const publishedCount = apiOnline
     ? runs.filter((r) => r.status === "published").length
@@ -274,28 +293,18 @@ export function LandingExperience({
     <MotionConfig reducedMotion="user">
       <div
         data-testid="landing-product-stage"
-        className="relative min-h-screen w-full overflow-x-clip bg-[#06080C] pb-16 pt-14 text-[#F5F2EB]"
+        className="relative min-h-screen w-full overflow-x-clip bg-[#050608] pb-16 pt-14 text-[#EDEAE3]"
       >
-        {/* Fixed 3D Morphing Particle Nebula Backdrop */}
-        <NetworkStage progressRef={progressRef} />
-
-        {/* Subtle radial + vertical readability vignette over the 3D nebula */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[1]"
-          style={{
-            background:
-              "radial-gradient(ellipse 88% 74% at 50% 40%, rgba(6,8,12,0.52) 0%, rgba(6,8,12,0.88) 100%), linear-gradient(180deg, rgba(6,8,12,0.38) 0%, rgba(6,8,12,0.22) 35%, rgba(6,8,12,0.72) 100%)",
-          }}
-        />
+        {/* Fixed 3D Morphing Particle Nebula Backdrop (handles theme-reactive vignette) */}
+        <NetworkStage progressRef={progressRef} stageNudgeRef={stageNudgeRef} />
 
         {/* Continuous Scroll Progress Hairline under the fixed 52px navbar */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed left-0 right-0 top-[52px] z-20 h-[2px] bg-[rgba(237,234,227,0.1)]"
+          className="pointer-events-none fixed left-0 right-0 top-[52px] z-20 h-[2px] bg-[rgba(237,234,227,0.12)]"
         >
           <motion.div
-            className="h-full w-full origin-left bg-gradient-to-r from-[#2DD4BF] via-[#5EEAD4] to-[#F5F2EB]"
+            className="h-full w-full origin-left bg-gradient-to-r from-[#2DD4BF] via-[#38BDF8] to-[#EDEAE3]"
             style={{ scaleX: scrollYProgress }}
           />
         </div>
@@ -308,118 +317,237 @@ export function LandingExperience({
           <section
             aria-labelledby="landing-hero-heading"
             data-testid="landing-hero"
-            className="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-between py-10 text-center sm:py-14"
+            className="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-between py-8 text-center sm:py-12"
           >
-            <div className="my-auto flex w-full max-w-[920px] flex-col items-center">
-              {/* Top Status Pill */}
+            <div className="my-auto flex w-full max-w-[980px] flex-col items-center">
+              {/* Top Eyebrow Pill */}
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.28, ease: EASE_OUT }}
-                className="inline-flex max-w-full items-center gap-2 rounded-[2px] border border-[rgba(237,234,227,0.18)] bg-[#06080C]/88 px-3.5 py-1.5 backdrop-blur-xl"
+                transition={{ duration: 0.22, ease: EASE_OUT }}
+                className="inline-flex max-w-full items-center gap-2 rounded-[2px] border border-[rgba(237,234,227,0.18)] bg-[#050608]/88 px-3.5 py-1.5 backdrop-blur-xl"
               >
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2DD4BF] shadow-[0_0_8px_rgba(45,212,191,0.8)]"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2DD4BF] shadow-[0_0_8px_rgba(45,212,191,0.85)]"
                 />
-                <span className="truncate font-mono text-[10px] uppercase tracking-[0.16em] text-[#E2DFD7] sm:text-[11px]">
-                  AEGIS v0.1.0 · MULTI-AGENT CREDIT RESEARCH PLATFORM
+                <span className="truncate font-mono text-[10px] uppercase tracking-[0.16em] text-[#EDEAE3] sm:text-[11px]">
+                  AEGIS v0.1.0 · MULTI-AGENT CREDIT INTELLIGENCE
                 </span>
               </motion.div>
 
-              {/* Central Display Headline (h2; navbar holds sole h1) */}
+              {/* Editorial Display Headline (h2; navbar holds sole h1) */}
               <motion.h2
                 id="landing-hero-heading"
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.34, delay: 0.05, ease: EASE_OUT }}
-                className="font-display mt-6 max-w-[19ch] break-words font-semibold text-[#F5F2EB]"
+                transition={{ duration: 0.24, delay: 0.04, ease: EASE_OUT }}
+                className="font-display mt-5 max-w-[20ch] break-words font-semibold text-[#EDEAE3]"
                 style={HERO_DISPLAY_STYLE}
               >
-                Analyze company debt with AI speed and Python certainty.
+                One question.{" "}
+                <em className="font-normal italic text-[#2DD4BF]">Parallel</em> AI analysts. Zero
+                invented math.
               </motion.h2>
 
               {/* Plain-English 2-Sentence Explanation */}
               <motion.p
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.34, delay: 0.1, ease: EASE_OUT }}
-                className="mt-5 max-w-[66ch] text-[15px] leading-[1.7] text-[#E2DFD7] sm:text-[17px]"
+                transition={{ duration: 0.24, delay: 0.08, ease: EASE_OUT }}
+                className="mt-4 max-w-[66ch] text-[15px] leading-[1.68] text-[#D8D5CD] sm:text-[17px]"
               >
-                Aegis is a research platform for evaluating corporate debt and financial health.
-                Parallel AI agents read official company filings while a deterministic Python
-                engine performs every calculation, so numbers are never guessed and every figure
-                links back to its exact source.
+                Aegis is a multi-agent research platform for analyzing company debt and financial
+                health. Instead of relying on one chatbot, Aegis dispatches specialized AI agents
+                in parallel over official SEC and ESEF filings while a deterministic Python engine
+                handles every calculation.
               </motion.p>
 
               {/* Primary & Secondary CTAs */}
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.32, delay: 0.15, ease: EASE_OUT }}
-                className="mt-8 flex flex-wrap items-center justify-center gap-3"
+                transition={{ duration: 0.24, delay: 0.12, ease: EASE_OUT }}
+                className="mt-7 flex flex-wrap items-center justify-center gap-3"
               >
                 <Link
                   href="/research"
-                  className="inline-flex items-center justify-center rounded-[2px] border border-[#F5F2EB] bg-[#F5F2EB] px-5 py-2.5 text-[14px] font-medium text-[#06080C] transition-[transform,background-color] duration-150 hover:bg-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080C] active:scale-[0.98]"
+                  className="inline-flex items-center justify-center rounded-[2px] border border-[#EDEAE3] bg-[#EDEAE3] px-5 py-2.5 text-[14px] font-medium text-[#050608] transition-[transform,background-color] duration-150 hover:bg-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608] active:scale-[0.98]"
                 >
-                  Open Research Workbench
+                  Launch Research Run
+                </Link>
+                <Link
+                  href="/harness"
+                  className="inline-flex items-center justify-center rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#050608]/88 px-4 py-2.5 text-[14px] font-medium text-[#EDEAE3] backdrop-blur-xl transition-[transform,border-color,background-color] duration-150 hover:border-[#2DD4BF]/60 hover:bg-[#111317] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608] active:scale-[0.98]"
+                >
+                  Open Multi-Agent Harness
                 </Link>
                 <Link
                   href="/issuers"
-                  className="inline-flex items-center justify-center rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#06080C]/90 px-4 py-2.5 text-[14px] font-medium text-[#F5F2EB] backdrop-blur-xl transition-[transform,border-color,background-color] duration-150 hover:border-[#F5F2EB]/55 hover:bg-[#141A24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080C] active:scale-[0.98]"
+                  className="inline-flex items-center justify-center rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#050608]/88 px-4 py-2.5 text-[14px] font-medium text-[#EDEAE3] backdrop-blur-xl transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/55 hover:bg-[#111317] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608] active:scale-[0.98]"
                 >
                   Explore Companies
                 </Link>
-                <Link
-                  href="/portfolio"
-                  className="inline-flex items-center justify-center rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#06080C]/90 px-4 py-2.5 text-[14px] font-medium text-[#F5F2EB] backdrop-blur-xl transition-[transform,border-color,background-color] duration-150 hover:border-[#F5F2EB]/55 hover:bg-[#141A24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080C] active:scale-[0.98]"
-                >
-                  Try Portfolio Stress
-                </Link>
               </motion.div>
 
-              {/* 4-Cell Live Platform Metrics Strip */}
+              {/* Hero Live Multi-Agent Orchestration Strip + Live Platform Counters */}
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.34, delay: 0.2, ease: EASE_OUT }}
-                aria-label="Live platform metrics"
-                className="mt-10 grid w-full max-w-[820px] grid-cols-2 divide-y divide-[rgba(237,234,227,0.14)] rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#06080C]/90 text-left shadow-[0_24px_70px_rgba(0,0,0,0.72)] backdrop-blur-xl sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+                transition={{ duration: 0.25, delay: 0.16, ease: EASE_OUT }}
+                aria-label="Multi-agent orchestration flow and live platform metrics"
+                className="mt-8 w-full max-w-[940px] rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608]/88 text-left shadow-[0_24px_70px_rgba(0,0,0,0.68)] backdrop-blur-xl"
               >
-                <div className="min-w-0 px-4 py-3.5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9BA2AC]">
-                    Covered companies
+                {/* Top half: Compact horizontal multi-agent fan-out diagram */}
+                <div className="border-b border-[rgba(237,234,227,0.12)] px-4 py-3.5 sm:px-5">
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#2DD4BF]">
+                      LIVE ORCHESTRATION TOPOLOGY
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                      PARALLEL FAN-OUT · DETERMINISTIC VERIFICATION
+                    </span>
                   </div>
-                  <div className="mt-1 font-mono text-lg font-medium tabular-nums text-[#F5F2EB]">
-                    8
+
+                  <div className="flex flex-col items-stretch gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+                    {/* Node 1: Planner */}
+                    <div className="flex items-center gap-2 rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#111317]/90 px-3 py-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 shrink-0 rounded-full bg-[#EDEAE3]"
+                      />
+                      <div className="min-w-0">
+                        <div className="font-mono text-[11px] font-medium text-[#EDEAE3]">
+                          Planner
+                        </div>
+                        <div className="font-mono text-[9.5px] text-[#8B929C]">
+                          Cutoff + split
+                        </div>
+                      </div>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="hidden font-mono text-xs text-[#2DD4BF] lg:inline"
+                    >
+                      →
+                    </span>
+
+                    {/* Node 2: Parallel Analyst Fan-Out */}
+                    <div className="grid flex-1 grid-cols-1 gap-2 rounded-[2px] border border-[#2DD4BF]/30 bg-[#111317]/75 p-2 sm:grid-cols-3">
+                      {PARALLEL_ANALYSTS.map((analyst, idx) => (
+                        <div
+                          key={analyst.ticker}
+                          className="flex items-center justify-between gap-2 rounded-[2px] border border-[rgba(237,234,227,0.12)] bg-[#050608]/90 px-2.5 py-1.5"
+                        >
+                          <div className="flex min-w-0 items-center gap-1.5">
+                            <motion.span
+                              aria-hidden="true"
+                              animate={{ opacity: [0.45, 1, 0.45] }}
+                              transition={{
+                                duration: 2.2,
+                                delay: idx * 0.35,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                              }}
+                              className="h-1.5 w-1.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: analyst.accent }}
+                            />
+                            <span className="truncate font-mono text-[11px] font-semibold text-[#EDEAE3]">
+                              {analyst.ticker}
+                            </span>
+                          </div>
+                          <span className="shrink-0 font-mono text-[9.5px] text-[#8B929C]">
+                            {analyst.role}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="hidden font-mono text-xs text-[#2DD4BF] lg:inline"
+                    >
+                      →
+                    </span>
+
+                    {/* Node 3: 9-Check Python Verifier */}
+                    <div className="flex items-center gap-2 rounded-[2px] border border-[#2DD4BF]/35 bg-[#111317]/90 px-3 py-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 shrink-0 rounded-full bg-[#2DD4BF]"
+                      />
+                      <div className="min-w-0">
+                        <div className="font-mono text-[11px] font-medium text-[#EDEAE3]">
+                          9-Check Python Verifier
+                        </div>
+                        <div className="font-mono text-[9.5px] text-[#2DD4BF]">
+                          Exact Decimal audit
+                        </div>
+                      </div>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="hidden font-mono text-xs text-[#F59E0B] lg:inline"
+                    >
+                      →
+                    </span>
+
+                    {/* Node 4: Human Sign-Off */}
+                    <div className="flex items-center gap-2 rounded-[2px] border border-[#F59E0B]/35 bg-[#111317]/90 px-3 py-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 shrink-0 rounded-full bg-[#F59E0B]"
+                      />
+                      <div className="min-w-0">
+                        <div className="font-mono text-[11px] font-medium text-[#EDEAE3]">
+                          Human Sign-Off
+                        </div>
+                        <div className="font-mono text-[9.5px] text-[#F59E0B]">
+                          SHA-256 seal
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div className="min-w-0 px-4 py-3.5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9BA2AC]">
-                    Recorded runs
+
+                {/* Bottom half: 4-cell live platform counters */}
+                <div className="grid grid-cols-2 divide-y divide-[rgba(237,234,227,0.12)] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+                  <div className="min-w-0 px-4 py-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
+                      Covered Companies
+                    </div>
+                    <div className="mt-1 font-mono text-lg font-medium tabular-nums text-[#EDEAE3]">
+                      8
+                    </div>
                   </div>
-                  <div className="mt-1 font-mono text-lg font-medium tabular-nums text-[#F5F2EB]">
-                    {totalCount === null ? "n/a" : totalCount}
+                  <div className="min-w-0 px-4 py-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
+                      Recorded Runs
+                    </div>
+                    <div className="mt-1 font-mono text-lg font-medium tabular-nums text-[#EDEAE3]">
+                      {totalCount === null ? "n/a" : totalCount}
+                    </div>
                   </div>
-                </div>
-                <div className="min-w-0 px-4 py-3.5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9BA2AC]">
-                    Published memos
+                  <div className="min-w-0 px-4 py-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
+                      Published
+                    </div>
+                    <div className="mt-1 font-mono text-lg font-medium tabular-nums text-[#2DD4BF]">
+                      {publishedCount === null ? "n/a" : publishedCount}
+                    </div>
                   </div>
-                  <div className="mt-1 font-mono text-lg font-medium tabular-nums text-[#2DD4BF]">
-                    {publishedCount === null ? "n/a" : publishedCount}
-                  </div>
-                </div>
-                <div className="min-w-0 px-4 py-3.5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9BA2AC]">
-                    Active model
-                  </div>
-                  <div
-                    className="mt-1 truncate font-mono text-sm font-medium leading-7 text-[#F5F2EB]"
-                    title={latestModel ?? "API unreachable"}
-                  >
-                    {latestModel ?? "n/a"}
+                  <div className="min-w-0 px-4 py-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
+                      Active Model
+                    </div>
+                    <div
+                      className="mt-1 truncate font-mono text-sm font-medium leading-7 text-[#EDEAE3]"
+                      title={latestModel ?? "API unreachable"}
+                    >
+                      {latestModel ?? "n/a"}
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -430,8 +558,8 @@ export function LandingExperience({
               href="#why-aegis"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.35, ease: EASE_OUT }}
-              className="mt-8 inline-flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#9BA2AC] transition-colors hover:text-[#F5F2EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080C]"
+              transition={{ duration: 0.25, delay: 0.25, ease: EASE_OUT }}
+              className="mt-6 inline-flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8B929C] transition-colors hover:text-[#EDEAE3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]"
             >
               <span>Scroll to explore</span>
               <motion.span
@@ -444,41 +572,44 @@ export function LandingExperience({
           </section>
 
           {/* ==============================================================
-              SECTION 2: PLAIN-ENGLISH "WHY AEGIS EXISTS" (Problem vs Solution)
+              SECTION 2: WHY MULTI-AGENT ORCHESTRATION + DETERMINISTIC PYTHON
              ============================================================== */}
           <motion.section
             id="why-aegis"
             aria-labelledby="why-aegis-heading"
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.36, ease: EASE_OUT }}
+            transition={{ duration: 0.24, ease: EASE_OUT }}
             className="scroll-mt-20 py-16 sm:py-24"
           >
-            <div className="max-w-[740px]">
+            <div className="max-w-[780px]">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2DD4BF]">
-                WHY AEGIS EXISTS
+                MULTI-AGENT ORCHESTRATION
               </p>
               <h2
                 id="why-aegis-heading"
-                className="font-display mt-3 font-semibold text-[#F5F2EB]"
+                className="font-display mt-3 font-semibold text-[#EDEAE3]"
                 style={SECTION_HEADING_STYLE}
               >
-                Why standard AI chatbots fail on financial documents
+                Why a single chatbot fails on financial filings, and how an{" "}
+                <em className="font-normal italic text-[#2DD4BF]">orchestrated agent team</em>{" "}
+                solves it.
               </h2>
               <p className="mt-3.5 text-[15px] leading-[1.68] text-[#D8D5CD] sm:text-[16px]">
-                Lending money to a company requires exact numbers and verifiable dates. General
-                chatbots write confident prose, but they are not built for audited financial math.
+                Evaluating corporate debt demands exact ratios, strict cutoff dates, and
+                verifiable sources. One general prompt blurs companies together and guesses math in
+                prose; a coordinated multi-agent system separates every step and proves every line.
               </p>
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {/* Left Card: Standard AI Chatbots (Muted Vermilion Accent) */}
-              <div className="flex min-w-0 flex-col justify-between rounded-[2px] border border-[#F87171]/30 bg-[#06080C]/90 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.72)] backdrop-blur-xl sm:p-7">
+              {/* Left Card: Single-Prompt Chatbot */}
+              <div className="flex min-w-0 flex-col justify-between rounded-[2px] border border-[#F87171]/30 bg-[#050608]/88 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.68)] backdrop-blur-xl sm:p-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(237,234,227,0.14)] pb-4">
-                    <h3 className="font-display text-xl font-semibold text-[#F5F2EB]">
-                      Standard AI Chatbots
+                    <h3 className="font-display text-xl font-semibold text-[#EDEAE3]">
+                      Single-Prompt Chatbot
                     </h3>
                     <span className="rounded-[2px] border border-[#F87171]/40 bg-[#F87171]/12 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F87171]">
                       UNVERIFIED PROSE
@@ -492,12 +623,12 @@ export function LandingExperience({
                         className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F87171]"
                       />
                       <div className="min-w-0">
-                        <p className="text-[15px] font-medium text-[#F5F2EB]">
-                          Guesses ratios in free text
+                        <p className="text-[15px] font-medium text-[#EDEAE3]">
+                          Mixes multiple companies in one crowded context
                         </p>
                         <p className="mt-1 text-[14px] leading-[1.6] text-[#D8D5CD]">
-                          Language models approximate division and rounding in prose, causing debt
-                          and coverage ratios to drift silently from the actual filings.
+                          Asking one prompt to compare US-GAAP and IFRS issuers causes lease
+                          rules, currencies, and debt definitions to bleed across companies.
                         </p>
                       </div>
                     </li>
@@ -507,12 +638,12 @@ export function LandingExperience({
                         className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F87171]"
                       />
                       <div className="min-w-0">
-                        <p className="text-[15px] font-medium text-[#F5F2EB]">
-                          Mixes up filing dates (future leakage)
+                        <p className="text-[15px] font-medium text-[#EDEAE3]">
+                          Approximates financial ratios in free text
                         </p>
                         <p className="mt-1 text-[14px] leading-[1.6] text-[#D8D5CD]">
-                          Without a hard date gate, chatbots blend later earnings or news into
-                          historical reviews, invalidating point-in-time credit checks.
+                          Language models estimate division and rounding in prose, so leverage and
+                          interest coverage drift silently from the official filings.
                         </p>
                       </div>
                     </li>
@@ -522,12 +653,12 @@ export function LandingExperience({
                         className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F87171]"
                       />
                       <div className="min-w-0">
-                        <p className="text-[15px] font-medium text-[#F5F2EB]">
-                          No click-through proof
+                        <p className="text-[15px] font-medium text-[#EDEAE3]">
+                          Leaks future dates and hides source passages
                         </p>
                         <p className="mt-1 text-[14px] leading-[1.6] text-[#D8D5CD]">
-                          When a memo cites a leverage figure, reviewers have to hunt through
-                          hundreds of pages manually to confirm where the number came from.
+                          Without a hard date cutoff or click-through proof, reviewers cannot tell
+                          when a fact was published or which filing page supports it.
                         </p>
                       </div>
                     </li>
@@ -535,15 +666,15 @@ export function LandingExperience({
                 </div>
               </div>
 
-              {/* Right Card: The Aegis Approach (Mint Accent) */}
-              <div className="flex min-w-0 flex-col justify-between rounded-[2px] border border-[#2DD4BF]/35 bg-[#06080C]/90 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.72)] backdrop-blur-xl sm:p-7">
+              {/* Right Card: Aegis Multi-Agent System */}
+              <div className="flex min-w-0 flex-col justify-between rounded-[2px] border border-[#2DD4BF]/35 bg-[#050608]/88 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.68)] backdrop-blur-xl sm:p-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(237,234,227,0.14)] pb-4">
-                    <h3 className="font-display text-xl font-semibold text-[#F5F2EB]">
-                      The Aegis Approach
+                    <h3 className="font-display text-xl font-semibold text-[#EDEAE3]">
+                      Aegis Multi-Agent System
                     </h3>
                     <span className="rounded-[2px] border border-[#2DD4BF]/40 bg-[#2DD4BF]/12 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#2DD4BF]">
-                      DETERMINISTIC ENGINE
+                      ORCHESTRATED + PYTHON
                     </span>
                   </div>
 
@@ -554,12 +685,12 @@ export function LandingExperience({
                         className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2DD4BF]"
                       />
                       <div className="min-w-0">
-                        <p className="text-[15px] font-medium text-[#F5F2EB]">
-                          Computes every metric in Python Decimal
+                        <p className="text-[15px] font-medium text-[#EDEAE3]">
+                          Parallel isolation for every company
                         </p>
                         <p className="mt-1 text-[14px] leading-[1.6] text-[#D8D5CD]">
-                          Every ratio is calculated in an isolated Python engine directly from
-                          official SEC and ESEF filings, never approximated by an AI model.
+                          A planner fans out one dedicated analyst branch per issuer so US-GAAP
+                          and IFRS filings stay cleanly isolated from start to finish.
                         </p>
                       </div>
                     </li>
@@ -569,12 +700,12 @@ export function LandingExperience({
                         className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2DD4BF]"
                       />
                       <div className="min-w-0">
-                        <p className="text-[15px] font-medium text-[#F5F2EB]">
-                          Locks every query to a strict date cutoff
+                        <p className="text-[15px] font-medium text-[#EDEAE3]">
+                          Exact Python Decimal math and strict date cutoffs
                         </p>
                         <p className="mt-1 text-[14px] leading-[1.6] text-[#D8D5CD]">
-                          Every data tool enforces a single point-in-time boundary, physically
-                          blocking post-cutoff filings from entering the run.
+                          Every ratio runs in a deterministic Python engine under a locked
+                          point-in-time boundary that blocks post-cutoff filings automatically.
                         </p>
                       </div>
                     </li>
@@ -584,12 +715,12 @@ export function LandingExperience({
                         className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2DD4BF]"
                       />
                       <div className="min-w-0">
-                        <p className="text-[15px] font-medium text-[#F5F2EB]">
-                          Links every figure to its exact filing span and formula
+                        <p className="text-[15px] font-medium text-[#EDEAE3]">
+                          Click-any-number filing provenance
                         </p>
                         <p className="mt-1 text-[14px] leading-[1.6] text-[#D8D5CD]">
-                          Click any cited number in a memo to inspect the exact formula, raw inputs,
-                          and verbatim passage from the underlying company report.
+                          Click any figure in a generated memo to inspect the exact formula, raw
+                          inputs, and verbatim excerpt from the underlying SEC or ESEF filing.
                         </p>
                       </div>
                     </li>
@@ -600,39 +731,40 @@ export function LandingExperience({
           </motion.section>
 
           {/* ==============================================================
-              SECTION 3: INTERACTIVE "HOW AEGIS WORKS" 5-STEP EXPLORER
+              SECTION 3: INTERACTIVE 5-STAGE ORCHESTRATION PIPELINE
              ============================================================== */}
           <motion.section
             id="how-it-works"
             aria-labelledby="how-it-works-heading"
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.36, ease: EASE_OUT }}
+            transition={{ duration: 0.24, ease: EASE_OUT }}
             className="scroll-mt-20 py-16 sm:py-24"
           >
             <div className="max-w-[760px]">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2DD4BF]">
-                HOW AEGIS WORKS
+                ORCHESTRATION PIPELINE
               </p>
               <h2
                 id="how-it-works-heading"
-                className="font-display mt-3 font-semibold text-[#F5F2EB]"
+                className="font-display mt-3 font-semibold text-[#EDEAE3]"
                 style={SECTION_HEADING_STYLE}
               >
-                Five stages from raw filings to signed-off memo
+                Five stages from raw filings to{" "}
+                <em className="font-normal italic text-[#2DD4BF]">signed-off</em> memo.
               </h2>
               <p className="mt-3.5 text-[15px] leading-[1.68] text-[#D8D5CD] sm:text-[16px]">
-                Select any stage below to see how Aegis coordinates AI agents, Python verification,
-                and human review into one auditable workflow.
+                Select any stage below to inspect how Aegis coordinates parallel AI analysts,
+                deterministic Python checks, and human review in one auditable run.
               </p>
             </div>
 
-            {/* Horizontal 5-Step Pill Selector */}
+            {/* Horizontal 5-Stage Pill Bar */}
             <div
               role="tablist"
-              aria-label="Aegis five-stage architecture"
-              className="mt-7 flex flex-wrap items-center gap-2 rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#06080C]/90 p-2 backdrop-blur-xl"
+              aria-label="Aegis five-stage orchestration pipeline"
+              className="mt-7 flex flex-wrap items-center gap-2 rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608]/88 p-2 backdrop-blur-xl"
             >
               {ARCH_STEPS.map((step) => {
                 const isSelected = step.index === selectedStep;
@@ -645,19 +777,19 @@ export function LandingExperience({
                     aria-selected={isSelected}
                     aria-controls={`arch-panel-${step.num}`}
                     data-testid={`arch-step-${step.num}`}
-                    onClick={() => setSelectedStep(step.index)}
-                    className={`relative inline-flex items-center gap-2 rounded-[2px] px-3 py-2 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080C] sm:px-3.5 sm:text-xs ${
+                    onClick={() => handleSelectStep(step.index)}
+                    className={`relative inline-flex items-center gap-2 rounded-[2px] px-3 py-2 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608] sm:px-3.5 sm:text-xs ${
                       isSelected
-                        ? "font-semibold text-[#06080C]"
-                        : "text-[#C4C9D1] hover:bg-[#141A24]/80 hover:text-[#F5F2EB]"
+                        ? "font-semibold text-[#050608]"
+                        : "text-[#C4C9D1] hover:bg-[#111317]/90 hover:text-[#EDEAE3]"
                     }`}
                   >
                     {isSelected ? (
                       <motion.span
                         layoutId="arch-step-pill"
                         aria-hidden="true"
-                        transition={{ duration: 0.24, ease: EASE_OUT }}
-                        className="absolute inset-0 rounded-[2px] bg-[#F5F2EB] shadow-[0_1px_14px_rgba(245,242,235,0.2)]"
+                        transition={{ duration: 0.22, ease: EASE_OUT }}
+                        className="absolute inset-0 rounded-[2px] bg-[#EDEAE3] shadow-[0_1px_14px_rgba(237,234,227,0.22)]"
                       />
                     ) : null}
                     <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -670,17 +802,17 @@ export function LandingExperience({
             </div>
 
             {/* 12-Column Synchronized Split Panel */}
-            <div className="mt-5 rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#06080C]/90 shadow-[0_28px_80px_rgba(0,0,0,0.78)] backdrop-blur-xl">
+            <div className="mt-5 rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608]/88 shadow-[0_28px_80px_rgba(0,0,0,0.72)] backdrop-blur-xl">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStep.num}
                   role="tabpanel"
                   id={`arch-panel-${activeStep.num}`}
                   aria-labelledby={`arch-tab-${activeStep.num}`}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22, ease: EASE_OUT }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2, ease: EASE_OUT }}
                   className="grid grid-cols-1 items-stretch divide-y divide-[rgba(237,234,227,0.14)] lg:grid-cols-12 lg:divide-x lg:divide-y-0"
                 >
                   {/* Left: Plain-English Explanation + Concrete Example */}
@@ -689,15 +821,15 @@ export function LandingExperience({
                       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#2DD4BF]">
                         {activeStep.eyebrow}
                       </p>
-                      <h3 className="font-display mt-2.5 text-2xl font-semibold leading-tight text-[#F5F2EB]">
+                      <h3 className="font-display mt-2.5 text-2xl font-semibold leading-tight text-[#EDEAE3]">
                         {activeStep.title}
                       </h3>
-                      <p className="mt-3.5 text-[15px] leading-[1.68] text-[#E2DFD7]">
+                      <p className="mt-3.5 text-[15px] leading-[1.68] text-[#D8D5CD]">
                         {activeStep.explanation}
                       </p>
 
                       {/* Concrete Example Callout */}
-                      <div className="mt-5 rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#0B0E14]/95 p-4">
+                      <div className="mt-5 rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#111317]/95 p-4">
                         <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#2DD4BF]">
                           {activeStep.exampleLabel}
                         </div>
@@ -708,17 +840,17 @@ export function LandingExperience({
                     </div>
 
                     {/* 2-Cell Key Spec Strip */}
-                    <div className="mt-6 grid grid-cols-2 divide-x divide-[rgba(237,234,227,0.14)] rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#0B0E14]/95">
+                    <div className="mt-6 grid grid-cols-2 divide-x divide-[rgba(237,234,227,0.14)] rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#111317]/95">
                       <div className="min-w-0 px-3.5 py-3">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9BA2AC]">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
                           {activeStep.specA.label}
                         </div>
-                        <div className="mt-1 truncate font-mono text-xs font-medium text-[#F5F2EB]">
+                        <div className="mt-1 truncate font-mono text-xs font-medium text-[#EDEAE3]">
                           {activeStep.specA.value}
                         </div>
                       </div>
                       <div className="min-w-0 px-3.5 py-3">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9BA2AC]">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
                           {activeStep.specB.label}
                         </div>
                         <div className="mt-1 truncate font-mono text-xs font-medium text-[#2DD4BF]">
@@ -733,8 +865,8 @@ export function LandingExperience({
                     <div className="flex flex-1 items-center p-3 sm:p-4">
                       <ChapterBlueprint chapter={selectedStep} />
                     </div>
-                    <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(237,234,227,0.14)] bg-[#06080C]/95 px-4 py-2.5 font-mono text-[11px]">
-                      <span className="text-[#E2DFD7]">{activeStep.blueprintCaption}</span>
+                    <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(237,234,227,0.14)] bg-[#050608]/92 px-4 py-2.5 font-mono text-[11px]">
+                      <span className="text-[#D8D5CD]">{activeStep.blueprintCaption}</span>
                       <span className="rounded-[2px] border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-[#F59E0B]">
                         {activeStep.blueprintTag}
                       </span>
@@ -746,15 +878,15 @@ export function LandingExperience({
           </motion.section>
 
           {/* ==============================================================
-              SECTION 4: EXPLORE THE PLATFORM (6-Card Workspace Directory)
+              SECTION 4: EXPLORE THE PLATFORM (6-Card Workspace Showcase)
              ============================================================== */}
           <motion.section
             id="workspaces"
             aria-labelledby="workspaces-heading"
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.36, ease: EASE_OUT }}
+            transition={{ duration: 0.24, ease: EASE_OUT }}
             className="scroll-mt-20 py-16 sm:py-24"
           >
             <div className="max-w-[760px]">
@@ -763,14 +895,16 @@ export function LandingExperience({
               </p>
               <h2
                 id="workspaces-heading"
-                className="font-display mt-3 font-semibold text-[#F5F2EB]"
+                className="font-display mt-3 font-semibold text-[#EDEAE3]"
                 style={SECTION_HEADING_STYLE}
               >
-                Six workspaces for every step of credit analysis
+                Six workspaces for every step of{" "}
+                <em className="font-normal italic text-[#2DD4BF]">credit analysis</em>.
               </h2>
               <p className="mt-3.5 text-[15px] leading-[1.68] text-[#D8D5CD] sm:text-[16px]">
-                Every workspace runs on the same deterministic data layer. Pick a desk below to
-                explore live filings, run comparisons, or audit completed memos.
+                Every workspace runs on the same deterministic filing and calculation layer. Open
+                any desk below to run parallel comparisons, extract covenants, or audit signed
+                memos.
               </p>
             </div>
 
@@ -778,7 +912,7 @@ export function LandingExperience({
               {WORKSPACE_CARDS.map((card) => (
                 <div
                   key={card.num}
-                  className="group flex min-w-0 flex-col justify-between rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#06080C]/90 p-5 shadow-[0_20px_56px_rgba(0,0,0,0.68)] backdrop-blur-xl transition-colors duration-150 hover:border-[rgba(237,234,227,0.34)] sm:p-6"
+                  className="group flex min-w-0 flex-col justify-between rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608]/88 p-5 shadow-[0_20px_56px_rgba(0,0,0,0.64)] backdrop-blur-xl transition-colors duration-150 hover:border-[rgba(237,234,227,0.34)] sm:p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -794,7 +928,7 @@ export function LandingExperience({
                         style={{ backgroundColor: card.accentColor }}
                       />
                     </div>
-                    <h3 className="font-display mt-3 text-lg font-semibold text-[#F5F2EB]">
+                    <h3 className="font-display mt-3 text-lg font-semibold text-[#EDEAE3]">
                       {card.title}
                     </h3>
                     <p className="mt-2 text-[14px] leading-[1.62] text-[#D8D5CD]">
@@ -805,7 +939,7 @@ export function LandingExperience({
                   <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[rgba(237,234,227,0.12)] pt-4">
                     <Link
                       href={card.href}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#2DD4BF] transition-colors hover:text-[#5EEAD4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080C]"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#2DD4BF] transition-colors hover:text-[#5EEAD4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]"
                     >
                       <span>{card.ctaLabel}</span>
                       <span aria-hidden="true">→</span>
@@ -813,7 +947,7 @@ export function LandingExperience({
                     {card.secondaryHref && card.secondaryLabel ? (
                       <Link
                         href={card.secondaryHref}
-                        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#E2DFD7] transition-colors hover:text-[#F5F2EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080C]"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#D8D5CD] transition-colors hover:text-[#EDEAE3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]"
                       >
                         <span>{card.secondaryLabel}</span>
                         <span aria-hidden="true">→</span>
@@ -826,19 +960,19 @@ export function LandingExperience({
           </motion.section>
 
           {/* ==============================================================
-              SECTION 5: LIVE RECENT RUNS & BOTTOM CTA FOOTER
+              SECTION 5: LIVE WORKBENCH ACTIVITY & CLOSING CTA
              ============================================================== */}
           <motion.section
             id="recent-runs"
             aria-labelledby="recent-runs-heading"
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.36, ease: EASE_OUT }}
+            transition={{ duration: 0.24, ease: EASE_OUT }}
             className="scroll-mt-20 py-16 sm:py-24"
           >
             {/* Live Recent Runs Table Card */}
-            <div className="rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#06080C]/90 shadow-[0_24px_70px_rgba(0,0,0,0.72)] backdrop-blur-xl">
+            <div className="rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608]/88 shadow-[0_24px_70px_rgba(0,0,0,0.68)] backdrop-blur-xl">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(237,234,227,0.14)] px-5 py-4 sm:px-6">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#2DD4BF]">
@@ -846,7 +980,7 @@ export function LandingExperience({
                   </p>
                   <h2
                     id="recent-runs-heading"
-                    className="font-display mt-1 text-xl font-semibold text-[#F5F2EB]"
+                    className="font-display mt-1 text-xl font-semibold text-[#EDEAE3]"
                   >
                     Recent research runs
                   </h2>
@@ -873,26 +1007,26 @@ export function LandingExperience({
                     <li key={run.run_id}>
                       <Link
                         href={`/research/${run.run_id}`}
-                        className="flex flex-col justify-between gap-2 px-5 py-3.5 transition-colors hover:bg-[#141A24]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2DD4BF] sm:flex-row sm:items-center sm:gap-4 sm:px-6"
+                        className="flex flex-col justify-between gap-2 px-5 py-3.5 transition-colors hover:bg-[#111317]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2DD4BF] sm:flex-row sm:items-center sm:gap-4 sm:px-6"
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-mono text-xs font-semibold text-[#2DD4BF]">
                               {run.issuer_ids.join(" · ")}
                             </span>
-                            <span className="truncate text-[14px] font-medium text-[#F5F2EB]">
+                            <span className="truncate text-[14px] font-medium text-[#EDEAE3]">
                               {run.question}
                             </span>
                           </div>
                         </div>
 
-                        <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] tabular-nums text-[#E2DFD7]">
+                        <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] tabular-nums text-[#D8D5CD]">
                           <span
                             aria-hidden="true"
                             className={`h-2 w-2 rounded-full ${statusDotClass(run.status)}`}
                           />
                           <span>{statusLabel(run.status)}</span>
-                          <span className="text-[#9BA2AC]">· {fmtTime(run.created_at)}</span>
+                          <span className="text-[#8B929C]">· {fmtTime(run.created_at)}</span>
                         </div>
                       </Link>
                     </li>
@@ -901,17 +1035,18 @@ export function LandingExperience({
               )}
             </div>
 
-            {/* Bottom CTA Footer Card */}
-            <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-[2px] border border-[rgba(237,234,227,0.18)] bg-[#06080C]/92 p-6 shadow-[0_28px_80px_rgba(0,0,0,0.78)] backdrop-blur-xl sm:p-8 lg:flex-row lg:items-center">
+            {/* Closing CTA Panel */}
+            <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-[2px] border border-[rgba(237,234,227,0.18)] bg-[#050608]/90 p-6 shadow-[0_28px_80px_rgba(0,0,0,0.72)] backdrop-blur-xl sm:p-8 lg:flex-row lg:items-center">
               <div className="max-w-[600px]">
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#2DD4BF]">
                   GET STARTED
                 </p>
-                <h2 className="font-display mt-2 text-2xl font-semibold text-[#F5F2EB] sm:text-3xl">
-                  Run your first verified credit comparison.
+                <h2 className="font-display mt-2 text-2xl font-semibold text-[#EDEAE3] sm:text-3xl">
+                  Orchestrate your first{" "}
+                  <em className="font-normal italic text-[#2DD4BF]">parallel</em> credit run.
                 </h2>
                 <p className="mt-2 text-[14px] leading-[1.65] text-[#D8D5CD] sm:text-[15px]">
-                  Select peer companies, lock a point-in-time filing date, and inspect every
+                  Select peer companies, lock a point-in-time filing cutoff, and inspect every
                   Python-verified ratio before signing off on the memo.
                 </p>
               </div>
@@ -919,15 +1054,15 @@ export function LandingExperience({
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/research"
-                  className="inline-flex items-center justify-center rounded-[2px] border border-[#F5F2EB] bg-[#F5F2EB] px-5 py-2.5 text-[14px] font-medium text-[#06080C] transition-[transform,background-color] duration-150 hover:bg-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080C] active:scale-[0.98]"
+                  className="inline-flex items-center justify-center rounded-[2px] border border-[#EDEAE3] bg-[#EDEAE3] px-5 py-2.5 text-[14px] font-medium text-[#050608] transition-[transform,background-color] duration-150 hover:bg-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608] active:scale-[0.98]"
                 >
-                  Start a Research Run
+                  Launch Research Run
                 </Link>
                 <Link
-                  href="/approvals"
-                  className="inline-flex items-center justify-center rounded-[2px] border border-[rgba(237,234,227,0.24)] bg-[#0B0E14] px-4 py-2.5 text-[14px] font-medium text-[#F5F2EB] transition-[transform,border-color,background-color] duration-150 hover:border-[#F5F2EB]/55 hover:bg-[#141A24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080C] active:scale-[0.98]"
+                  href="/harness"
+                  className="inline-flex items-center justify-center rounded-[2px] border border-[rgba(237,234,227,0.24)] bg-[#111317] px-4 py-2.5 text-[14px] font-medium text-[#EDEAE3] transition-[transform,border-color,background-color] duration-150 hover:border-[#2DD4BF]/55 hover:bg-[#16191E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608] active:scale-[0.98]"
                 >
-                  View Approval Queue
+                  Open Multi-Agent Harness
                 </Link>
               </div>
             </div>

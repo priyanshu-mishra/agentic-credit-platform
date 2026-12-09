@@ -1,33 +1,37 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/martian-mono";
 
 @theme inline {
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Martian Mono Variable", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: dark;
 
-  /* Apex Ink & Warm Bone palette */
+  /* Apex Obsidian & Warm Bone palette (Dark) */
   --ink: #050608;
-  --ink-2: #0A0C10;
+  --ink-2: #0A0D13;
   --haze: #141A24;
-  --bone: #EDEAE3;
+  --bone: #F0ECE4;
   --bone-2: #A8A69F;
   --bone-3: #8C8A84;
-  --rule: rgba(237, 234, 227, 0.13);
-  --rule-2: rgba(237, 234, 227, 0.28);
+  --rule: rgba(240, 236, 228, 0.13);
+  --rule-2: rgba(240, 236, 228, 0.28);
 
   /* Data-only semantic accents */
-  --data-mint: #45E0BC;
-  --data-vermilion: #FF5A45;
-  --data-blue: #6C9CFF;
-  --data-amber: #FFB020;
+  --data-mint: #34D399;
+  --data-vermilion: #F87171;
+  --data-blue: #38BDF8;
+  --data-amber: #F59E0B;
+  --nav-active-bar: #38BDF8;
 
   /* Typography */
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Martian Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
   /* Emil Kowalski easing curves */
@@ -50,6 +54,27 @@
   --semantic-crimson: var(--data-vermilion);
 }
 
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Editorial Paper & Deep Navy Ink palette (Light) */
+  --ink: #F7F5F0;
+  --ink-2: #FFFFFF;
+  --haze: #ECE8DF;
+  --bone: #0D1B2A;
+  --bone-2: #3D4B5C;
+  --bone-3: #64748B;
+  --rule: rgba(13, 27, 42, 0.12);
+  --rule-2: rgba(13, 27, 42, 0.24);
+
+  /* High-contrast light paper semantic accents */
+  --data-mint: #0D9488;
+  --data-blue: #1D4ED8;
+  --data-amber: #B45309;
+  --data-vermilion: #DC2626;
+  --nav-active-bar: #1D4ED8;
+}
+
 html,
 body {
   overflow-x: clip;
@@ -63,7 +88,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #EDEAE3;
+  outline: 2px solid var(--bone);
   outline-offset: 2px;
 }
 
@@ -72,12 +97,16 @@ dialog::backdrop {
   backdrop-filter: blur(2px);
 }
 
+[data-theme="light"] dialog::backdrop {
+  background: rgba(13, 27, 42, 0.35);
+}
+
 .font-display {
-  font-family: var(--font-sans);
-  font-variation-settings: "wdth" 122;
-  letter-spacing: -0.035em;
-  line-height: 0.96;
-  font-weight: 560;
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-variation-settings: "SOFT" 40, "opsz" 72;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+  font-weight: 500;
 }
 
 .font-readout {
@@ -99,15 +128,171 @@ dialog::backdrop {
   background-repeat: repeat;
 }
 
+[data-theme="light"] .aegis-grain {
+  opacity: 0.025;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 .aegis-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(237, 234, 227, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 234, 227, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(240, 236, 228, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 236, 228, 0.035) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+[data-theme="light"] .aegis-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(13, 27, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 27, 42, 0.045) 1px, transparent 1px);
+}
+
+/* --------------------------------------------------------------------------
+   Light Mode Global Remapping for Dark Utility Classes
+   Ensures every workbench page & card renders crisply on warm paper (#F7F5F0)
+   with deep navy ink (#0D1B2A) and WCAG AA contrast.
+   -------------------------------------------------------------------------- */
+
+/* Canvas backgrounds (including any Tailwind /opacity modifiers like /88, /92, /94) */
+[data-theme="light"] [class*="bg-[#050608]"],
+[data-theme="light"] [class*="bg-[#06080C]"],
+[data-theme="light"] [class*="bg-[#07090D]"],
+[data-theme="light"] [class*="bg-[#0A0B0D]"] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+[data-theme="light"] body,
+[data-theme="light"] [class~="bg-[#050608]"] {
+  background-color: var(--ink) !important;
+}
+
+/* Elevated card / surface backgrounds (including /opacity modifiers) */
+[data-theme="light"] [class*="bg-[#0A0C10]"],
+[data-theme="light"] [class*="bg-[#0A0D13]"],
+[data-theme="light"] [class*="bg-[#0C0F14]"],
+[data-theme="light"] [class*="bg-[#111317]"] {
+  background-color: var(--ink-2) !important;
+}
+
+/* Hover / pill / secondary surfaces */
+[data-theme="light"] [class~="bg-[#141A24]"],
+[data-theme="light"] [class~="bg-[#16191E]"],
+[data-theme="light"] [class~="bg-[#11161F]"] {
+  background-color: var(--haze) !important;
+}
+
+[data-theme="light"] [class~="hover:bg-[#0A0C10]"]:hover,
+[data-theme="light"] [class~="hover:bg-[#141A24]"]:hover,
+[data-theme="light"] [class~="hover:bg-[#16191E]"]:hover {
+  background-color: var(--haze) !important;
+}
+
+/* Primary inverted bone CTA buttons -> Deep navy ink button with warm paper text */
+[data-theme="light"] [class~="bg-[#EDEAE3]"],
+[data-theme="light"] [class~="bg-[#F0ECE4]"] {
+  background-color: #0D1B2A !important;
+  color: #F7F5F0 !important;
+  border-color: #0D1B2A !important;
+}
+
+[data-theme="light"] [class~="bg-[#EDEAE3]"][class~="text-[#050608]"],
+[data-theme="light"] [class~="bg-[#F0ECE4]"][class~="text-[#050608]"] {
+  color: #F7F5F0 !important;
+}
+
+[data-theme="light"] [class~="bg-[#EDEAE3]"]:hover,
+[data-theme="light"] [class~="bg-[#F0ECE4]"]:hover {
+  background-color: #1B2F45 !important;
+  color: #F7F5F0 !important;
+}
+
+/* Primary text */
+[data-theme="light"] [class~="text-[#EDEAE3]"],
+[data-theme="light"] [class~="text-[#F5F2EB]"],
+[data-theme="light"] [class~="text-[#F0ECE4]"],
+[data-theme="light"] [class~="text-[#E6E8EB]"],
+[data-theme="light"] [class~="text-[#E2DFD7]"],
+[data-theme="light"] [class~="text-[#D8D5CD]"],
+[data-theme="light"] [class~="text-white"]:not([class*="bg-[#0D1B2A]"]):not([class*="bg-[#EDEAE3]"]) {
+  color: var(--bone) !important;
+}
+
+[data-theme="light"] [class~="hover:text-[#EDEAE3]"]:hover,
+[data-theme="light"] [class~="hover:text-[#F5F2EB]"]:hover,
+[data-theme="light"] .group:hover [class~="group-hover:text-[#EDEAE3]"] {
+  color: var(--bone) !important;
+}
+
+/* Secondary text */
+[data-theme="light"] [class~="text-[#A8A69F]"],
+[data-theme="light"] [class~="text-[#B8B5AD]"] {
+  color: var(--bone-2) !important;
+}
+
+/* Muted text */
+[data-theme="light"] [class~="text-[#8C8A84]"],
+[data-theme="light"] [class~="text-[#8B929C]"] {
+  color: var(--bone-3) !important;
+}
+
+/* Semantic accent text tuned for light paper contrast */
+[data-theme="light"] [class~="text-[#45E0BC]"],
+[data-theme="light"] [class~="text-[#34D399]"],
+[data-theme="light"] [class~="text-[#2DD4BF]"] {
+  color: var(--data-mint) !important;
+}
+
+[data-theme="light"] [class~="text-[#6C9CFF]"],
+[data-theme="light"] [class~="text-[#38BDF8]"] {
+  color: var(--data-blue) !important;
+}
+
+[data-theme="light"] [class~="text-[#FFB020]"],
+[data-theme="light"] [class~="text-[#F59E0B]"] {
+  color: var(--data-amber) !important;
+}
+
+[data-theme="light"] [class~="text-[#FF5A45]"],
+[data-theme="light"] [class~="text-[#F87171]"] {
+  color: var(--data-vermilion) !important;
+}
+
+/* Hairline borders */
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.13)]"],
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.12)]"],
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.1)]"],
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.08)]"],
+[data-theme="light"] [class~="border-[#23272E]"] {
+  border-color: var(--rule) !important;
+}
+
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.18)]"],
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.2)]"],
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.22)]"],
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.28)]"],
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.36)]"] {
+  border-color: var(--rule-2) !important;
+}
+
+[data-theme="light"] [class~="border-[#EDEAE3]"] {
+  border-color: var(--bone) !important;
+}
+
+[data-theme="light"] [class~="hover:border-[rgba(237,234,227,0.36)]"]:hover,
+[data-theme="light"] [class~="hover:border-[#EDEAE3]"]:hover {
+  border-color: var(--bone) !important;
+}
+
+/* Subtle rule dividers */
+[data-theme="light"] [class~="bg-[rgba(237,234,227,0.13)]"],
+[data-theme="light"] [class~="bg-[rgba(237,234,227,0.18)]"] {
+  background-color: var(--rule) !important;
+}
+
+[data-theme="light"] [class~="text-[rgba(237,234,227,0.28)]"] {
+  color: var(--rule-2) !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -138,12 +323,21 @@ dialog::backdrop {
   .aegis-skeleton-shimmer {
     background-image: linear-gradient(
       90deg,
-      #0A0C10 0%,
+      #0A0D13 0%,
       #141A24 50%,
-      #0A0C10 100%
+      #0A0D13 100%
     );
     background-size: 200% 100%;
     animation: aegis-shimmer 1.8s ease-in-out infinite;
+  }
+
+  [data-theme="light"] .aegis-skeleton-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      #ECE8DF 0%,
+      #FFFFFF 50%,
+      #ECE8DF 100%
+    );
   }
 }
 

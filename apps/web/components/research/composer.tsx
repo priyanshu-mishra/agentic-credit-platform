@@ -133,9 +133,11 @@ export function Composer({ issuers }: { issuers: Issuer[] }) {
     <form onSubmit={submit} className="space-y-4 text-sm" aria-label="Research composer">
       <fieldset className="space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <legend className="text-[13px] font-medium text-[#A8A69F]">Issuers (1 to 5)</legend>
+          <legend className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#38BDF8]">
+            Issuers (1 to 5)
+          </legend>
           {coverageByIssuer ? (
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8C8A84]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#45E0BC]">
               Periods loaded
             </span>
           ) : null}
@@ -149,17 +151,17 @@ export function Composer({ issuers }: { issuers: Issuer[] }) {
             return (
               <label
                 key={i.issuer_id}
-                className={`flex cursor-pointer items-center gap-2 rounded-[2px] border px-2.5 py-1.5 text-xs transition-colors ${
+                className={`flex cursor-pointer items-center gap-2 rounded-[3px] border px-2.5 py-1.5 text-xs transition-[background-color,border-color,color] duration-150 ${
                   active
-                    ? "border-[#EDEAE3]/50 bg-[#12161E] text-[#EDEAE3]"
-                    : "border-[rgba(237,234,227,0.14)] bg-[#050608] text-[#A8A69F] hover:border-[rgba(237,234,227,0.28)] hover:text-[#EDEAE3]"
+                    ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 text-[#EDEAE3]"
+                    : "border-[rgba(237,234,227,0.16)] bg-[#050608] text-[#A8A69F] hover:border-[#38BDF8]/40 hover:text-[#EDEAE3]"
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={active}
                   onChange={() => toggle(i.issuer_id)}
-                  className="size-3.5 rounded-[2px] border-[rgba(237,234,227,0.28)] bg-[#050608] accent-[#EDEAE3] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EDEAE3]/60"
+                  className="size-3.5 rounded-[2px] border-[rgba(237,234,227,0.28)] bg-[#050608] accent-[#38BDF8] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#38BDF8]/50"
                 />
                 <span className="font-mono font-semibold text-[#EDEAE3]">{i.issuer_id}</span>
                 <span className="text-[#A8A69F]">{i.name}</span>
@@ -185,7 +187,10 @@ export function Composer({ issuers }: { issuers: Issuer[] }) {
       </fieldset>
 
       <div className="space-y-1.5">
-        <label htmlFor="as-of" className="block text-[13px] font-medium text-[#A8A69F]">
+        <label
+          htmlFor="as-of"
+          className="block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#A8A69F]"
+        >
           As-of (UTC)
         </label>
         <Input
@@ -194,13 +199,16 @@ export function Composer({ issuers }: { issuers: Issuer[] }) {
           value={asOf}
           onChange={(e) => setAsOf(e.target.value)}
           required
-          className="font-readout w-full max-w-xs rounded-[2px] border-[rgba(237,234,227,0.16)] bg-[#050608] font-mono text-xs tabular-nums text-[#EDEAE3] focus-visible:border-[#EDEAE3]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EDEAE3]/50"
+          className="font-readout w-full max-w-xs rounded-[3px] border-[rgba(237,234,227,0.18)] bg-[#050608] font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
         />
       </div>
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label htmlFor="question" className="block text-[13px] font-medium text-[#A8A69F]">
+          <label
+            htmlFor="question"
+            className="block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#A8A69F]"
+          >
             Question
           </label>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Prompt presets">
@@ -211,10 +219,10 @@ export function Composer({ issuers }: { issuers: Issuer[] }) {
                   key={preset.id}
                   type="button"
                   onClick={() => setQuestion(preset.question)}
-                  className={`rounded-[2px] border px-2 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EDEAE3]/60 ${
+                  className={`rounded-[3px] border px-2.5 py-1 text-[11px] font-medium transition-[background-color,border-color,color] duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#38BDF8]/60 ${
                     isCurrent
-                      ? "border-[#EDEAE3]/45 bg-[#12161E] text-[#EDEAE3]"
-                      : "border-[rgba(237,234,227,0.14)] bg-[#050608] text-[#8C8A84] hover:border-[rgba(237,234,227,0.28)] hover:text-[#EDEAE3]"
+                      ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 text-[#EDEAE3]"
+                      : "border-[rgba(237,234,227,0.16)] bg-[#050608] text-[#8C8A84] hover:border-[#38BDF8]/40 hover:text-[#EDEAE3]"
                   }`}
                 >
                   {preset.label}
@@ -231,12 +239,12 @@ export function Composer({ issuers }: { issuers: Issuer[] }) {
           minLength={3}
           maxLength={2000}
           required
-          className="rounded-[2px] border-[rgba(237,234,227,0.16)] bg-[#050608] text-sm text-[#EDEAE3] placeholder:text-[#8C8A84] focus-visible:border-[#EDEAE3]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EDEAE3]/50"
+          className="rounded-[3px] border-[rgba(237,234,227,0.18)] bg-[#050608] text-sm text-[#EDEAE3] placeholder:text-[#8C8A84] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
         />
       </div>
 
-      <details className="group rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#050608]">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-xs font-medium text-[#A8A69F] transition-colors hover:text-[#EDEAE3]">
+      <details className="group rounded-[3px] border border-[rgba(237,234,227,0.14)] bg-[#050608]">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-xs font-medium text-[#A8A69F] transition-colors hover:bg-[#0D1017] hover:text-[#EDEAE3]">
           <span>
             Advanced budget controls
             {budgetModified ? (
@@ -259,7 +267,7 @@ export function Composer({ issuers }: { issuers: Issuer[] }) {
               max={64}
               value={maxModelCalls}
               onChange={(e) => setMaxModelCalls(Math.max(1, Number(e.target.value) || 1))}
-              className="rounded-[2px] border-[rgba(237,234,227,0.16)] bg-[#0A0C10] font-mono text-xs tabular-nums text-[#EDEAE3]"
+              className="rounded-[3px] border-[rgba(237,234,227,0.18)] bg-[#0A0C10] font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
             />
           </div>
           <div className="space-y-1">
@@ -274,7 +282,7 @@ export function Composer({ issuers }: { issuers: Issuer[] }) {
               step={1000}
               value={maxTotalTokens}
               onChange={(e) => setMaxTotalTokens(Math.max(1000, Number(e.target.value) || 1000))}
-              className="rounded-[2px] border-[rgba(237,234,227,0.16)] bg-[#0A0C10] font-mono text-xs tabular-nums text-[#EDEAE3]"
+              className="rounded-[3px] border-[rgba(237,234,227,0.18)] bg-[#0A0C10] font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
             />
           </div>
           <div className="space-y-1">
@@ -289,7 +297,7 @@ export function Composer({ issuers }: { issuers: Issuer[] }) {
               step={10}
               value={deadlineSeconds}
               onChange={(e) => setDeadlineSeconds(Math.max(30, Number(e.target.value) || 30))}
-              className="rounded-[2px] border-[rgba(237,234,227,0.16)] bg-[#0A0C10] font-mono text-xs tabular-nums text-[#EDEAE3]"
+              className="rounded-[3px] border-[rgba(237,234,227,0.18)] bg-[#0A0C10] font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
             />
           </div>
         </div>

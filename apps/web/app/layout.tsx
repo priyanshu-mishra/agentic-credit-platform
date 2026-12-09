@@ -3,7 +3,10 @@ import "./globals.css";
 import { getApiHealth } from "@/lib/api";
 import { DEFAULT_AS_OF } from "@/lib/format";
 import { DevModeProvider } from "@/components/shell/dev-mode-provider";
+import { ThemeProvider } from "@/components/shell/theme-provider";
 import { WorkbenchChrome } from "@/components/shell/workbench-chrome";
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('aegis_theme');var m=t==='light'?'light':'dark';var d=document.documentElement;d.dataset.theme=m;d.classList.toggle('dark',m==='dark');}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: "Aegis",
@@ -25,21 +28,26 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     : "SYNTHETIC DATA (UNVERIFIED)";
 
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#050608] text-[#EDEAE3] antialiased selection:bg-[#EDEAE3]/15 selection:text-[#EDEAE3]">
-        <DevModeProvider>
-          <WorkbenchChrome
-            modeLabel={modeLabel}
-            syntheticLabel={syntheticLabel}
-            apiLabel={apiLabel}
-            apiOk={apiOk}
-            syntheticData={syntheticData}
-            unreachableReason={result.kind === "unreachable" ? result.reason : undefined}
-            defaultAsOf={DEFAULT_AS_OF.slice(0, 10)}
-          >
-            {children}
-          </WorkbenchChrome>
-        </DevModeProvider>
+    <html lang="en" className="dark" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-[#050608] text-[#EDEAE3] antialiased selection:bg-[#38BDF8]/20 selection:text-[#EDEAE3]">
+        <ThemeProvider>
+          <DevModeProvider>
+            <WorkbenchChrome
+              modeLabel={modeLabel}
+              syntheticLabel={syntheticLabel}
+              apiLabel={apiLabel}
+              apiOk={apiOk}
+              syntheticData={syntheticData}
+              unreachableReason={result.kind === "unreachable" ? result.reason : undefined}
+              defaultAsOf={DEFAULT_AS_OF.slice(0, 10)}
+            >
+              {children}
+            </WorkbenchChrome>
+          </DevModeProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

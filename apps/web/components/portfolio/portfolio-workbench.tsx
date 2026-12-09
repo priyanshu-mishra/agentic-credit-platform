@@ -300,7 +300,7 @@ export function PortfolioWorkbench({
       <section
         aria-label="Portfolio summary KPIs"
         data-testid="portfolio-kpi-strip"
-        className="grid grid-cols-1 divide-y divide-[rgba(237,234,227,0.13)] rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#0A0C10] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
+        className="grid grid-cols-1 divide-y divide-[rgba(237,234,227,0.13)] rounded-[3px] border border-[rgba(237,234,227,0.14)] border-t-2 border-t-[#38BDF8]/55 bg-[#0A0C10] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
       >
         <div className="p-4">
           <p className="font-readout text-[10px] uppercase tracking-[0.14em] text-[#8C8A84]">
@@ -430,11 +430,11 @@ export function PortfolioWorkbench({
       {/* Scenario Control Strip */}
       <section
         aria-label="Stress scenario controls"
-        className="space-y-4 rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#0A0C10] p-4"
+        className="space-y-4 rounded-[3px] border border-[rgba(237,234,227,0.14)] border-t-2 border-t-[#38BDF8]/50 bg-[#0A0C10] p-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(237,234,227,0.13)] pb-3">
           <div>
-            <p className="font-readout text-[10px] uppercase tracking-[0.14em] text-[#8C8A84]">
+            <p className="font-readout text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
               Deterministic Repricing Engine
             </p>
             <h3 className="mt-0.5 text-sm font-medium text-[#EDEAE3]">Scenario Control Strip</h3>
@@ -459,10 +459,10 @@ export function PortfolioWorkbench({
                 onClick={() => handlePresetClick(preset)}
                 data-testid={`preset-${preset.id}`}
                 className={cn(
-                  "rounded-[2px] border px-2.5 py-1 font-readout text-[11px] transition-[background-color,border-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-50",
+                  "rounded-[3px] border px-2.5 py-1 font-readout text-[11px] transition-[background-color,border-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] disabled:opacity-50",
                   active
-                    ? "border-[#EDEAE3] bg-[#141A24] text-[#EDEAE3]"
-                    : "border-[rgba(237,234,227,0.18)] bg-[#050608] text-[#A8A69F] hover:border-[rgba(237,234,227,0.34)] hover:text-[#EDEAE3]",
+                    ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 font-medium text-[#EDEAE3]"
+                    : "border-[rgba(237,234,227,0.18)] bg-[#050608] text-[#A8A69F] hover:border-[#38BDF8]/40 hover:text-[#EDEAE3]",
                 )}
               >
                 {preset.label}
@@ -488,7 +488,7 @@ export function PortfolioWorkbench({
               step={5}
               value={rateInput}
               onChange={(e) => setRateInput(e.target.value)}
-              className="w-full rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#050608] px-2.5 py-1.5 font-readout text-xs text-[#EDEAE3] focus:border-[#EDEAE3] focus:outline-none"
+              className="w-full rounded-[3px] border border-[rgba(237,234,227,0.2)] bg-[#050608] px-2.5 py-1.5 font-readout text-xs text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.34)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
             />
           </div>
 
@@ -507,7 +507,7 @@ export function PortfolioWorkbench({
               step={5}
               value={spreadInput}
               onChange={(e) => setSpreadInput(e.target.value)}
-              className="w-full rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#050608] px-2.5 py-1.5 font-readout text-xs text-[#EDEAE3] focus:border-[#EDEAE3] focus:outline-none"
+              className="w-full rounded-[3px] border border-[rgba(237,234,227,0.2)] bg-[#050608] px-2.5 py-1.5 font-readout text-xs text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.34)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
             />
           </div>
 
@@ -523,7 +523,7 @@ export function PortfolioWorkbench({
                 id="issuer-override-select"
                 value={overrideIssuer}
                 onChange={(e) => setOverrideIssuer(e.target.value)}
-                className="rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#050608] px-2.5 py-1.5 font-readout text-xs text-[#EDEAE3] focus:border-[#EDEAE3] focus:outline-none"
+                className="rounded-[3px] border border-[rgba(237,234,227,0.2)] bg-[#050608] px-2.5 py-1.5 font-readout text-xs text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.34)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
               >
                 {OVERRIDE_ISSUERS.map((issuer) => (
                   <option key={issuer} value={issuer}>
@@ -539,12 +539,12 @@ export function PortfolioWorkbench({
                 step={5}
                 value={overrideBpsInput}
                 onChange={(e) => setOverrideBpsInput(e.target.value)}
-                className="w-24 rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#050608] px-2.5 py-1.5 font-readout text-xs text-[#EDEAE3] focus:border-[#EDEAE3] focus:outline-none"
+                className="w-24 rounded-[3px] border border-[rgba(237,234,227,0.2)] bg-[#050608] px-2.5 py-1.5 font-readout text-xs text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.34)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleAddOverride}
-                className="rounded-[2px] border border-[rgba(237,234,227,0.24)] bg-[#050608] px-2.5 py-1.5 font-readout text-[11px] text-[#EDEAE3] transition-[background-color] duration-150 hover:bg-[#141A24]"
+                className="rounded-[3px] border border-[rgba(237,234,227,0.24)] bg-[#050608] px-2.5 py-1.5 font-readout text-[11px] text-[#EDEAE3] transition-[background-color,border-color] duration-150 hover:border-[#38BDF8]/55 hover:bg-[#38BDF8]/10"
               >
                 + Override
               </button>
@@ -556,7 +556,7 @@ export function PortfolioWorkbench({
               type="submit"
               disabled={running}
               data-testid="run-stress-button"
-              className="w-full rounded-[2px] bg-[#EDEAE3] px-4 py-1.5 font-readout text-xs font-medium text-[#050608] transition-[opacity,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#FFFFFF] disabled:opacity-50 lg:w-auto"
+              className="w-full rounded-[3px] bg-[#EDEAE3] px-4 py-1.5 font-readout text-xs font-medium text-[#050608] transition-[opacity,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#FFFFFF] disabled:opacity-50 lg:w-auto"
             >
               {running ? "Running..." : "Run stress"}
             </button>
@@ -572,7 +572,7 @@ export function PortfolioWorkbench({
             {overrideEntries.map(([issuerId, bps]) => (
               <span
                 key={issuerId}
-                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[rgba(108,156,255,0.4)] bg-[rgba(108,156,255,0.1)] px-2 py-0.5 font-readout text-[11px] text-[#EDEAE3]"
+                className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#38BDF8]/55 bg-[#38BDF8]/12 px-2 py-0.5 font-readout text-[11px] text-[#EDEAE3]"
               >
                 <span>
                   {issuerId}: {bps >= 0 ? `+${bps}` : bps} bps
@@ -600,10 +600,10 @@ export function PortfolioWorkbench({
 
           <section
             aria-label="Issuer exposure summary"
-            className="flex flex-col rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#0A0C10] p-4 xl:col-span-5"
+            className="flex flex-col rounded-[3px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10] p-4 xl:col-span-5"
           >
             <div className="mb-3 border-b border-[rgba(237,234,227,0.13)] pb-3">
-              <p className="font-readout text-[10px] uppercase tracking-[0.14em] text-[#8C8A84]">
+              <p className="font-readout text-[10px] uppercase tracking-[0.14em] text-[#45E0BC]">
                 Concentration &amp; Risk
               </p>
               <h3 className="mt-0.5 text-sm font-medium text-[#EDEAE3]">Issuer Exposure</h3>
@@ -654,11 +654,11 @@ export function PortfolioWorkbench({
       {portfolio ? (
         <section
           aria-label="Position risk table"
-          className="rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#0A0C10] p-4"
+          className="rounded-[3px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10] p-4"
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(237,234,227,0.13)] pb-3">
             <div>
-              <p className="font-readout text-[10px] uppercase tracking-[0.14em] text-[#8C8A84]">
+              <p className="font-readout text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
                 Bond-Level Analytics
               </p>
               <h3 className="mt-0.5 text-sm font-medium text-[#EDEAE3]">
@@ -677,10 +677,10 @@ export function PortfolioWorkbench({
                   aria-pressed={issuerFilter === "ALL"}
                   onClick={() => setIssuerFilter("ALL")}
                   className={cn(
-                    "rounded-[2px] border px-2 py-1 font-readout text-[11px] transition-[background-color,color,border-color] duration-150",
+                    "rounded-[3px] border px-2 py-1 font-readout text-[11px] transition-[background-color,color,border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]",
                     issuerFilter === "ALL"
-                      ? "border-[#EDEAE3] bg-[#EDEAE3] font-medium text-[#050608]"
-                      : "border-[rgba(237,234,227,0.18)] bg-[#050608] text-[#A8A69F] hover:text-[#EDEAE3]",
+                      ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 font-medium text-[#EDEAE3]"
+                      : "border-[rgba(237,234,227,0.18)] bg-[#050608] text-[#A8A69F] hover:border-[#38BDF8]/40 hover:text-[#EDEAE3]",
                   )}
                 >
                   All
@@ -694,10 +694,10 @@ export function PortfolioWorkbench({
                       aria-pressed={active}
                       onClick={() => setIssuerFilter(issuerId)}
                       className={cn(
-                        "rounded-[2px] border px-2 py-1 font-readout text-[11px] transition-[background-color,color,border-color] duration-150",
+                        "rounded-[3px] border px-2 py-1 font-readout text-[11px] transition-[background-color,color,border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]",
                         active
-                          ? "border-[#EDEAE3] bg-[#EDEAE3] font-medium text-[#050608]"
-                          : "border-[rgba(237,234,227,0.18)] bg-[#050608] text-[#A8A69F] hover:text-[#EDEAE3]",
+                          ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 font-medium text-[#EDEAE3]"
+                          : "border-[rgba(237,234,227,0.18)] bg-[#050608] text-[#A8A69F] hover:border-[#38BDF8]/40 hover:text-[#EDEAE3]",
                       )}
                     >
                       {issuerId}
@@ -710,7 +710,7 @@ export function PortfolioWorkbench({
                 type="button"
                 onClick={handleExportCsv}
                 data-testid="export-csv-button"
-                className="rounded-[2px] border border-[rgba(237,234,227,0.28)] bg-[#050608] px-3 py-1 font-readout text-[11px] text-[#EDEAE3] transition-[background-color] duration-150 hover:bg-[#141A24]"
+                className="rounded-[3px] border border-[rgba(237,234,227,0.24)] bg-[#050608] px-3 py-1 font-readout text-[11px] text-[#EDEAE3] transition-[background-color,border-color] duration-150 hover:border-[#38BDF8]/55 hover:bg-[#38BDF8]/10"
               >
                 Export CSV
               </button>
