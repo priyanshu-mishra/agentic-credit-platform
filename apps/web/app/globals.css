@@ -156,55 +156,134 @@ dialog::backdrop {
    -------------------------------------------------------------------------- */
 
 /* Canvas backgrounds (including any Tailwind /opacity modifiers like /88, /92, /94) */
-[data-theme="light"] [class*="bg-[#050608]"],
-[data-theme="light"] [class*="bg-[#06080C]"],
-[data-theme="light"] [class*="bg-[#07090D]"],
-[data-theme="light"] [class*="bg-[#0A0B0D]"] {
+[data-theme="light"] [class^="bg-[#050608]"],
+[data-theme="light"] [class*=" bg-[#050608]"],
+[data-theme="light"] [class^="bg-[#06080C]"],
+[data-theme="light"] [class*=" bg-[#06080C]"],
+[data-theme="light"] [class^="bg-[#07090D]"],
+[data-theme="light"] [class*=" bg-[#07090D]"],
+[data-theme="light"] [class^="bg-[#09090B]"],
+[data-theme="light"] [class*=" bg-[#09090B]"],
+[data-theme="light"] [class^="bg-[#0A0B0D]"],
+[data-theme="light"] [class*=" bg-[#0A0B0D]"],
+[data-theme="light"] [class^="bg-[#0D1017]"],
+[data-theme="light"] [class*=" bg-[#0D1017]"] {
   background-color: rgba(255, 255, 255, 0.92) !important;
 }
 
 [data-theme="light"] body,
-[data-theme="light"] [class~="bg-[#050608]"] {
+[data-theme="light"] [class~="bg-[#050608]"],
+[data-theme="light"] [class~="bg-[#09090B]"],
+[data-theme="light"] [class~="bg-[#0D1017]"] {
   background-color: var(--ink) !important;
 }
 
 /* Elevated card / surface backgrounds (including /opacity modifiers) */
-[data-theme="light"] [class*="bg-[#0A0C10]"],
-[data-theme="light"] [class*="bg-[#0A0D13]"],
-[data-theme="light"] [class*="bg-[#0C0F14]"],
-[data-theme="light"] [class*="bg-[#111317]"] {
+[data-theme="light"] [class^="bg-[#0A0C10]"],
+[data-theme="light"] [class*=" bg-[#0A0C10]"],
+[data-theme="light"] [class^="bg-[#0A0D13]"],
+[data-theme="light"] [class*=" bg-[#0A0D13]"],
+[data-theme="light"] [class^="bg-[#0C0F14]"],
+[data-theme="light"] [class*=" bg-[#0C0F14]"],
+[data-theme="light"] [class^="bg-[#101013]"],
+[data-theme="light"] [class*=" bg-[#101013]"],
+[data-theme="light"] [class^="bg-[#10141C]"],
+[data-theme="light"] [class*=" bg-[#10141C]"],
+[data-theme="light"] [class^="bg-[#111317]"],
+[data-theme="light"] [class*=" bg-[#111317]"],
+[data-theme="light"] [class^="bg-[#11151C]"],
+[data-theme="light"] [class*=" bg-[#11151C]"],
+[data-theme="light"] [class^="bg-[#141418]"],
+[data-theme="light"] [class*=" bg-[#141418]"] {
   background-color: var(--ink-2) !important;
 }
 
-/* Hover / pill / secondary surfaces */
-[data-theme="light"] [class~="bg-[#141A24]"],
-[data-theme="light"] [class~="bg-[#16191E]"],
-[data-theme="light"] [class~="bg-[#11161F]"] {
+/* Secondary / pill / input surfaces (including /opacity modifiers) */
+[data-theme="light"] [class^="bg-[#11161F]"],
+[data-theme="light"] [class*=" bg-[#11161F]"],
+[data-theme="light"] [class^="bg-[#141A24]"],
+[data-theme="light"] [class*=" bg-[#141A24]"],
+[data-theme="light"] [class^="bg-[#16161B]"],
+[data-theme="light"] [class*=" bg-[#16161B]"],
+[data-theme="light"] [class^="bg-[#16191E]"],
+[data-theme="light"] [class*=" bg-[#16191E]"],
+[data-theme="light"] [class^="bg-[#1A1E26]"],
+[data-theme="light"] [class*=" bg-[#1A1E26]"],
+[data-theme="light"] [class^="bg-[#1C1C22]"],
+[data-theme="light"] [class*=" bg-[#1C1C22]"],
+[data-theme="light"] [class^="bg-[#1C2027]"],
+[data-theme="light"] [class*=" bg-[#1C2027]"],
+[data-theme="light"] [class^="bg-[#1E1E24]"],
+[data-theme="light"] [class*=" bg-[#1E1E24]"],
+[data-theme="light"] [class^="bg-[#222228]"],
+[data-theme="light"] [class*=" bg-[#222228]"],
+[data-theme="light"] [class^="bg-[#23272E]"],
+[data-theme="light"] [class*=" bg-[#23272E]"] {
   background-color: var(--haze) !important;
 }
 
-[data-theme="light"] [class~="hover:bg-[#0A0C10]"]:hover,
-[data-theme="light"] [class~="hover:bg-[#141A24]"]:hover,
-[data-theme="light"] [class~="hover:bg-[#16191E]"]:hover {
+/* Hover & focus dark surface remapping (including /opacity modifiers) */
+[data-theme="light"] [class*="hover:bg-[#0A0C10]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#0D1017]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#10141C]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#111317]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#11151C]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#141A24]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#16161B]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#16191E]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#1C1C22]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#1C2027]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#1E1E24]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#222228]"]:hover,
+[data-theme="light"] [class*="hover:bg-[#23272E]"]:hover {
   background-color: var(--haze) !important;
 }
 
-/* Primary inverted bone CTA buttons -> Deep navy ink button with warm paper text */
+[data-theme="light"] [class*="focus:bg-[#0A0C10]"]:focus {
+  background-color: var(--ink-2) !important;
+}
+
+/* Primary inverted bone/white CTA buttons & active pills -> Deep navy ink with warm paper text */
 [data-theme="light"] [class~="bg-[#EDEAE3]"],
-[data-theme="light"] [class~="bg-[#F0ECE4]"] {
+[data-theme="light"] [class~="bg-[#F0ECE4]"],
+[data-theme="light"] [class~="bg-[#F4F4F5]"] {
   background-color: #0D1B2A !important;
   color: #F7F5F0 !important;
   border-color: #0D1B2A !important;
 }
 
 [data-theme="light"] [class~="bg-[#EDEAE3]"][class~="text-[#050608]"],
-[data-theme="light"] [class~="bg-[#F0ECE4]"][class~="text-[#050608]"] {
+[data-theme="light"] [class~="bg-[#F0ECE4]"][class~="text-[#050608]"],
+[data-theme="light"] [class~="bg-[#F4F4F5]"][class~="text-[#09090B]"],
+[data-theme="light"] [class~="bg-[#EDEAE3]"] [class*="text-[#050608]"],
+[data-theme="light"] [class~="bg-[#F0ECE4]"] [class*="text-[#050608]"],
+[data-theme="light"] [class~="bg-[#F4F4F5]"] [class*="text-[#09090B]"] {
   color: #F7F5F0 !important;
 }
 
-[data-theme="light"] [class~="bg-[#EDEAE3]"]:hover,
-[data-theme="light"] [class~="bg-[#F0ECE4]"]:hover {
+[data-theme="light"] [class~="bg-[#EDEAE3]"]:not([class~="rounded-full"]):hover,
+[data-theme="light"] [class~="bg-[#F0ECE4]"]:not([class~="rounded-full"]):hover,
+[data-theme="light"] [class~="bg-[#F4F4F5]"]:not([class~="rounded-full"]):hover {
   background-color: #1B2F45 !important;
+  color: #F7F5F0 !important;
+}
+
+/* Active tab / pressed pill whose child backdrop uses an inverted bone/white pill */
+[data-theme="light"] [aria-selected="true"][class~="text-[#050608]"],
+[data-theme="light"] [aria-pressed="true"][class~="text-[#050608]"],
+[data-theme="light"] [aria-selected="true"][class~="text-[#09090B]"],
+[data-theme="light"] [aria-pressed="true"][class~="text-[#09090B]"],
+[data-theme="light"] [aria-selected="true"]:has([class~="bg-[#EDEAE3]"]),
+[data-theme="light"] [aria-pressed="true"]:has([class~="bg-[#EDEAE3]"]),
+[data-theme="light"] [aria-selected="true"]:has([class~="bg-[#F0ECE4]"]),
+[data-theme="light"] [aria-pressed="true"]:has([class~="bg-[#F0ECE4]"]),
+[data-theme="light"] [aria-selected="true"]:has([class~="bg-[#F4F4F5]"]),
+[data-theme="light"] [aria-pressed="true"]:has([class~="bg-[#F4F4F5]"]) {
+  color: #F7F5F0 !important;
+}
+
+[data-theme="light"] [class~="file:bg-[#EDEAE3]"]::file-selector-button {
+  background-color: #0D1B2A !important;
   color: #F7F5F0 !important;
 }
 
@@ -212,83 +291,148 @@ dialog::backdrop {
 [data-theme="light"] [class~="text-[#EDEAE3]"],
 [data-theme="light"] [class~="text-[#F5F2EB]"],
 [data-theme="light"] [class~="text-[#F0ECE4]"],
+[data-theme="light"] [class~="text-[#F4F4F5]"],
 [data-theme="light"] [class~="text-[#E6E8EB]"],
 [data-theme="light"] [class~="text-[#E2DFD7]"],
 [data-theme="light"] [class~="text-[#D8D5CD]"],
-[data-theme="light"] [class~="text-white"]:not([class*="bg-[#0D1B2A]"]):not([class*="bg-[#EDEAE3]"]) {
+[data-theme="light"] [class~="text-[#D4D4D8]"],
+[data-theme="light"] [class~="text-[#C8CDD5]"],
+[data-theme="light"] [class~="text-[#C4C9D1]"],
+[data-theme="light"] [class~="text-white"]:not([class*="bg-[#0D1B2A]"]):not([class*="bg-[#EDEAE3]"]):not([class*="bg-[#F0ECE4]"]):not([class*="bg-[#F4F4F5]"]) {
   color: var(--bone) !important;
 }
 
 [data-theme="light"] [class~="hover:text-[#EDEAE3]"]:hover,
 [data-theme="light"] [class~="hover:text-[#F5F2EB]"]:hover,
+[data-theme="light"] [class~="hover:text-[#F4F4F5]"]:hover,
+[data-theme="light"] [class~="hover:text-[#E6E8EB]"]:hover,
+[data-theme="light"] [class~="hover:text-[#D4D4D8]"]:hover,
+[data-theme="light"] [class~="focus:text-[#EDEAE3]"]:focus,
 [data-theme="light"] .group:hover [class~="group-hover:text-[#EDEAE3]"] {
   color: var(--bone) !important;
 }
 
 /* Secondary text */
 [data-theme="light"] [class~="text-[#A8A69F]"],
-[data-theme="light"] [class~="text-[#B8B5AD]"] {
+[data-theme="light"] [class~="text-[#B8B5AD]"],
+[data-theme="light"] [class~="text-[#A1A1AA]"] {
   color: var(--bone-2) !important;
 }
 
 /* Muted text */
 [data-theme="light"] [class~="text-[#8C8A84]"],
-[data-theme="light"] [class~="text-[#8B929C]"] {
+[data-theme="light"] [class~="text-[#8B929C]"],
+[data-theme="light"] [class~="text-[#71717A]"] {
   color: var(--bone-3) !important;
 }
 
 /* Semantic accent text tuned for light paper contrast */
 [data-theme="light"] [class~="text-[#45E0BC]"],
 [data-theme="light"] [class~="text-[#34D399]"],
-[data-theme="light"] [class~="text-[#2DD4BF]"] {
+[data-theme="light"] [class~="text-[#2DD4BF]"],
+[data-theme="light"] [class~="text-[#5EEAD4]"],
+[data-theme="light"] [class~="hover:text-[#5EEAD4]"]:hover,
+[data-theme="light"] [class~="hover:text-[#2DD4BF]"]:hover,
+[data-theme="light"] .group:hover [class~="group-hover:text-[#45E0BC]"] {
   color: var(--data-mint) !important;
 }
 
 [data-theme="light"] [class~="text-[#6C9CFF]"],
-[data-theme="light"] [class~="text-[#38BDF8]"] {
+[data-theme="light"] [class~="text-[#38BDF8]"],
+[data-theme="light"] [class~="text-[#93C5FD]"],
+[data-theme="light"] [class~="text-[#60A5FA]"] {
   color: var(--data-blue) !important;
 }
 
 [data-theme="light"] [class~="text-[#FFB020]"],
-[data-theme="light"] [class~="text-[#F59E0B]"] {
+[data-theme="light"] [class~="text-[#F59E0B]"],
+[data-theme="light"] [class~="text-[#FFD17A]"],
+[data-theme="light"] [class~="text-[#FBBF24]"] {
   color: var(--data-amber) !important;
 }
 
 [data-theme="light"] [class~="text-[#FF5A45]"],
-[data-theme="light"] [class~="text-[#F87171]"] {
+[data-theme="light"] [class~="text-[#F87171]"],
+[data-theme="light"] [class~="text-[#FCA5A5]"],
+[data-theme="light"] [class~="text-[#FF8B7B]"],
+[data-theme="light"] [class~="hover:text-[#FF5A45]"]:hover {
   color: var(--data-vermilion) !important;
 }
 
 /* Hairline borders */
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.16)]"],
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.14)]"],
 [data-theme="light"] [class~="border-[rgba(237,234,227,0.13)]"],
 [data-theme="light"] [class~="border-[rgba(237,234,227,0.12)]"],
 [data-theme="light"] [class~="border-[rgba(237,234,227,0.1)]"],
 [data-theme="light"] [class~="border-[rgba(237,234,227,0.08)]"],
-[data-theme="light"] [class~="border-[#23272E]"] {
+[data-theme="light"] [class^="border-[#222228]"],
+[data-theme="light"] [class*=" border-[#222228]"],
+[data-theme="light"] [class^="border-[#23272E]"],
+[data-theme="light"] [class*=" border-[#23272E]"],
+[data-theme="light"] [class^="border-[#2D333D]"],
+[data-theme="light"] [class*=" border-[#2D333D]"],
+[data-theme="light"] [class^="border-[#2E2E36]"],
+[data-theme="light"] [class*=" border-[#2E2E36]"] {
   border-color: var(--rule) !important;
 }
 
 [data-theme="light"] [class~="border-[rgba(237,234,227,0.18)]"],
 [data-theme="light"] [class~="border-[rgba(237,234,227,0.2)]"],
 [data-theme="light"] [class~="border-[rgba(237,234,227,0.22)]"],
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.24)]"],
 [data-theme="light"] [class~="border-[rgba(237,234,227,0.28)]"],
-[data-theme="light"] [class~="border-[rgba(237,234,227,0.36)]"] {
+[data-theme="light"] [class~="border-[rgba(237,234,227,0.36)]"],
+[data-theme="light"] [class^="border-[#34343D]"],
+[data-theme="light"] [class*=" border-[#34343D]"],
+[data-theme="light"] [class^="border-[#3A3A44]"],
+[data-theme="light"] [class*=" border-[#3A3A44]"],
+[data-theme="light"] [class^="border-[#3E4652]"],
+[data-theme="light"] [class*=" border-[#3E4652]"],
+[data-theme="light"] [class^="border-[#3F3F46]"],
+[data-theme="light"] [class*=" border-[#3F3F46]"],
+[data-theme="light"] [class^="border-[#52525B]"],
+[data-theme="light"] [class*=" border-[#52525B]"],
+[data-theme="light"] [class^="border-[#D4D4D8]"],
+[data-theme="light"] [class*=" border-[#D4D4D8]"] {
   border-color: var(--rule-2) !important;
 }
 
-[data-theme="light"] [class~="border-[#EDEAE3]"] {
+[data-theme="light"] [class~="border-[#EDEAE3]"],
+[data-theme="light"] [class~="border-[#F4F4F5]"] {
   border-color: var(--bone) !important;
 }
 
-[data-theme="light"] [class~="hover:border-[rgba(237,234,227,0.36)]"]:hover,
-[data-theme="light"] [class~="hover:border-[#EDEAE3]"]:hover {
+[data-theme="light"] [class*="hover:border-[#2E2E36]"]:hover,
+[data-theme="light"] [class*="hover:border-[#34343D]"]:hover,
+[data-theme="light"] [class*="hover:border-[#3A3A44]"]:hover,
+[data-theme="light"] [class*="hover:border-[#3E4652]"]:hover,
+[data-theme="light"] [class*="hover:border-[#3F3F46]"]:hover,
+[data-theme="light"] [class*="hover:border-[rgba(237,234,227,0.28)]"]:hover,
+[data-theme="light"] [class*="hover:border-[rgba(237,234,227,0.32)]"]:hover,
+[data-theme="light"] [class*="hover:border-[rgba(237,234,227,0.34)]"]:hover {
+  border-color: var(--rule-2) !important;
+}
+
+[data-theme="light"] [class*="hover:border-[rgba(237,234,227,0.36)]"]:hover,
+[data-theme="light"] [class*="hover:border-[rgba(237,234,227,0.38)]"]:hover,
+[data-theme="light"] [class*="hover:border-[#EDEAE3]"]:hover,
+[data-theme="light"] [class*="focus:border-[#EDEAE3]"]:focus,
+[data-theme="light"] [class*="focus:border-[#F4F4F5]"]:focus {
   border-color: var(--bone) !important;
 }
 
 /* Subtle rule dividers */
+[data-theme="light"] [class~="bg-[rgba(237,234,227,0.12)]"],
 [data-theme="light"] [class~="bg-[rgba(237,234,227,0.13)]"],
+[data-theme="light"] [class~="bg-[rgba(237,234,227,0.16)]"],
 [data-theme="light"] [class~="bg-[rgba(237,234,227,0.18)]"] {
   background-color: var(--rule) !important;
+}
+
+[data-theme="light"] [class*="divide-[#222228]"] > *,
+[data-theme="light"] [class*="divide-[rgba(237,234,227"] > * {
+  border-color: var(--rule) !important;
 }
 
 [data-theme="light"] [class~="text-[rgba(237,234,227,0.28)]"] {

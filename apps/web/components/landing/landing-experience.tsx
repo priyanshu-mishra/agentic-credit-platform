@@ -179,7 +179,7 @@ const WORKSPACE_CARDS: readonly WorkspaceCardSpec[] = [
     title: "Issuers & SEC Discovery",
     href: "/issuers",
     ctaLabel: "Explore Companies",
-    accentColor: "#EDEAE3",
+    accentColor: "var(--bone)",
     description:
       "Inspect 8 covered companies with historical credit ratios, or search live SEC EDGAR filings for any US public company.",
   },
