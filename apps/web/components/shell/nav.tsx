@@ -4,7 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-type NavIconKind = "overview" | "research" | "harness" | "rag" | "approvals" | "traces" | "issuers";
+type NavIconKind =
+  | "overview"
+  | "research"
+  | "harness"
+  | "rag"
+  | "portfolio"
+  | "approvals"
+  | "traces"
+  | "issuers";
 
 type NavItem = {
   href: string;
@@ -18,6 +26,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/research", label: "Research", icon: "research" },
   { href: "/harness", label: "Harness", icon: "harness" },
   { href: "/rag", label: "Document RAG", icon: "rag" },
+  { href: "/portfolio", label: "Portfolio", icon: "portfolio" },
   { href: "/approvals", label: "Approvals", icon: "approvals" },
   { href: "/traces", label: "Traces", icon: "traces" },
   { href: "/issuers", label: "Issuers", icon: "issuers" },
@@ -61,6 +70,14 @@ function NavIcon({ kind, active }: { kind: NavIconKind; active: boolean }) {
         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className={cls}>
           <path d="M3.5 2.5h6l3 3v8h-9v-11Z" strokeLinejoin="round" />
           <path d="M9.5 2.5v3h3M5.5 8h5M5.5 10.5h3.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "portfolio":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className={cls}>
+          <path d="M2.5 13h11" strokeLinecap="round" />
+          <path d="M4 13V8.5M8 13V4.5M12 13V6.5" strokeLinecap="round" />
+          <path d="M3.5 6 7.5 3l4.5 2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "approvals":

@@ -101,6 +101,34 @@ const server = http.createServer(async (req, res) => {
   log.push({ method: req.method, path: p + url.search });
   if (p === "/healthz") return json(res, 200, { status: "ok", service: "aegis-api-stub", version: "0.0.0-stub", mode: "fixture", synthetic_data: true });
   if (p === "/v1/issuers") return json(res, 200, issuers);
+  if (p === "/v1/coverage") {
+    return json(res, 200, {
+      as_of: url.searchParams.get("as_of") ?? "2026-11-30T00:00:00Z",
+      snapshot_ids: Object.fromEntries(issuers.map((i) => [i.issuer_id, `snp_${i.issuer_id.toLowerCase()}`])),
+      issuers: issuers.map((i) => ({
+        issuer_id: i.issuer_id,
+        snapshot_id: `snp_${i.issuer_id.toLowerCase()}`,
+        source: "sec",
+        accounting_standard: i.accounting_standard,
+        currency: i.currency ?? "USD",
+        frequency: i.frequency ?? "quarterly",
+        lease_basis: "finance_leases_only",
+        periods_returned: 8,
+        periods_complete: 8,
+        null_counts: {},
+        warning_counts: {},
+        latest_filing_accepted_at: "2026-11-04T21:53:44Z",
+        facts_considered: 1200,
+        facts_rejected: 0,
+        rejection_reasons: {},
+        known_gaps: [],
+      })),
+      mixed_lease_basis: false,
+      mixed_currency: true,
+      mixed_frequency: true,
+      comparability_notes: [],
+    });
+  }
   if (p === "/v1/runs") return json(res, 200, [1, 5, 6].map((n) => detailFor(n, runId(n)).run));
   let r;
   if ((r = m(/^\/v1\/runs\/(run_[0-9a-f]{32})$/))) {
