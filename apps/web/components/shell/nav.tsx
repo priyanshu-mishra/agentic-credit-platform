@@ -35,7 +35,7 @@ const NAV_ITEMS: NavItem[] = [
 function NavIcon({ kind, active }: { kind: NavIconKind; active: boolean }) {
   const cls = cn(
     "h-[14px] w-[14px] shrink-0 transition-[color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
-    active ? "text-[#EDEAE3]" : "text-[#8C8A84] group-hover:text-[#EDEAE3]",
+    active ? "text-[var(--nav-active-bar)]" : "text-[#8C8A84] group-hover:text-[#EDEAE3]",
   );
 
   switch (kind) {
@@ -125,14 +125,14 @@ export function Nav() {
                 className={cn(
                   "group relative flex items-center gap-2.5 whitespace-nowrap rounded-[2px] px-2.5 py-1.5 text-[13px] transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
                   on
-                    ? "bg-[#0A0C10] font-medium text-[#EDEAE3]"
-                    : "text-[#A8A69F] hover:bg-[#0A0C10] hover:text-[#EDEAE3]",
+                    ? "bg-[#0A0D13] font-medium text-[#EDEAE3]"
+                    : "text-[#A8A69F] hover:bg-[#141A24] hover:text-[#EDEAE3]",
                 )}
               >
                 {on ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-y-1 left-0 hidden w-[2px] bg-[#EDEAE3] md:block"
+                    className="absolute inset-y-1 left-0 hidden w-[2px] bg-[var(--nav-active-bar)] md:block"
                   />
                 ) : null}
                 <NavIcon kind={item.icon} active={on} />

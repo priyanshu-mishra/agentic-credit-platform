@@ -12,6 +12,8 @@ Project license: MIT (see `LICENSE`).
 | pathspec | 1.1.1 | MPL-2.0 | Transitive (mypy, dev) | Dev only. |
 | typing_extensions | 4.16.0 | PSF-2.0 | Transitive | Permissive. |
 | @fontsource-variable/archivo | 5.3.1 | OFL-1.1 | Self-hosted display/UI variable font | Permissive open font license; bundled locally in `apps/web` with zero external font CDN calls. |
+| @fontsource-variable/fraunces | 5.3.1 | OFL-1.1 | Self-hosted editorial display serif variable font | Permissive open font license; bundled locally in `apps/web` with zero external font CDN calls. |
+| @fontsource-variable/plus-jakarta-sans | 5.3.1 | OFL-1.1 | Self-hosted UI sans-serif variable font | Permissive open font license; bundled locally in `apps/web` with zero external font CDN calls. |
 | @fontsource-variable/martian-mono | 5.3.1 | OFL-1.1 | Self-hosted monospace readout variable font | Permissive open font license; bundled locally in `apps/web` with zero external font CDN calls. |
 
 ## Python runtime (direct)

@@ -498,7 +498,7 @@ export function HarnessStudio({
         role="tablist"
         aria-label="Harness studio views"
         data-testid="harness-view-switcher"
-        className="inline-flex rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#050608] p-0.5"
+        className="inline-flex gap-1 rounded-[3px] border border-[rgba(237,234,227,0.16)] bg-[#050608] p-1"
       >
         <button
           type="button"
@@ -507,10 +507,10 @@ export function HarnessStudio({
           onClick={() => setActiveView("swarm")}
           data-testid="harness-tab-swarm"
           className={cn(
-            "rounded-[2px] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.02em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDEAE3]",
+            "rounded-[3px] border px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.02em] transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]",
             activeView === "swarm"
-              ? "bg-[#EDEAE3] text-[#050608]"
-              : "text-[#A8A69F] hover:text-[#EDEAE3]",
+              ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 text-[#EDEAE3]"
+              : "border-transparent text-[#A8A69F] hover:text-[#EDEAE3]",
           )}
         >
           Swarm launcher
@@ -522,10 +522,10 @@ export function HarnessStudio({
           onClick={() => setActiveView("benchmarks")}
           data-testid="harness-tab-benchmarks"
           className={cn(
-            "rounded-[2px] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.02em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDEAE3]",
+            "rounded-[3px] border px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.02em] transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]",
             activeView === "benchmarks"
-              ? "bg-[#EDEAE3] text-[#050608]"
-              : "text-[#A8A69F] hover:text-[#EDEAE3]",
+              ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 text-[#EDEAE3]"
+              : "border-transparent text-[#A8A69F] hover:text-[#EDEAE3]",
           )}
         >
           Architecture benchmarks
@@ -540,7 +540,7 @@ export function HarnessStudio({
       <FadeIn>
         <div
           aria-label="Swarm operational summary"
-          className="grid grid-cols-2 divide-y divide-[rgba(237,234,227,0.13)] rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10] sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+          className="grid grid-cols-2 divide-y divide-[rgba(237,234,227,0.13)] rounded-[3px] border border-[rgba(237,234,227,0.14)] border-t-2 border-t-[#38BDF8]/55 bg-[#0A0C10] sm:grid-cols-4 sm:divide-x sm:divide-y-0"
         >
           <div className="px-4 py-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8C8A84]">
@@ -622,12 +622,12 @@ export function HarnessStudio({
         <FadeIn delay={0.04} className="min-w-0">
           <section
             aria-label="Parallel multi-agent batch launcher"
-            className="rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10]"
+            className="rounded-[3px] border border-[rgba(237,234,227,0.14)] border-t-2 border-t-[#38BDF8]/50 bg-[#0A0C10]"
             data-testid="parallel-batch-launcher"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(237,234,227,0.13)] px-4 py-3">
               <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8C8A84]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
                   Batch Builder
                 </p>
                 <h2 className="mt-0.5 text-sm font-medium text-[#EDEAE3]">
@@ -677,15 +677,22 @@ export function HarnessStudio({
                         type="button"
                         onClick={() => applyPreset(preset)}
                         className={cn(
-                          "flex flex-col items-start rounded-[2px] border p-2.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDEAE3]",
+                          "flex flex-col items-start rounded-[3px] border p-2.5 text-left transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]",
                           active
-                            ? "border-[#EDEAE3]/55 bg-[#12161E]"
-                            : "border-[rgba(237,234,227,0.13)] bg-[#050608] hover:border-[rgba(237,234,227,0.28)] hover:bg-[#0D1017]",
+                            ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 text-[#EDEAE3]"
+                            : "border-[rgba(237,234,227,0.14)] bg-[#050608] hover:border-[#38BDF8]/40 hover:bg-[#0D1017]",
                         )}
                       >
                         <div className="flex w-full items-center justify-between gap-1.5">
                           <span className="text-xs font-medium text-[#EDEAE3]">{preset.name}</span>
-                          <span className="shrink-0 rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#A8A69F]">
+                          <span
+                            className={cn(
+                              "shrink-0 rounded-[3px] border px-1.5 py-0.5 font-mono text-[10px] tabular-nums",
+                              active
+                                ? "border-[#38BDF8]/45 bg-[#38BDF8]/15 text-[#38BDF8]"
+                                : "border-[rgba(237,234,227,0.16)] bg-[#0A0C10] text-[#A8A69F]",
+                            )}
+                          >
                             {preset.runCountLabel}
                           </span>
                         </div>
@@ -713,11 +720,11 @@ export function HarnessStudio({
                 {tasks.map((task, index) => (
                   <div
                     key={task.id}
-                    className="rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#050608] p-3"
+                    className="rounded-[3px] border border-[rgba(237,234,227,0.14)] bg-[#050608] p-3"
                   >
                     <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2">
-                        <span className="shrink-0 rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#A8A69F]">
+                        <span className="shrink-0 rounded-[3px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#A8A69F]">
                           #{index + 1}
                         </span>
                         <span className="truncate text-xs font-medium text-[#EDEAE3]">
@@ -750,10 +757,10 @@ export function HarnessStudio({
                                 aria-pressed={selected}
                                 onClick={() => toggleTaskIssuer(task.id, issuerId)}
                                 className={cn(
-                                  "rounded-[2px] border px-2 py-0.5 font-mono text-[11px] transition-colors",
+                                  "rounded-[3px] border px-2 py-0.5 font-mono text-[11px] transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]",
                                   selected
-                                    ? "border-[#EDEAE3] bg-[#EDEAE3] font-semibold text-[#050608]"
-                                    : "border-[rgba(237,234,227,0.16)] bg-[#0A0C10] text-[#A8A69F] hover:border-[rgba(237,234,227,0.34)] hover:text-[#EDEAE3]",
+                                    ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 font-semibold text-[#EDEAE3]"
+                                    : "border-[rgba(237,234,227,0.16)] bg-[#0A0C10] text-[#A8A69F] hover:border-[#38BDF8]/40 hover:text-[#EDEAE3]",
                                 )}
                               >
                                 {issuerId}
@@ -771,7 +778,7 @@ export function HarnessStudio({
                           type="text"
                           value={task.asOf}
                           onChange={(e) => updateTask(task.id, { asOf: e.target.value })}
-                          className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10] px-2 py-1 font-mono text-[11px] tabular-nums text-[#EDEAE3] focus:border-[#EDEAE3]/60 focus:outline-none"
+                          className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2.5 py-1.5 font-mono text-[11px] tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                         />
                       </label>
                     </div>
@@ -784,7 +791,7 @@ export function HarnessStudio({
                         rows={2}
                         value={task.question}
                         onChange={(e) => updateTask(task.id, { question: e.target.value })}
-                        className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10] px-2.5 py-1.5 text-xs leading-relaxed text-[#EDEAE3] placeholder:text-[#8C8A84] focus:border-[#EDEAE3]/60 focus:outline-none"
+                        className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2.5 py-1.5 text-xs leading-relaxed text-[#EDEAE3] placeholder:text-[#8C8A84] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                       />
                     </label>
                   </div>
@@ -792,7 +799,7 @@ export function HarnessStudio({
               </div>
 
               {/* Collapsible Budget Guardrails */}
-              <details className="group rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#050608]">
+              <details className="group rounded-[3px] border border-[rgba(237,234,227,0.14)] bg-[#050608]">
                 <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-xs font-medium text-[#EDEAE3] transition-colors hover:bg-[#0D1017]">
                   <span className="flex items-center gap-2">
                     <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A8A69F]">
@@ -824,7 +831,7 @@ export function HarnessStudio({
                           max_model_calls: Math.max(1, Math.min(64, Number(e.target.value) || 1)),
                         }))
                       }
-                      className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#EDEAE3] focus:border-[#EDEAE3]/60 focus:outline-none"
+                      className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                     />
                   </label>
                   <label className="block space-y-1">
@@ -846,7 +853,7 @@ export function HarnessStudio({
                           ),
                         }))
                       }
-                      className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#EDEAE3] focus:border-[#EDEAE3]/60 focus:outline-none"
+                      className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                     />
                   </label>
                   <label className="block space-y-1">
@@ -868,7 +875,7 @@ export function HarnessStudio({
                           ),
                         }))
                       }
-                      className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#EDEAE3] focus:border-[#EDEAE3]/60 focus:outline-none"
+                      className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                     />
                   </label>
                 </div>
@@ -898,14 +905,14 @@ export function HarnessStudio({
           <FadeIn delay={0.08}>
             <section
               aria-label="Parallel swarm monitor"
-              className="rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10]"
+              className="rounded-[3px] border border-[rgba(237,234,227,0.14)] border-t-2 border-t-[#45E0BC]/50 bg-[#0A0C10]"
               data-testid="swarm-monitor"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(237,234,227,0.13)] px-4 py-3">
                 <div className="flex items-center gap-2.5">
                   <StatusPulse color={hasActiveRuns ? "teal" : "muted"} active={hasActiveRuns} />
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8C8A84]">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#45E0BC]">
                       Live Swarm &amp; Eval Telemetry
                     </p>
                     <h2 className="mt-0.5 text-sm font-medium text-[#EDEAE3]">
@@ -978,7 +985,7 @@ export function HarnessStudio({
                           <div className="flex items-center gap-1.5">
                             <Link
                               href={`/research/${run.run_id}`}
-                              className="inline-flex h-7 items-center rounded-[2px] border border-[rgba(237,234,227,0.28)] bg-[#050608] px-2.5 text-xs font-medium text-[#EDEAE3] transition-colors hover:border-[#EDEAE3] hover:bg-[#141A24]"
+                              className="inline-flex h-7 items-center rounded-[3px] border border-[rgba(237,234,227,0.24)] bg-[#050608] px-2.5 text-xs font-medium text-[#EDEAE3] transition-[background-color,border-color,color] duration-150 hover:border-[#38BDF8]/65 hover:bg-[#38BDF8]/10 hover:text-[#EDEAE3]"
                             >
                               Inspect run
                             </Link>
@@ -1011,12 +1018,15 @@ export function HarnessStudio({
           <FadeIn delay={0.16}>
             <section
               aria-label="Evaluation and verification audit matrix"
-              className="rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10]"
+              className="rounded-[3px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10]"
               data-testid="eval-audit-matrix"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(237,234,227,0.13)] px-4 py-3">
                 <div>
-                  <h2 className="text-sm font-medium text-[#EDEAE3]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
+                    Audit Matrix
+                  </p>
+                  <h2 className="mt-0.5 text-sm font-medium text-[#EDEAE3]">
                     Verification &amp; evaluation audit matrix
                   </h2>
                   <p className="text-xs text-[#8C8A84]">

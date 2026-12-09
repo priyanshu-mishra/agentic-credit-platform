@@ -661,12 +661,12 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
       <FadeIn>
         <section
           aria-label="Paired architecture benchmark launcher"
-          className="rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10]"
+          className="rounded-[3px] border border-[rgba(237,234,227,0.14)] border-t-2 border-t-[#38BDF8]/55 bg-[#0A0C10]"
           data-testid="paired-trial-launcher"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(237,234,227,0.13)] px-4 py-3">
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8C8A84]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
                 Paired Trial Launcher
               </p>
               <h2 className="mt-0.5 text-sm font-medium text-[#EDEAE3]">
@@ -714,10 +714,10 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                       aria-pressed={selected}
                       onClick={() => toggleIssuer(issuerId)}
                       className={cn(
-                        "rounded-[2px] border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDEAE3]",
+                        "rounded-[3px] border px-2.5 py-1 font-mono text-xs transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]",
                         selected
-                          ? "border-[#EDEAE3] bg-[#EDEAE3] font-semibold text-[#050608]"
-                          : "border-[rgba(237,234,227,0.16)] bg-[#050608] text-[#A8A69F] hover:border-[rgba(237,234,227,0.34)] hover:text-[#EDEAE3]",
+                          ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 font-semibold text-[#EDEAE3]"
+                          : "border-[rgba(237,234,227,0.16)] bg-[#050608] text-[#A8A69F] hover:border-[#38BDF8]/40 hover:text-[#EDEAE3]",
                       )}
                     >
                       {issuerId}
@@ -740,7 +740,7 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                 rows={3}
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] px-3 py-2 text-xs leading-relaxed text-[#EDEAE3] placeholder:text-[#8C8A84] focus:border-[#EDEAE3]/60 focus:outline-none"
+                className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#050608] px-3 py-2 text-xs leading-relaxed text-[#EDEAE3] placeholder:text-[#8C8A84] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
               />
             </label>
           </div>
@@ -779,12 +779,12 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
       <FadeIn delay={0.04}>
         <section
           aria-label="Architecture side-by-side comparison chart"
-          className="rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10]"
+          className="rounded-[3px] border border-[rgba(237,234,227,0.14)] border-t-2 border-t-[#45E0BC]/50 bg-[#0A0C10]"
           data-testid="benchmark-comparison-chart"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(237,234,227,0.13)] px-4 py-3">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8C8A84]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#45E0BC]">
                 Side-by-Side Telemetry
               </p>
               <h2 className="mt-0.5 text-sm font-medium text-[#EDEAE3]">
@@ -796,7 +796,7 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                 <button
                   type="button"
                   onClick={() => setSelectedTrialId(null)}
-                  className="rounded-[2px] border border-[rgba(237,234,227,0.2)] bg-[#050608] px-2 py-0.5 font-mono text-[10px] text-[#A8A69F] transition-colors hover:border-[#EDEAE3] hover:text-[#EDEAE3]"
+                  className="rounded-[3px] border border-[#38BDF8]/45 bg-[#38BDF8]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#38BDF8] transition-colors hover:border-[#38BDF8]/75 hover:bg-[#38BDF8]/15"
                 >
                   Show aggregate mean
                 </button>
@@ -897,14 +897,14 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
       <FadeIn delay={0.08}>
         <section
           aria-label="Paired benchmark history table"
-          className="rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10]"
+          className="rounded-[3px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10]"
           data-testid="benchmark-history-table"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(237,234,227,0.13)] px-4 py-3">
             <div className="flex items-center gap-2.5">
               <StatusPulse color={running ? "teal" : "muted"} active={running} />
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8C8A84]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
                   Paired Benchmark History
                 </p>
                 <h2 className="mt-0.5 text-sm font-medium text-[#EDEAE3]">
@@ -965,7 +965,7 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                         }
                         className={cn(
                           "cursor-pointer transition-colors hover:bg-[#10141C]",
-                          isFocused ? "bg-[#12161E]" : "",
+                          isFocused ? "bg-[#38BDF8]/[0.08]" : "",
                         )}
                       >
                         <td className="whitespace-nowrap px-3 py-2.5 align-top">

@@ -284,11 +284,14 @@ export function RagStudio({
       <div className="space-y-4">
         <section
           aria-label="Document corpus"
-          className="rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#0A0C10] text-[#EDEAE3]"
+          className="rounded-[3px] border border-[rgba(237,234,227,0.14)] border-t-2 border-t-[#38BDF8]/50 bg-[#0A0C10] text-[#EDEAE3]"
         >
           <div className="flex items-center justify-between border-b border-[rgba(237,234,227,0.13)] px-4 py-3">
             <div>
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#EDEAE3]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
+                Indexed Corpus
+              </p>
+              <h2 className="mt-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#EDEAE3]">
                 Document Corpus
               </h2>
               <p className="mt-0.5 font-readout font-mono text-[11px] tabular-nums text-[#8C8A84]">
@@ -370,10 +373,13 @@ export function RagStudio({
         {/* Upload / Paste Memo Form */}
         <section
           aria-label="Add document to corpus"
-          className="rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#0A0C10] text-[#EDEAE3]"
+          className="rounded-[3px] border border-[rgba(237,234,227,0.14)] bg-[#0A0C10] text-[#EDEAE3]"
         >
           <div className="border-b border-[rgba(237,234,227,0.13)] px-4 py-3">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#EDEAE3]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
+              Corpus Ingestion
+            </p>
+            <h2 className="mt-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#EDEAE3]">
               Ingest Filing or Credit Memo
             </h2>
             <p className="mt-0.5 text-xs text-[#8C8A84]">
@@ -394,7 +400,7 @@ export function RagStudio({
                 type="file"
                 accept=".txt,.md,text/plain,text/markdown"
                 onChange={(e) => void handleFileSelect(e)}
-                className="block w-full cursor-pointer rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] px-2.5 py-1.5 font-mono text-[11px] text-[#A8A69F] file:mr-3 file:rounded-[2px] file:border-0 file:bg-[#EDEAE3] file:px-2 file:py-0.5 file:font-mono file:text-[11px] file:font-medium file:text-[#050608]"
+                className="block w-full cursor-pointer rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#050608] px-2.5 py-1.5 font-mono text-[11px] text-[#A8A69F] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none file:mr-3 file:rounded-[3px] file:border-0 file:bg-[#EDEAE3] file:px-2 file:py-0.5 file:font-mono file:text-[11px] file:font-medium file:text-[#050608]"
               />
             </div>
 
@@ -412,7 +418,7 @@ export function RagStudio({
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. UPS Q3 2026 Senior Notes Indenture Excerpt"
                 maxLength={160}
-                className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] px-2.5 py-1.5 text-xs text-[#EDEAE3] placeholder:text-[#8C8A84] focus:border-[#45E0BC] focus:outline-none"
+                className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#050608] px-2.5 py-1.5 text-xs text-[#EDEAE3] placeholder:text-[#8C8A84] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
               />
             </div>
 
@@ -428,7 +434,7 @@ export function RagStudio({
                   id="rag-source-type"
                   value={sourceType}
                   onChange={(e) => setSourceType(e.target.value as RagSourceType)}
-                  className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] px-2.5 py-1.5 font-mono text-xs text-[#EDEAE3] focus:border-[#45E0BC] focus:outline-none"
+                  className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#050608] px-2.5 py-1.5 font-mono text-xs text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                 >
                   {SOURCE_TYPES.map((st) => (
                     <option key={st.value} value={st.value}>
@@ -451,7 +457,7 @@ export function RagStudio({
                   onChange={(e) => setIssuerId(e.target.value)}
                   placeholder="UPS"
                   maxLength={32}
-                  className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] px-2.5 py-1.5 font-mono text-xs uppercase text-[#EDEAE3] placeholder:text-[#8C8A84] focus:border-[#45E0BC] focus:outline-none"
+                  className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#050608] px-2.5 py-1.5 font-mono text-xs uppercase text-[#EDEAE3] placeholder:text-[#8C8A84] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                 />
               </div>
             </div>
@@ -469,7 +475,7 @@ export function RagStudio({
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Paste credit memo, covenant language, earnings transcript, or filing excerpt..."
-                className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] px-2.5 py-2 font-mono text-[11px] leading-relaxed text-[#EDEAE3] placeholder:text-[#8C8A84] focus:border-[#45E0BC] focus:outline-none"
+                className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#050608] px-2.5 py-2 font-mono text-[11px] leading-relaxed text-[#EDEAE3] placeholder:text-[#8C8A84] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
               />
             </div>
 
@@ -477,7 +483,7 @@ export function RagStudio({
             {devMode ? (
               <div
                 data-testid="rag-dev-chunk-controls"
-                className="grid grid-cols-2 gap-2.5 rounded-[2px] border border-[rgba(69,224,188,0.3)] bg-[#050608] p-2.5"
+                className="grid grid-cols-2 gap-2.5 rounded-[3px] border border-[rgba(69,224,188,0.35)] bg-[#050608] p-2.5"
               >
                 <div>
                   <label
@@ -494,7 +500,7 @@ export function RagStudio({
                     step={50}
                     value={ragChunkSize}
                     onChange={(e) => setRagChunkSize(Number(e.target.value) || 600)}
-                    className="w-full rounded-[2px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2 py-1 font-readout font-mono text-xs tabular-nums text-[#EDEAE3]"
+                    className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2 py-1 font-readout font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -512,7 +518,7 @@ export function RagStudio({
                     step={10}
                     value={chunkOverlap}
                     onChange={(e) => setChunkOverlap(Number(e.target.value) || 0)}
-                    className="w-full rounded-[2px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2 py-1 font-readout font-mono text-xs tabular-nums text-[#EDEAE3]"
+                    className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2 py-1 font-readout font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                   />
                 </div>
               </div>
@@ -542,10 +548,13 @@ export function RagStudio({
       <div className="space-y-4">
         <section
           aria-label="Multi-agent document workflow"
-          className="rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#0A0C10] text-[#EDEAE3]"
+          className="rounded-[3px] border border-[rgba(237,234,227,0.14)] border-t-2 border-t-[#45E0BC]/50 bg-[#0A0C10] text-[#EDEAE3]"
         >
           <div className="border-b border-[rgba(237,234,227,0.13)] px-4 py-3">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#EDEAE3]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#45E0BC]">
+              Retrieval &amp; Synthesis
+            </p>
+            <h2 className="mt-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#EDEAE3]">
               Multi-Agent Document Workflow
             </h2>
             <p className="mt-0.5 text-xs text-[#8C8A84]">
@@ -556,7 +565,7 @@ export function RagStudio({
           <form onSubmit={(e) => void handleRunWorkflow(e)} className="space-y-4 p-4 text-xs">
             {/* Workflow selector */}
             <fieldset className="space-y-1.5">
-              <legend className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8A69F]">
+              <legend className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A8A69F]">
                 Specialized workflow
               </legend>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -571,10 +580,10 @@ export function RagStudio({
                         setQuestion(wf.sampleQuestion);
                       }}
                       aria-pressed={active}
-                      className={`rounded-[2px] border p-2.5 text-left transition-colors ${
+                      className={`rounded-[3px] border p-2.5 text-left transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
                         active
-                          ? "border-[#45E0BC] bg-[#11151C] text-[#EDEAE3]"
-                          : "border-[rgba(237,234,227,0.13)] bg-[#050608] text-[#A8A69F] hover:border-[rgba(237,234,227,0.28)] hover:text-[#EDEAE3]"
+                          ? "border-[#38BDF8]/70 bg-[#38BDF8]/12 text-[#EDEAE3]"
+                          : "border-[rgba(237,234,227,0.14)] bg-[#050608] text-[#A8A69F] hover:border-[#38BDF8]/40 hover:text-[#EDEAE3]"
                       }`}
                     >
                       <p className="font-mono text-xs font-semibold text-[#EDEAE3]">{wf.label}</p>
@@ -589,7 +598,7 @@ export function RagStudio({
             {docs.length > 0 ? (
               <fieldset className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <legend className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8A69F]">
+                  <legend className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A8A69F]">
                     Document scope ({selectedDocIds.length === 0 ? "all documents" : `${selectedDocIds.length} selected`})
                   </legend>
                   {selectedDocIds.length > 0 ? (
@@ -608,10 +617,10 @@ export function RagStudio({
                     return (
                       <label
                         key={doc.doc_id}
-                        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border px-2 py-1 text-[11px] transition-colors ${
+                        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border px-2 py-1 text-[11px] transition-[background-color,border-color,color] duration-150 ${
                           checked
-                            ? "border-[#45E0BC]/60 bg-[#45E0BC]/10 text-[#EDEAE3]"
-                            : "border-[rgba(237,234,227,0.14)] bg-[#050608] text-[#A8A69F] hover:border-[rgba(237,234,227,0.28)]"
+                            ? "border-[#45E0BC]/70 bg-[#45E0BC]/12 text-[#EDEAE3]"
+                            : "border-[rgba(237,234,227,0.16)] bg-[#050608] text-[#A8A69F] hover:border-[#45E0BC]/40 hover:text-[#EDEAE3]"
                         }`}
                       >
                         <input
@@ -632,7 +641,7 @@ export function RagStudio({
             <div>
               <label
                 htmlFor="rag-question"
-                className="mb-1 block font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8A69F]"
+                className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-[#A8A69F]"
               >
                 Research question
               </label>
@@ -642,7 +651,7 @@ export function RagStudio({
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Ask a credit research, covenant, or filing comparison question..."
-                className="w-full rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] px-3 py-2 text-xs leading-relaxed text-[#EDEAE3] placeholder:text-[#8C8A84] focus:border-[#45E0BC] focus:outline-none"
+                className="w-full rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#050608] px-3 py-2 text-xs leading-relaxed text-[#EDEAE3] placeholder:text-[#8C8A84] transition-[border-color,box-shadow] duration-150 hover:border-[rgba(237,234,227,0.32)] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
               />
             </div>
 
@@ -650,7 +659,7 @@ export function RagStudio({
             {devMode ? (
               <div
                 data-testid="rag-dev-topk-control"
-                className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[rgba(69,224,188,0.3)] bg-[#050608] px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-[rgba(69,224,188,0.35)] bg-[#050608] px-3 py-2"
               >
                 <label
                   htmlFor="rag-top-k"
@@ -665,7 +674,7 @@ export function RagStudio({
                   max={12}
                   value={ragTopK}
                   onChange={(e) => setRagTopK(Number(e.target.value) || 5)}
-                  className="w-20 rounded-[2px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2 py-1 text-right font-readout font-mono text-xs tabular-nums text-[#EDEAE3]"
+                  className="w-20 rounded-[3px] border border-[rgba(237,234,227,0.18)] bg-[#0A0C10] px-2 py-1 text-right font-readout font-mono text-xs tabular-nums text-[#EDEAE3] transition-[border-color,box-shadow] duration-150 focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/30 focus:outline-none"
                 />
               </div>
             ) : null}
