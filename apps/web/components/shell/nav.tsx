@@ -1,9 +1,10 @@
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-type NavIconKind = "overview" | "research" | "harness" | "approvals" | "traces" | "issuers";
+type NavIconKind = "overview" | "research" | "harness" | "rag" | "approvals" | "traces" | "issuers";
 
 type NavItem = {
   href: string;
@@ -16,6 +17,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Overview", exact: true, icon: "overview" },
   { href: "/research", label: "Research", icon: "research" },
   { href: "/harness", label: "Harness", icon: "harness" },
+  { href: "/rag", label: "Document RAG", icon: "rag" },
   { href: "/approvals", label: "Approvals", icon: "approvals" },
   { href: "/traces", label: "Traces", icon: "traces" },
   { href: "/issuers", label: "Issuers", icon: "issuers" },
@@ -23,23 +25,23 @@ const NAV_ITEMS: NavItem[] = [
 
 function NavIcon({ kind, active }: { kind: NavIconKind; active: boolean }) {
   const cls = cn(
-    "h-[15px] w-[15px] shrink-0 transition-[color] duration-150",
-    active ? "text-[#F4F4F5]" : "text-[#71717A] group-hover:text-[#A1A1AA]",
+    "h-[14px] w-[14px] shrink-0 transition-[color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+    active ? "text-[#EDEAE3]" : "text-[#8C8A84] group-hover:text-[#EDEAE3]",
   );
 
   switch (kind) {
     case "overview":
       return (
-        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
-          <rect x="2" y="2" width="5" height="5" rx="1" />
-          <rect x="9" y="2" width="5" height="5" rx="1" />
-          <rect x="2" y="9" width="5" height="5" rx="1" />
-          <rect x="9" y="9" width="5" height="5" rx="1" />
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className={cls}>
+          <rect x="2" y="2" width="5" height="5" />
+          <rect x="9" y="2" width="5" height="5" />
+          <rect x="2" y="9" width="5" height="5" />
+          <rect x="9" y="9" width="5" height="5" />
         </svg>
       );
     case "research":
       return (
-        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className={cls}>
           <path d="M3 3.5h10M3 7h7M3 10.5h5" strokeLinecap="round" />
           <circle cx="11.5" cy="11" r="2.25" />
           <path d="m13.2 12.7 1.3 1.3" strokeLinecap="round" />
@@ -47,29 +49,36 @@ function NavIcon({ kind, active }: { kind: NavIconKind; active: boolean }) {
       );
     case "harness":
       return (
-        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className={cls}>
           <circle cx="3.5" cy="8" r="1.5" />
           <circle cx="12.5" cy="4" r="1.5" />
           <circle cx="12.5" cy="12" r="1.5" />
           <path d="M5 7.4 11 4.6M5 8.6l6 2.8" strokeLinecap="round" />
         </svg>
       );
+    case "rag":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className={cls}>
+          <path d="M3.5 2.5h6l3 3v8h-9v-11Z" strokeLinejoin="round" />
+          <path d="M9.5 2.5v3h3M5.5 8h5M5.5 10.5h3.5" strokeLinecap="round" />
+        </svg>
+      );
     case "approvals":
       return (
-        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className={cls}>
           <path d="M8 2 3 4v4c0 3 2.1 5.2 5 6 2.9-.8 5-3 5-6V4L8 2Z" strokeLinejoin="round" />
           <path d="m5.8 8.2 1.5 1.5 3-3.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "traces":
       return (
-        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className={cls}>
           <path d="M2 8h2.5l1.5-3.5 2.5 7 1.5-3.5H14" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "issuers":
       return (
-        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className={cls}>
           <path d="M2.5 13.5h11" strokeLinecap="round" />
           <path d="M4 13.5V4.5l4-2 4 2v9" strokeLinejoin="round" />
           <path d="M6.5 7h3M6.5 9.5h3" strokeLinecap="round" />
@@ -83,9 +92,9 @@ export function Nav() {
   return (
     <nav
       aria-label="Primary"
-      className="shrink-0 border-b border-[#222228] bg-[#09090B] px-2 py-2 md:w-52 md:border-b-0 md:border-r md:px-2.5 md:py-3"
+      className="shrink-0 border-b border-[rgba(237,234,227,0.13)] bg-[#050608] px-2 py-2 md:w-48 md:border-b-0 md:border-r md:px-2.5 md:py-3"
     >
-      <div className="mb-2 hidden px-2.5 text-[13px] font-medium text-[#71717A] md:block">
+      <div className="mb-2 hidden px-2.5 font-readout text-[10px] uppercase tracking-[0.12em] text-[#8C8A84] md:block">
         Workbench
       </div>
       <ul className="flex gap-1 overflow-x-auto text-[13px] md:block md:space-y-0.5">
@@ -97,16 +106,16 @@ export function Nav() {
                 href={item.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "group relative flex items-center gap-2.5 whitespace-nowrap rounded px-2.5 py-1.5 text-[13px] transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "group relative flex items-center gap-2.5 whitespace-nowrap rounded-[2px] px-2.5 py-1.5 text-[13px] transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
                   on
-                    ? "bg-[#18181E] font-medium text-[#F4F4F5]"
-                    : "text-[#A1A1AA] hover:bg-[#101013] hover:text-[#F4F4F5]",
+                    ? "bg-[#0A0C10] font-medium text-[#EDEAE3]"
+                    : "text-[#A8A69F] hover:bg-[#0A0C10] hover:text-[#EDEAE3]",
                 )}
               >
                 {on ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-y-1.5 left-0 hidden w-0.5 rounded-r bg-[#FAFAFA] md:block"
+                    className="absolute inset-y-1 left-0 hidden w-[2px] bg-[#EDEAE3] md:block"
                   />
                 ) : null}
                 <NavIcon kind={item.icon} active={on} />
