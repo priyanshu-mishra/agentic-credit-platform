@@ -105,3 +105,5 @@ class PairedBenchmarkResult(BaseModel):
     latency_delta_ms: int
     token_delta: int
     verdict: str
+    simulated: bool = True
+    disclaimer: str | None = None

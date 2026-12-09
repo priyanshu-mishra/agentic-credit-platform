@@ -1,0 +1,1043 @@
+{
+  "01a188d6bcf45b90fdc3426f1cacaf5e024318091b50489dc09f01b16eae9d5f": {
+    "duration_ms": 4405,
+    "fixture_id": "01a188d6bcf45b90fdc3426f1cacaf5e024318091b50489dc09f01b16eae9d5f",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_ids\": [\"UPS\", \"VOD\", \"CMCSA\"],\n  \"focus_metrics\": [\"gross_leverage\", \"net_leverage\", \"interest_coverage\"],\n  \"tasks\": [\n    {\n      \"task_id\": \"analyze_ups\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"UPS\"\n    },\n    {\n      \"task_id\": \"analyze_vod\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"VOD\"\n    },\n    {\n      \"task_id\": \"analyze_cmcsa\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"CMCSA\"\n    },\n    {\n      \"task_id\": \"compare_all\",\n      \"kind\": \"compare_issuers\",\n      \"depends_on\": [\"analyze_ups\", \"analyze_vod\", \"analyze_cmcsa\"]\n    }\n  ],\n  \"rationale\": \"Plan a peer credit comparison for UPS, VOD, and CMCSA focusing on gross leverage, net leverage, and interest coverage, while addressing IFRS and US-GAAP lease accounting differences.\"\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 290,
+      "output_tokens": 270
+    }
+  },
+  "0319f610c2ca7c80a3d980104d0b4e60e97df79eea3adc95e17d962248edd742": {
+    "duration_ms": 1561,
+    "fixture_id": "0319f610c2ca7c80a3d980104d0b4e60e97df79eea3adc95e17d962248edd742",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_ids\": [\"UPS\", \"VOD\", \"ATT\", \"CMCSA\"],\n  \"focus_metrics\": [\"gross_leverage\", \"net_leverage\", \"interest_coverage\", \"fcf_ltm\", \"liquidity_ratio\", \"liquidity_surplus\"],\n  \"tasks\": [\n    {\n      \"task_id\": \"analyze_ups\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"UPS\",\n      \"depends_on\": []\n    },\n    {\n      \"task_id\": \"analyze_vod\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"VOD\",\n      \"depends_on\": []\n    },\n    {\n      \"task_id\": \"analyze_att\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"ATT\",\n      \"depends_on\": []\n    },\n    {\n      \"task_id\": \"analyze_cmcsa\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"CMCSA\",\n      \"depends_on\": []\n    },\n    {\n      \"task_id\": \"compare_peers\",\n      \"kind\": \"compare_issuers\",\n      \"issuer_id\": null,\n      \"depends_on\": [\"analyze_ups\", \"analyze_vod\", \"analyze_att\", \"analyze_cmcsa\"]\n    }\n  ],\n  \"rationale\": \"Analyze the credit profiles of UPS, Vodafone, AT&T, and Comcast individually and then perform a peer comparison focusing on leverage, coverage, liquidity, and free cash flow metrics.\"\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 276,
+      "output_tokens": 375
+    }
+  },
+  "03c5f3610fbd2893b529f2d77e7f83a0d9f29b4048784a5e67f9c7e6dd66eed8": {
+    "duration_ms": 4939,
+    "fixture_id": "03c5f3610fbd2893b529f2d77e7f83a0d9f29b4048784a5e67f9c7e6dd66eed8",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "CMCSA"
+        },
+        "id": "call_5445106897740047335",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3tBpvOGfMilNLx6NJ4CEsRNToNBfwdbINLq6n11NB0/vogt4LVnWgoCfVgY5+HCslx7U/nmwej9ZLtgLxL9L308nAzVGmJHSXcY8DjZgY2nWLsAkfonPHfQdedQkf48+PV49uCppks2a5PM56KT+yCxTjEqICppyBge5txbYKkpZ46Plvnqv3JaPAZg37l7XExEJV5jN9wtpoO+yRc="
+      },
+      {
+        "args": {
+          "issuer_id": "CMCSA",
+          "max_periods": 4
+        },
+        "id": "call_5445106897740049536",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 526,
+      "output_tokens": 48
+    }
+  },
+  "04eb6a70bebe0f5abb02e13cb42e3c9b3c3044ea7f7e841ea1341990e1f24661": {
+    "duration_ms": 1821,
+    "fixture_id": "04eb6a70bebe0f5abb02e13cb42e3c9b3c3044ea7f7e841ea1341990e1f24661",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"summary\": \"This summary evaluates the financial metrics for the issuers based strictly on the provided calculation table without making external estimates or assumptions.\",\n  \"comparison_claims\": [\n    {\n      \"claim_id\": \"comp_liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"issuer_ids\": [\n        \"UPS\",\n        \"CMCSA\"\n      ],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_a25a28b9bbc9cf41e3044bb2380521a68f32fe3679fc91131a6a001efd607c5e\",\n        \"calc_7c8458ecb0cd29c7eb981ddce5366658ca3f65e462e88448321a082c4c532d22\"\n      ],\n      \"statement\": \"Comparing liquidity ratios, UPS at 7.14x compares against CMCSA at 2.13x.\"\n    }\n  ],\n  \"assumptions\": [\n    \"All issuers are compared using their latest available period from the calculation table.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 1025,
+      "output_tokens": 302
+    }
+  },
+  "0937afe95ae05fefc11ebbc0e4ab33abbe28ed3478c3ba983a5804c897609253": {
+    "duration_ms": 1835,
+    "fixture_id": "0937afe95ae05fefc11ebbc0e4ab33abbe28ed3478c3ba983a5804c897609253",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"CMCSA\",\n  \"claims\": [\n    {\n      \"claim_id\": \"cmcsa-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\",\n      \"statement\": \"CMCSA reports a gross leverage of 2.61x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_aad16b83eaadf510721c27f2c3d2e5f078ca82e5325a21f28652e70fcaf80d39\",\n      \"statement\": \"CMCSA reports a net leverage of 2.38x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_5facf81b7ab86a7c3d94745ba1d0699514156fdd84962768adf15ce33b3ad5b9\",\n      \"statement\": \"CMCSA reports a free cash flow LTM of USD 19,667m for Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Gross leverage stands at 2.61x as of Q3 FY2026.\",\n    \"Net leverage stands at 2.38x as of Q3 FY2026.\",\n    \"Free cash flow (LTM) is USD 19,667m as of Q3 FY2026.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 2723,
+      "output_tokens": 551
+    }
+  },
+  "10f973f28810453fd4ff32de6f716a07de6bc695919b63fb51f721014e7fc5da": {
+    "duration_ms": 4674,
+    "fixture_id": "10f973f28810453fd4ff32de6f716a07de6bc695919b63fb51f721014e7fc5da",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "UPS",
+          "max_periods": 4
+        },
+        "id": "call_4551938517073995711",
+        "name": "get_credit_metrics",
+        "signature": "EqQBCqEBAVjVB3v0jDar8Jhg8hSKnhKJKigt67aCKfKYYQY9V52xQA2K2sdbYzmJy9p2fK6cfMNxH1hr+WeZxp0B7io5RTIhbx5WhzZmdGPiCdemX4DeSb7PYHpB2WrJ4Gi6KMiJOgc5KjrSeNs9XTI9aNrvvYfzoi67uitQoMAztvnaT6RoJAsipenwJpmvqhQMFr8tiBifjSkrUsVf9DP+qamxfWo="
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 536,
+      "output_tokens": 26
+    }
+  },
+  "149cdf904714138c45f9e93e795a70dc8957f191c5904b2cb8e1f8ebdb0d9341": {
+    "duration_ms": 5622,
+    "fixture_id": "149cdf904714138c45f9e93e795a70dc8957f191c5904b2cb8e1f8ebdb0d9341",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "For AT&T Inc. (issuer_id: ATT), there are no periods available at this as-of date, and known gaps indicate that there are no periods available at this as-of. Consequently, values for gross_leverage, net_leverage, interest_coverage, fcf_ltm, liquidity_ratio, and liquidity_surplus are unavailable, and no calculation_id exists.",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 834,
+      "output_tokens": 84
+    }
+  },
+  "16d6eb37e18764b4c74d048b8ea2c0bc9c28b7853dc128f88ecc461b1b79a58f": {
+    "duration_ms": 7491,
+    "fixture_id": "16d6eb37e18764b4c74d048b8ea2c0bc9c28b7853dc128f88ecc461b1b79a58f",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"UPS\",\n  \"claims\": [\n    {\n      \"claim_id\": \"ups-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\",\n      \"statement\": \"UPS reported a gross leverage of 2.50x as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_41f706e19ab8597a80cf72426e585f3cef3efab945d30308fa408f282afc428e\",\n      \"statement\": \"UPS reported a net leverage of 1.85x as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_42dd091a28a79fe4bcdb665112fc5bc4b3a8386556dc77bcd39444c309d70f56\",\n      \"statement\": \"UPS reported an interest coverage of 5.96x as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_daea8c60847f799cec02d8fb8b65d69432bf521dae81846c60f39dc5cad22767\",\n      \"statement\": \"UPS reported an LTM free cash flow of USD 6,351m as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a25a28b9bbc9cf41e3044bb2380521a68f32fe3679fc91131a6a001efd607c5e\",\n      \"statement\": \"UPS reported a liquidity ratio of 7.14x as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a1daa7e64cdedaeb3d1ccb2021767bf1780088414e8d27c0b0460c9c1d881559\",\n      \"statement\": \"UPS reported a liquidity surplus of USD 5,880m as of Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"UPS maintained solid leverage metrics with gross leverage at 2.50x and net leverage at 1.85x in Q3 FY2026.\",\n    \"Interest coverage for UPS stood at a comfortable 5.96x as of Q3 FY2026.\",\n    \"UPS generated USD 6,351m in LTM free cash flow by the end of Q3 FY2026.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8085,
+      "output_tokens": 990
+    }
+  },
+  "17ac83c7cf3bf3adde665eb561dabd26439e3564ee7bdff44b7a9d23ea9554e7": {
+    "duration_ms": 8277,
+    "fixture_id": "17ac83c7cf3bf3adde665eb561dabd26439e3564ee7bdff44b7a9d23ea9554e7",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"CMCSA\",\n  \"claims\": [\n    {\n      \"claim_id\": \"cmcsa-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\",\n      \"statement\": \"Comcast reports a gross leverage of 2.61x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_aad16b83eaadf510721c27f2c3d2e5f078ca82e5325a21f28652e70fcaf80d39\",\n      \"statement\": \"Comcast reports a net leverage of 2.38x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_fad4cec66d0a0b69ef9be96603ba5e8a977a6ad5075ce93698c41e51a070dd1e\",\n      \"statement\": \"Comcast reports an interest coverage ratio of 4.28x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_5facf81b7ab86a7c3d94745ba1d0699514156fdd84962768adf15ce33b3ad5b9\",\n      \"statement\": \"Comcast reports an LTM free cash flow of USD 19,667m for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_7c8458ecb0cd29c7eb981ddce5366658ca3f65e462e88448321a082c4c532d22\",\n      \"statement\": \"Comcast reports a liquidity ratio of 2.13x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_e8b9c46bac1b24f866c409fa16080fd40cdab2d6459a9ea3a5d9776ccc21bcf8\",\n      \"statement\": \"Comcast reports a liquidity surplus of USD 4,036m for Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Comcast maintains a stable gross leverage around 2.61x to 2.68x across recent periods.\",\n    \"LTM free cash flow remains strong, staying above USD 19,600m in all reported quarters for FY2026.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 7781,
+      "output_tokens": 972
+    }
+  },
+  "1a140268b3ddd20a08888b8ff18f84bb53f639f4017dc11ac907818c04566a47": {
+    "duration_ms": 11938,
+    "fixture_id": "1a140268b3ddd20a08888b8ff18f84bb53f639f4017dc11ac907818c04566a47",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"VOD\",\n  \"claims\": [\n    {\n      \"claim_id\": \"vod-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8dc5ca3dc1f36e0a38b1638d901cce0ab9b5fbe3cd07a376240f00354b235b39\",\n      \"statement\": \"Vodafone Group Plc reported gross leverage of 4.72x for the H1 FY2026 period.\"\n    },\n    {\n      \"claim_id\": \"vod-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_e6fa263d70fb7117648224caf74c80f16d12138ae920cd4f993285ff35ffc9ba\",\n      \"statement\": \"Vodafone Group Plc recorded net leverage of 4.07x as of H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8fe69c51576f845c40c62cdcf9dd9bd2c8a0070a35ffbbb9826909cbe7938d8b\",\n      \"statement\": \"Interest coverage for Vodafone Group Plc stood at -0.28x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_7af541a3198a72f78028655d05a58fcd444051e25524d23700a1dcca63bb4989\",\n      \"statement\": \"Vodafone Group Plc generated EUR 7,906m in LTM free cash flow as of H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8eb1c0b6b2b92a7929b78f664e5eeb0550b117a27e2f0ed6f86eaf898c348ab0\",\n      \"statement\": \"The liquidity ratio for Vodafone Group Plc was 0.97x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_015ca3c6cac2291b974867faa684d35f10323e4b3bbbc59d013009453532edb1\",\n      \"statement\": \"Vodafone Group Plc posted a liquidity surplus of EUR -189m for H1 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Vodafone Group Plc maintains a semiannual reporting frequency under IFRS.\",\n    \"Gross and net leverage metrics incorporate operating profit plus D&A as reported in SEC filings.\",\n    \"Liquidity metrics and coverage are derived strictly from available company reported figures.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8123,
+      "output_tokens": 969
+    }
+  },
+  "25772ccd9fabcfa12dbe06d20b1a24436b9e8328b7c4e2779150d4abf90c441a": {
+    "duration_ms": 6510,
+    "fixture_id": "25772ccd9fabcfa12dbe06d20b1a24436b9e8328b7c4e2779150d4abf90c441a",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\"issuer_id\": \"ATT\", \"claims\": [{\"claim_id\": \"att-gross_leverage\", \"metric\": \"gross_leverage\", \"period_label\": \"none\", \"calculation_id\": \"calc_0000000000000000000000000000000000000000000000000000000000000000\", \"statement\": \"Data is missing or null for ATT as of the system cutoff.\"}], \"observations\": [\"No periods available at this as-of for ATT.\"]}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 535,
+      "output_tokens": 148
+    }
+  },
+  "2c727acea98e6e0487f64cb60b7e73e2cca807a597a89ea03902298d251b0158": {
+    "duration_ms": 1001,
+    "fixture_id": "2c727acea98e6e0487f64cb60b7e73e2cca807a597a89ea03902298d251b0158",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "VOD"
+        },
+        "id": "call_11872743620815988690",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3t8TwcsfrNo1AxrJUNS12t7+px+u4mviamfhF0smL+hhy6sG9ZA5/fZu0GvEV3TZQgPBf9ruTVBDvtZfzD1YbJr/ex/wMVOkM9qUZNvPxE8CDiZQo1qVFCQtF1VZFfi8Oc2RWScNQS9kqDfm8618pQJtBqA9G8Fh2SJr+5XgjMkhmAmOU3wp1YY4Ai/HW10eCNOtigS90HRw7DUEpk="
+      },
+      {
+        "args": {
+          "issuer_id": "VOD",
+          "max_periods": 4
+        },
+        "id": "call_11872743620815990009",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 525,
+      "output_tokens": 48
+    }
+  },
+  "34a93a96c107ddf691c018c25670dc93874c826586fe9fb34f79c9404f4d942d": {
+    "duration_ms": 4287,
+    "fixture_id": "34a93a96c107ddf691c018c25670dc93874c826586fe9fb34f79c9404f4d942d",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"summary\": \"The credit profile comparison shows varying degrees of leverage, coverage, and liquidity across the issuers based on latest available periods. Certain issuers demonstrate strong coverage and lower leverage metrics while others exhibit higher leverage profiles and compressed interest coverage. Currency differences are acknowledged by comparing ratios and avoiding direct cross-currency currency amount comparisons.\",\n  \"comparison_claims\": [\n    {\n      \"claim_id\": \"comp_claim_gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"issuer_ids\": [\"UPS\", \"CMCSA\", \"VOD\"],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\",\n        \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\",\n        \"calc_8dc5ca3dc1f36e0a38b1638d901cce0ab9b5fbe3cd07a376240f00354b235b39\"\n      ],\n      \"supporting_claim_ids\": [\n        \"ups-gross_leverage\",\n        \"cmcsa-gross_leverage\",\n        \"vod-gross_leverage\"\n      ],\n      \"statement\": \"Comparing gross leverage, UPS at 2.50x is lower than Comcast at 2.61x and Vodafone at 4.72x.\"\n    },\n    {\n      \"claim_id\": \"comp_claim_net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"issuer_ids\": [\"UPS\", \"CMCSA\", \"VOD\"],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_41f706e19ab8597a80cf72426e585f3cef3efab945d30308fa408f282afc428e\",\n        \"calc_aad16b83eaadf510721c27f2c3d2e5f078ca82e5325a21f28652e70fcaf80d39\",\n        \"calc_e6fa263d70fb7117648224caf74c80f16d12138ae920cd4f993285ff35ffc9ba\"\n      ],\n      \"supporting_claim_ids\": [\n        \"ups-net_leverage\",\n        \"cmcsa-net_leverage\",\n        \"vod-net_leverage\"\n      ],\n      \"statement\": \"Comparing net leverage, UPS at 1.85x is lower than Comcast at 2.38x and Vodafone at 4.07x.\"\n    },\n    {\n      \"claim_id\": \"comp_claim_interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"issuer_ids\": [\"UPS\", \"CMCSA\", \"VOD\"],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_42dd091a28a79fe4bcdb665112fc5bc4b3a8386556dc77bcd39444c309d70f56\",\n        \"calc_fad4cec66d0a0b69ef9be96603ba5e8a977a6ad5075ce93698c41e51a070dd1e\",\n        \"calc_8fe69c51576f845c40c62cdcf9dd9bd2c8a0070a35ffbbb9826909cbe7938d8b\"\n      ],\n      \"supporting_claim_ids\": [\n        \"ups-interest_coverage\",\n        \"cmcsa-interest_coverage\",\n        \"vod-interest_coverage\"\n      ],\n      \"statement\": \"Comparing interest coverage, UPS is at 5.96x, Comcast is at 4.28x, and Vodafone is at -0.28x.\"\n    },\n    {\n      \"claim_id\": \"comp_claim_liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"issuer_ids\": [\"UPS\", \"CMCSA\", \"VOD\"],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_a25a28b9bbc9cf41e3044bb2380521a68f32fe3679fc91131a6a001efd607c5e\",\n        \"calc_7c8458ecb0cd29c7eb981ddce5366658ca3f65e462e88448321a082c4c532d22\",\n        \"calc_8eb1c0b6b2b92a7929b78f664e5eeb0550b117a27e2f0ed6f86eaf898c348ab0\"\n      ],\n      \"supporting_claim_ids\": [\n        \"ups-liquidity_ratio\",\n        \"cmcsa-liquidity_ratio\",\n        \"vod-liquidity_ratio\"\n      ],\n      \"statement\": \"Comparing liquidity ratio, UPS stands at 7.14x, Comcast at 2.13x, and Vodafone at 0.97x.\"\n    }\n  ],\n  \"assumptions\": [\n    \"Lease accounting and reported debt definitions vary across jurisdictions and issuers.\",\n    \"Reporting currencies are distinct and not converted or combined.\",\n    \"Reporting frequencies and period ends reflect the latest reported data available for each issuer.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 2366,
+      "output_tokens": 1508
+    }
+  },
+  "37bd2942db76eb190ca063018a7c6cab4df2beef69c42598aedcc943a2ee8396": {
+    "duration_ms": 2963,
+    "fixture_id": "37bd2942db76eb190ca063018a7c6cab4df2beef69c42598aedcc943a2ee8396",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "VOD"
+        },
+        "id": "call_5698031314826282647",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3tk1OeK/OCOwgZ9FNK6IL9SSSRWP9Skble0ssteY/Q8Wyip5Huz6n9YiAHxben4//LyruhNPBf4lskywkybOSw259tf3YocMlirL74qPt66TJgXyzrDHtxnFCtoWyapEaLh2SY81z2D8OmlInotKnQ3+gMkAQ9flhhE2XVQh4aPRxbO+krZXuSskyfbR6J8+a+5DMI9+BsaHZh+Wro="
+      },
+      {
+        "args": {
+          "issuer_id": "VOD",
+          "max_periods": 4
+        },
+        "id": "call_5698031314826284748",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 525,
+      "output_tokens": 48
+    }
+  },
+  "37cf811382e7c4aa172dd1d9b96fcaaa0bf7610957fd617e78fb0b809454c490": {
+    "duration_ms": 6267,
+    "fixture_id": "37cf811382e7c4aa172dd1d9b96fcaaa0bf7610957fd617e78fb0b809454c490",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "VOD"
+        },
+        "id": "call_87999958494689793",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3vAKMq7KhP/L1e+LqlR+x8ETQZO1sSIbmYkcJaLiQGtLITmSpbicu+YNBrJR7iSyNz+mZAmCLYaES9iQQJshEmH+GJL2+b1/9iYKfF9B9odOgzm7Y7GQ1QyqjflOylG5mvmyIucVwqicmbjY4pZTYxecTWaY2+7Hcjfix1WNunULzhFZAd2N3PmPVjaEZjqYX2cu5/wOnEj6J07d8k="
+      },
+      {
+        "args": {
+          "issuer_id": "VOD",
+          "max_periods": 4
+        },
+        "id": "call_87999958494691084",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 537,
+      "output_tokens": 49
+    }
+  },
+  "392e2cdb05317b207063e010754e7b7ce00976beda1006c715ac4b6d28259155": {
+    "duration_ms": 2651,
+    "fixture_id": "392e2cdb05317b207063e010754e7b7ce00976beda1006c715ac4b6d28259155",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"summary\": \"This review compares leverage and coverage metrics among the selected issuers while noting the accounting framework differences in lease recognition between IFRS and US-GAAP reporters. Assumptions are applied regarding standard definitions for reported figures and consistent treatment of lease liabilities where applicable.\",\n  \"comparison_claims\": [\n    {\n      \"claim_id\": \"claim_gross_leverage_01\",\n      \"metric\": \"gross_leverage\",\n      \"issuer_ids\": [\n        \"VOD\",\n        \"CMCSA\"\n      ],\n      \"period_basis\": \"FY\",\n      \"calculation_ids\": [\n        \"calc_f6316d4c13c9051a440f2dc9c1342b55ef754bc30b73dcaa5712f5b7ab7823ca\",\n        \"calc_6b9fbb19ffe82e79995a039ca7f5a875017e0a9313f20f95f0a534261913ec35\"\n      ],\n      \"supporting_claim_ids\": [\n        \"vod-gross_leverage\",\n        \"cmcsa-gross_leverage\"\n      ],\n      \"statement\": \"Comparing gross leverage shows VOD at 5.11x vs CMCSA at 2.68x.\"\n    },\n    {\n      \"claim_id\": \"claim_net_leverage_01\",\n      \"metric\": \"net_leverage\",\n      \"issuer_ids\": [\n        \"VOD\",\n        \"CMCSA\"\n      ],\n      \"period_basis\": \"FY\",\n      \"calculation_ids\": [\n        \"calc_e5430bd0a80a6328f0c044ee75e23157992898a6efa8843155148a83b4bf5111\",\n        \"calc_1b1b05405c142c128862e3fe1f1268af4f63d4c7e18656bb1632238feb519b39\"\n      ],\n      \"supporting_claim_ids\": [\n        \"vod-net_leverage\",\n        \"cmcsa-net_leverage\"\n      ],\n      \"statement\": \"Comparing net leverage shows VOD at 4.05x vs CMCSA at 2.42x.\"\n    },\n    {\n      \"claim_id\": \"claim_interest_coverage_01\",\n      \"metric\": \"interest_coverage\",\n      \"issuer_ids\": [\n        \"CMCSA\",\n        \"VOD\"\n      ],\n      \"period_basis\": \"FY\",\n      \"calculation_ids\": [\n        \"calc_308979fa0f38fd8148b2f69613162469e75cb171dafddd62cd7c66d2a23166b2\",\n        \"calc_c178f4fdb9a271e9f10ca9c8dcd6c02275f9e700912c2ccf07b6d87a5cb523f1\"\n      ],\n      \"supporting_claim_ids\": [\n        \"cmcsa-interest_coverage\",\n        \"vod-interest_coverage\"\n      ],\n      \"statement\": \"Comparing interest coverage shows CMCSA at 4.69x vs VOD at -0.21x.\"\n    }\n  ],\n  \"assumptions\": [\n    \"Accounting frameworks such as IFRS and US-GAAP affect lease liability inclusion in total debt measures.\",\n    \"Reported figures are used without discretionary adjustments for non-standard items.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 1378,
+      "output_tokens": 929
+    }
+  },
+  "3f316158e8dc06aef608bd43586a3cf4c375b6b8f8132c716b8eae0b168614ff": {
+    "duration_ms": 8129,
+    "fixture_id": "3f316158e8dc06aef608bd43586a3cf4c375b6b8f8132c716b8eae0b168614ff",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"CMCSA\",\n  \"claims\": [\n    {\n      \"claim_id\": \"cmcsa-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_5facf81b7ab86a7c3d94745ba1d0699514156fdd84962768adf15ce33b3ad5b9\",\n      \"statement\": \"CMCSA achieved USD 19,667m in free cash flow (LTM) as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_7c8458ecb0cd29c7eb981ddce5366658ca3f65e462e88448321a082c4c532d22\",\n      \"statement\": \"CMCSA reported a liquidity ratio of 2.13x as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_e8b9c46bac1b24f866c409fa16080fd40cdab2d6459a9ea3a5d9776ccc21bcf8\",\n      \"statement\": \"CMCSA reported a liquidity surplus of USD 4,036m as of Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"UPS metrics were requested in the prompt, but no tool data or instructions were provided for UPS; only CMCSA data is available in the workflow dataset.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 7775,
+      "output_tokens": 515
+    }
+  },
+  "4902796ced1f6926c70e586da4a47610a564d7cdcacf2f07685aa8496223bfd1": {
+    "duration_ms": 3416,
+    "fixture_id": "4902796ced1f6926c70e586da4a47610a564d7cdcacf2f07685aa8496223bfd1",
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "T"
+        },
+        "id": "call_13281984747768187306",
+        "name": "get_credit_metrics",
+        "signature": "ErcBCrQBAVjVB3sIotpsF9CwuONzv48C/8ddMYDs/+DWgkKPBevouJfsMSy19nBU0c33CoxX7IsEdJXY8sOWI0ln8rBaDMEmyalIBuXhlhi9PjlVLw92I/CF0dF0Our15zORueRhn3Z16hLe1aqkyMmvIaYqO8Q1uXfu+q0eYGTpCamNn2Inj27UTc44tT8vFobzutkiBw4YxIuP9M+c6gzTsgDcbhbp0HzwSaDq2DNUAnQ2SD4ct1sx"
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 512,
+      "output_tokens": 20
+    }
+  },
+  "4a428516908f022ac839bdbab1c97cdb21460aabc82076114dcd034cae49027b": {
+    "duration_ms": 6729,
+    "fixture_id": "4a428516908f022ac839bdbab1c97cdb21460aabc82076114dcd034cae49027b",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "CMCSA"
+        },
+        "id": "call_6857654584014602078",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3tcMVCubFZ6fdaOkRXhSRLrgQKUODJvHI7A7kKIF98ZioP8IZhfnGmJoAVPRk5ovmwI2bctdBnGBGeLBwuariR/s7P3mxk0z8Wym7zMlSO+5N3LaOSuJHoVXh9m6Jgus+syHNQgeDUjAtm/M01dYbQLJjFe3K8SMwiTqQO8MXBdhMXHcYce9Uufq0yHPrSCmMRWLg6O9yiTZd713yo="
+      },
+      {
+        "args": {
+          "issuer_id": "CMCSA",
+          "max_periods": 4
+        },
+        "id": "call_6857654584014601471",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 537,
+      "output_tokens": 48
+    }
+  },
+  "537ed447d9f80e18b2878e917b30ba8990ec82860f610ac981fe9823b48d9151": {
+    "duration_ms": 8023,
+    "fixture_id": "537ed447d9f80e18b2878e917b30ba8990ec82860f610ac981fe9823b48d9151",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "ATT"
+        },
+        "id": "call_11524290810122048177",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3tYmvyto4wJj4KvjQ/rlxlErBrp5CKNwS07fuQKE6UHoU6uVgOcZyhRptn4g6c4smltt1sL9CnW/ex0BBL4atpsXN2HD3M01mhUyjQfcFQOSPmdWyev9eb9cz3jvtmIEM1vxjCtkBV+NQ/OmW9UOcrSN8HRfjdoAk9b/bL4uz8bahOFUvaFm5g8RsribNBdkeA+IfkI+vj+/Py26vY="
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 631,
+      "output_tokens": 20
+    }
+  },
+  "5490a177d5971d77e0b65e0b46d5e565f9b9f8f41db666f342e2a9184e2af5bb": {
+    "duration_ms": 3247,
+    "fixture_id": "5490a177d5971d77e0b65e0b46d5e565f9b9f8f41db666f342e2a9184e2af5bb",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "VOD"
+        },
+        "id": "call_17833893769690622900",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3uzHrhhGrGKnmXkSKRCdBCu9+KI+SgSoSe89v18yOYGZEu5WFcVaL6KiaXHoCHhfutMc+xllrPt2oP77SjwofPyZsszeUOw6LrGS8ClPXTLVEBJ9tWIi17Z2hZKr/o8hb+yo1XIOjh3En93P5jDN165EtrrjRTP79BCHQ85PRzS7ROrXDqxtRZ4GKh0lwSEbD9p/e/UqQvHfVT+gYQ="
+      },
+      {
+        "args": {
+          "issuer_id": "VOD",
+          "max_periods": 4
+        },
+        "id": "call_17833893769690622247",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 526,
+      "output_tokens": 48
+    }
+  },
+  "5cec5e2ee95f12d8ee41eed378de391cf266c7c9d3452c5018c2d40c12df23da": {
+    "duration_ms": 9769,
+    "fixture_id": "5cec5e2ee95f12d8ee41eed378de391cf266c7c9d3452c5018c2d40c12df23da",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"UPS\",\n  \"claims\": [\n    {\n      \"claim_id\": \"ups-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\",\n      \"statement\": \"UPS reported gross leverage of 2.50x in Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_41f706e19ab8597a80cf72426e585f3cef3efab945d30308fa408f282afc428e\",\n      \"statement\": \"UPS reported net leverage of 1.85x in Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_42dd091a28a79fe4bcdb665112fc5bc4b3a8386556dc77bcd39444c309d70f56\",\n      \"statement\": \"UPS reported interest coverage of 5.96x in Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_daea8c60847f799cec02d8fb8b65d69432bf521dae81846c60f39dc5cad22767\",\n      \"statement\": \"UPS reported LTM free cash flow of USD 6,351m in Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a25a28b9bbc9cf41e3044bb2380521a68f32fe3679fc91131a6a001efd607c5e\",\n      \"statement\": \"UPS reported a liquidity ratio of 7.14x in Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a1daa7e64cdedaeb3d1ccb2021767bf1780088414e8d27c0b0460c9c1d881559\",\n      \"statement\": \"UPS reported a liquidity surplus of USD 5,880m in Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"UPS gross leverage increased slightly from 2.08x in FY2025 to 2.50x in Q3 FY2026.\",\n    \"UPS net leverage rose from 1.57x in FY2025 to 1.85x in Q3 FY2026.\",\n    \"UPS interest coverage moderated from 7.74x in FY2025 to 5.96x in Q3 FY2026.\",\n    \"UPS generated USD 6,351m in LTM free cash flow by Q3 FY2026, up from USD 4,765m in FY2025.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 7845,
+      "output_tokens": 1039
+    }
+  },
+  "69233abd24661006e5cbf28c7e282a931f9f3f04a4bc239f522d6c62a5206ba4": {
+    "duration_ms": 1299,
+    "fixture_id": "69233abd24661006e5cbf28c7e282a931f9f3f04a4bc239f522d6c62a5206ba4",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_ids\": [\"ATT\", \"CMCSA\", \"FDX\"],\n  \"focus_metrics\": [\"gross_leverage\", \"net_leverage\", \"fcf_ltm\"],\n  \"tasks\": [\n    {\n      \"task_id\": \"analyze_att\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"ATT\",\n      \"depends_on\": []\n    },\n    {\n      \"task_id\": \"analyze_cmcsa\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"CMCSA\",\n      \"depends_on\": []\n    },\n    {\n      \"task_id\": \"analyze_fdx\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"FDX\",\n      \"depends_on\": []\n    },\n    {\n      \"task_id\": \"compare_peers\",\n      \"kind\": \"compare_issuers\",\n      \"issuer_id\": null,\n      \"depends_on\": [\"analyze_att\", \"analyze_cmcsa\", \"analyze_fdx\"]\n    }\n  ],\n  \"rationale\": \"Plan created to analyze gross leverage, net leverage, and free cash flow for ATT, CMCSA, and FDX, followed by a peer comparison task.\"\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 275,
+      "output_tokens": 300
+    }
+  },
+  "70f1310c444ea2e64f9dfce553bce64c45877621728b4fd4b7dcdf83867e55a3": {
+    "duration_ms": 13127,
+    "fixture_id": "70f1310c444ea2e64f9dfce553bce64c45877621728b4fd4b7dcdf83867e55a3",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"CMCSA\",\n  \"claims\": [\n    {\n      \"claim_id\": \"cmcsa-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\",\n      \"statement\": \"Comcast reports a gross leverage of 2.61x as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_aad16b83eaadf510721c27f2c3d2e5f078ca82e5325a21f28652e70fcaf80d39\",\n      \"statement\": \"Comcast reports a net leverage of 2.38x as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_fad4cec66d0a0b69ef9be96603ba5e8a977a6ad5075ce93698c41e51a070dd1e\",\n      \"statement\": \"Comcast reports an interest coverage of 4.28x as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_5facf81b7ab86a7c3d94745ba1d0699514156fdd84962768adf15ce33b3ad5b9\",\n      \"statement\": \"Comcast reports an LTM free cash flow of USD 19,667m as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_7c8458ecb0cd29c7eb981ddce5366658ca3f65e462e88448321a082c4c532d22\",\n      \"statement\": \"Comcast reports a liquidity ratio of 2.13x as of Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_e8b9c46bac1b24f866c409fa16080fd40cdab2d6459a9ea3a5d9776ccc21bcf8\",\n      \"statement\": \"Comcast reports a liquidity surplus of USD 4,036m as of Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Comcast maintains stable credit metrics through Q3 FY2026 with gross leverage hovering around 2.61x.\",\n    \"Liquidity ratio improves to 2.13x in Q3 FY2026 from 1.59x at FY2025 year-end.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8046,
+      "output_tokens": 984
+    }
+  },
+  "74951437ca951e39f5c1f260b716cb15d153eccd512ec2313e5eaaf49eb8e043": {
+    "duration_ms": 1026,
+    "fixture_id": "74951437ca951e39f5c1f260b716cb15d153eccd512ec2313e5eaaf49eb8e043",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"metric_claims\": [],\n  \"comparison_claims\": [],\n  \"drop_claim_ids\": [\n    \"att-gross_leverage\"\n  ],\n  \"summary\": \"This evaluation reviews selected issuers using available metrics, noting that certain data points are missing or incomparable across different reporting currencies and periods. Comparisons focus on leverage and ratios where applicable.\"\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 2227,
+      "output_tokens": 82
+    }
+  },
+  "763de3424cdcd2eb8d58cfe73627d3f440c2a1f9aba0bb558a86ff280c385fb2": {
+    "duration_ms": 1339,
+    "fixture_id": "763de3424cdcd2eb8d58cfe73627d3f440c2a1f9aba0bb558a86ff280c385fb2",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"drop_claim_ids\": [\n    \"att-gross_leverage\",\n    \"att-net_leverage\",\n    \"att-fcf_ltm\"\n  ],\n  \"summary\": \"This section summarizes the leverage metrics for the available issuers. Data for the alternative issuer is missing. Free cash flow currency amounts are not compared across different currencies.\"\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 1705,
+      "output_tokens": 84
+    }
+  },
+  "782772c9b49740786dd681a03f5c36649b88871a03c0b791203ef3c8b39033e9": {
+    "duration_ms": 4827,
+    "fixture_id": "782772c9b49740786dd681a03f5c36649b88871a03c0b791203ef3c8b39033e9",
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini",
+    "text": "For the issuer AT&T INC. (ATT), there is no data available for gross leverage, net leverage, or free cash flow (FCF LTM) as of the current system date. The issuer profile indicates that there are no periods available at this as-of date.",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 924,
+      "output_tokens": 57
+    }
+  },
+  "799295a91018e6092e353276b022f240a0aeb750f09488a29922a1c5f1e77d57": {
+    "duration_ms": 8551,
+    "fixture_id": "799295a91018e6092e353276b022f240a0aeb750f09488a29922a1c5f1e77d57",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"VOD\",\n  \"claims\": [\n    {\n      \"claim_id\": \"vod-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"FY2025\",\n      \"calculation_id\": \"calc_f6316d4c13c9051a440f2dc9c1342b55ef754bc30b73dcaa5712f5b7ab7823ca\",\n      \"statement\": \"Vodafone Group Plc reports a gross leverage of 5.11x for FY2025.\"\n    },\n    {\n      \"claim_id\": \"vod-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"FY2025\",\n      \"calculation_id\": \"calc_e5430bd0a80a6328f0c044ee75e23157992898a6efa8843155148a83b4bf5111\",\n      \"statement\": \"Vodafone Group Plc reports a net leverage of 4.05x for FY2025.\"\n    },\n    {\n      \"claim_id\": \"vod-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"FY2025\",\n      \"calculation_id\": \"calc_c178f4fdb9a271e9f10ca9c8dcd6c02275f9e700912c2ccf07b6d87a5cb523f1\",\n      \"statement\": \"Vodafone Group Plc reports an interest coverage of -0.21x for FY2025.\"\n    }\n  ],\n  \"observations\": [\n    \"Vodafone Group Plc operates under IFRS, resulting in lease recognition that typically differs from US-GAAP entities like UPS and CMCSA.\",\n    \"Gross leverage stands at 5.11x and net leverage at 4.05x for FY2025.\",\n    \"Interest coverage is -0.21x for FY2025 based on reported data.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8126,
+      "output_tokens": 543
+    }
+  },
+  "7bb28192e5f4af74b0cad28d001e0ca3c5d9bd4036bebabe17106c47c79ba8c2": {
+    "duration_ms": 21034,
+    "fixture_id": "7bb28192e5f4af74b0cad28d001e0ca3c5d9bd4036bebabe17106c47c79ba8c2",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"VOD\",\n  \"claims\": [\n    {\n      \"claim_id\": \"vod-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8dc5ca3dc1f36e0a38b1638d901cce0ab9b5fbe3cd07a376240f00354b235b39\",\n      \"statement\": \"Vodafone reported gross leverage of 4.72x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_e6fa263d70fb7117648224caf74c80f16d12138ae920cd4f993285ff35ffc9ba\",\n      \"statement\": \"Vodafone reported net leverage of 4.07x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8fe69c51576f845c40c62cdcf9dd9bd2c8a0070a35ffbbb9826909cbe7938d8b\",\n      \"statement\": \"Vodafone reported interest coverage of -0.28x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_7af541a3198a72f78028655d05a58fcd444051e25524d23700a1dcca63bb4989\",\n      \"statement\": \"Vodafone reported LTM free cash flow of EUR 7,906m for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8eb1c0b6b2b92a7929b78f664e5eeb0550b117a27e2f0ed6f86eaf898c348ab0\",\n      \"statement\": \"Vodafone reported a liquidity ratio of 0.97x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_015ca3c6cac2291b974867faa684d35f10323e4b3bbbc59d013009453532edb1\",\n      \"statement\": \"Vodafone reported a liquidity surplus of EUR -189m for H1 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Vodafone's gross leverage is 4.72x in H1 FY2026, slightly lower than 5.11x in FY2025.\",\n    \"Vodafone's net leverage remains stable around 4.07x in H1 FY2026 compared to 4.05x in FY2025.\",\n    \"Interest coverage dropped into negative territory at -0.28x in H1 FY2026.\",\n    \"Liquidity surplus is negative at EUR -189m in H1 FY2026, reflecting tightening coverage against short-term obligations.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8125,
+      "output_tokens": 1038
+    }
+  },
+  "840f75af1bcdc94bd79caa1c31e10510b35176f85f856e73939d4d4648548e8e": {
+    "duration_ms": 26256,
+    "fixture_id": "840f75af1bcdc94bd79caa1c31e10510b35176f85f856e73939d4d4648548e8e",
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "CMCSA",
+          "max_periods": 1
+        },
+        "id": "call_4049042988933491332",
+        "name": "get_credit_metrics",
+        "signature": "ErcBCrQBAVjVB3u6eKPWsih4mSdx6rGeBgKc69SgefmMuVHUFdeTB3Ln0C8nfqEIL89I6ivREWEUoPW5PP9JO22Hc9/ZhUFQ9GF/haVkhITgVo3pQPJY2gbFV9djxW/N0ow0a0JVBd/qmeosxUC+mvlHBMlBmjRhi4EcpTDgRKjAjJFwtYpXMYbyL0C6e4EHmgNkscIVgrkbf9itNvGijD6Nw0nQ0Hq+h3Ba5pCe8EiXriycuDZBjbC0"
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 513,
+      "output_tokens": 27
+    }
+  },
+  "865bcc1eda54be7ec38126657754d2fa467e7ff5866563db46f62a066859450f": {
+    "duration_ms": 7789,
+    "fixture_id": "865bcc1eda54be7ec38126657754d2fa467e7ff5866563db46f62a066859450f",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"VOD\",\n  \"claims\": [\n    {\n      \"claim_id\": \"vod-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8dc5ca3dc1f36e0a38b1638d901cce0ab9b5fbe3cd07a376240f00354b235b39\",\n      \"statement\": \"Vodafone Group Plc reports a gross leverage of 4.72x for the H1 FY2026 period.\"\n    },\n    {\n      \"claim_id\": \"vod-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_e6fa263d70fb7117648224caf74c80f16d12138ae920cd4f993285ff35ffc9ba\",\n      \"statement\": \"Vodafone Group Plc reports a net leverage of 4.07x for the H1 FY2026 period.\"\n    },\n    {\n      \"claim_id\": \"vod-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8fe69c51576f845c40c62cdcf9dd9bd2c8a0070a35ffbbb9826909cbe7938d8b\",\n      \"statement\": \"Vodafone Group Plc reports an interest coverage ratio of -0.28x for the H1 FY2026 period.\"\n    },\n    {\n      \"claim_id\": \"vod-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_7af541a3198a72f78028655d05a58fcd444051e25524d23700a1dcca63bb4989\",\n      \"statement\": \"Vodafone Group Plc generates EUR 7,906m of FCF LTM for the H1 FY2026 period.\"\n    },\n    {\n      \"claim_id\": \"vod-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8eb1c0b6b2b92a7929b78f664e5eeb0550b117a27e2f0ed6f86eaf898c348ab0\",\n      \"statement\": \"Vodafone Group Plc reports a liquidity ratio of 0.97x for the H1 FY2026 period.\"\n    },\n    {\n      \"claim_id\": \"vod-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_015ca3c6cac2291b974867faa684d35f10323e4b3bbbc59d013009453532edb1\",\n      \"statement\": \"Vodafone Group Plc reports a liquidity surplus of EUR -189m for the H1 FY2026 period.\"\n    }\n  ],\n  \"observations\": [\n    \"Vodafone Group Plc shows gross leverage of 4.72x and net leverage of 4.07x as of H1 FY2026.\",\n    \"Interest coverage is -0.28x in H1 FY2026, indicating negative earnings relative to financing costs on a reported basis.\",\n    \"Vodafone Group Plc records EUR 7,906m in LTM free cash flow for H1 FY2026.\",\n    \"Liquidity ratio stands at 0.97x with a liquidity surplus of EUR -189m in H1 FY2026.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8125,
+      "output_tokens": 1060
+    }
+  },
+  "86caa8d1a73515cccd89bc2ef12dd83390d830a3e566d87fa212a9f858255d39": {
+    "duration_ms": 15261,
+    "fixture_id": "86caa8d1a73515cccd89bc2ef12dd83390d830a3e566d87fa212a9f858255d39",
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "FDX",
+          "max_periods": 1
+        },
+        "id": "call_6993486355240555547",
+        "name": "get_credit_metrics",
+        "signature": "ErcBCrQBAVjVB3uzAULM1lLYZEYN5zy4LL9pfk9KqZHWkjUw/f80DyvvIRp8FI5ZqxAUGmG2kyZAb7JT7t4t9dpuxDJwh4Jk4fkHi3CclK+xgvYo7/5TOh7lCDnOlQirHHVy885/tjfnY8hvU7XKA1XcVdc4v6KTO5lpTC/NcvXpOaH9R45fWItJDb8okRpFocEbj4WyIncvckKMwJ68viw2abim00t5tuipJ/jcpPMIddpz6zsChQxM"
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 513,
+      "output_tokens": 27
+    }
+  },
+  "89667fa6bb2d7246f1cc24f46ddf9c427ed2b6f54d0f25e978ef77467819ca28": {
+    "duration_ms": 9982,
+    "fixture_id": "89667fa6bb2d7246f1cc24f46ddf9c427ed2b6f54d0f25e978ef77467819ca28",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"CMCSA\",\n  \"claims\": [\n    {\n      \"claim_id\": \"cmcsa-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\",\n      \"statement\": \"Comcast reports a gross leverage of 2.61x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_aad16b83eaadf510721c27f2c3d2e5f078ca82e5325a21f28652e70fcaf80d39\",\n      \"statement\": \"Comcast reports a net leverage of 2.38x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_fad4cec66d0a0b69ef9be96603ba5e8a977a6ad5075ce93698c41e51a070dd1e\",\n      \"statement\": \"Comcast reports an interest coverage of 4.28x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_5facf81b7ab86a7c3d94745ba1d0699514156fdd84962768adf15ce33b3ad5b9\",\n      \"statement\": \"Comcast reports an LTM free cash flow of USD 19,667m for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_7c8458ecb0cd29c7eb981ddce5366658ca3f65e462e88448321a082c4c532d22\",\n      \"statement\": \"Comcast reports a liquidity ratio of 2.13x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_e8b9c46bac1b24f866c409fa16080fd40cdab2d6459a9ea3a5d9776ccc21bcf8\",\n      \"statement\": \"Comcast reports a liquidity surplus of USD 4,036m for Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Comcast maintains stable gross leverage around 2.61x to 2.68x across FY2025 and FY2026 periods.\",\n    \"Comcast generates robust LTM free cash flow exceeding USD 19,000m in all reported periods of FY2026.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 7782,
+      "output_tokens": 981
+    }
+  },
+  "8cee3ee7e6eedb0902319f8e1a96f2885f4703dfae935fdd6630293c8ae153e5": {
+    "duration_ms": 7166,
+    "fixture_id": "8cee3ee7e6eedb0902319f8e1a96f2885f4703dfae935fdd6630293c8ae153e5",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"UPS\",\n  \"claims\": [\n    {\n      \"claim_id\": \"ups-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\",\n      \"statement\": \"UPS reported gross leverage of 2.50x in Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_41f706e19ab8597a80cf72426e585f3cef3efab945d30308fa408f282afc428e\",\n      \"statement\": \"UPS reported net leverage of 1.85x in Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_42dd091a28a79fe4bcdb665112fc5bc4b3a8386556dc77bcd39444c309d70f56\",\n      \"statement\": \"UPS reported interest coverage of 5.96x in Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"UPS metrics are computed using finance leases only under US-GAAP.\",\n    \"Data for VOD and CMCSA is missing or not provided in the current tool scope.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 7834,
+      "output_tokens": 487
+    }
+  },
+  "91d80c2481500f9fe570688ddd03fa020506607a4d0d09c895f8b414f054e540": {
+    "duration_ms": 7357,
+    "fixture_id": "91d80c2481500f9fe570688ddd03fa020506607a4d0d09c895f8b414f054e540",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"UPS\",\n  \"claims\": [\n    {\n      \"claim_id\": \"ups-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\",\n      \"statement\": \"UPS reported a gross leverage of 2.50x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_41f706e19ab8597a80cf72426e585f3cef3efab945d30308fa408f282afc428e\",\n      \"statement\": \"UPS reported a net leverage of 1.85x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_42dd091a28a79fe4bcdb665112fc5bc4b3a8386556dc77bcd39444c309d70f56\",\n      \"statement\": \"UPS reported an interest coverage of 5.96x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_daea8c60847f799cec02d8fb8b65d69432bf521dae81846c60f39dc5cad22767\",\n      \"statement\": \"UPS reported an LTM free cash flow of USD 6,351m for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a25a28b9bbc9cf41e3044bb2380521a68f32fe3679fc91131a6a001efd607c5e\",\n      \"statement\": \"UPS reported a liquidity ratio of 7.14x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a1daa7e64cdedaeb3d1ccb2021767bf1780088414e8d27c0b0460c9c1d881559\",\n      \"statement\": \"UPS reported a liquidity surplus of USD 5,880m for Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Data for Vodafone and Comcast is missing from the dataset provided.\",\n    \"All figures reported are based strictly on the provided calculation table and tool outputs.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8089,
+      "output_tokens": 922
+    }
+  },
+  "9bba992c52db564a17a1bc96e2593a0adb74ac194e03a4205d0cfd7cb92b8e90": {
+    "duration_ms": 872,
+    "fixture_id": "9bba992c52db564a17a1bc96e2593a0adb74ac194e03a4205d0cfd7cb92b8e90",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "UPS"
+        },
+        "id": "call_805336468043658242",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3samCAIDYS1/v5zZPLHMmnKHUqexWgubAD8NRJurnuOXrJX4ruJbyTfIcnYOMXzifqWr3zOVk5eQ5H1AUuPTEl7wiexKZaZYKddswtRCDm9e9UA6C0RipY/UlJFAArN4uRpwVpYHBDJI/NFRfh4KyWq5pBb8iUNBrps1pWzqW9u1aJWCDSGpDWhxgVav74PI/2ek2ItG3NUfmkhAKE="
+      },
+      {
+        "args": {
+          "issuer_id": "UPS",
+          "max_periods": 4
+        },
+        "id": "call_805336468043659521",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 524,
+      "output_tokens": 46
+    }
+  },
+  "a039d4680569d181501f939dc3601d45cb1d909f1373f11866e5161568a1b9a6": {
+    "duration_ms": 9447,
+    "fixture_id": "a039d4680569d181501f939dc3601d45cb1d909f1373f11866e5161568a1b9a6",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "UPS",
+          "max_periods": 4
+        },
+        "id": "call_5859462374941383649",
+        "name": "get_credit_metrics",
+        "signature": "EqQBCqEBAVjVB3upvuKhjPasdPh5yvyWZHU2RQSApy9NdlXnQAlKDg28z+gW5x/BAbia8jLxzfLaRGOz8hrh0v6jaYgcrlk9nWdzKcSmaI8tagYI9AtkOFVsI0Rfhs2XG52/xu8DKLCKC5lz9/yfTvrzduJrYh+1T26STgi0sBWSUFRlYyaZliTi4ROtO2GSNRL8y4QffcAYhLztyAeYDea0tZEs4yU="
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 524,
+      "output_tokens": 26
+    }
+  },
+  "a225aed1a564e5e6cedbbe0aecd8925af2cf6e02b664c19cbf09f315a76dddb0": {
+    "duration_ms": 1488,
+    "fixture_id": "a225aed1a564e5e6cedbbe0aecd8925af2cf6e02b664c19cbf09f315a76dddb0",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_ids\": [\"UPS\", \"VOD\", \"CMCSA\"],\n  \"focus_metrics\": [\"gross_leverage\", \"net_leverage\", \"interest_coverage\", \"fcf_ltm\", \"liquidity_ratio\", \"liquidity_surplus\"],\n  \"tasks\": [\n    {\n      \"task_id\": \"analyze_ups\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"UPS\"\n    },\n    {\n      \"task_id\": \"analyze_vod\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"VOD\"\n    },\n    {\n      \"task_id\": \"analyze_cmcsa\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"CMCSA\"\n    },\n    {\n      \"task_id\": \"compare_peers\",\n      \"kind\": \"compare_issuers\",\n      \"issuer_id\": null,\n      \"depends_on\": [\"analyze_ups\", \"analyze_vod\", \"analyze_cmcsa\"]\n    }\n  ],\n  \"rationale\": \"Plan created to perform individual issuer analysis for UPS, VOD, and CMCSA, followed by a comparative analysis of their credit profiles across all key leverage, coverage, liquidity, and cash flow metrics.\"\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 274,
+      "output_tokens": 301
+    }
+  },
+  "ae411749ac4af55242203cefb85350f621e7305c98b1795149ad60641d8a83e4": {
+    "duration_ms": 2164,
+    "fixture_id": "ae411749ac4af55242203cefb85350f621e7305c98b1795149ad60641d8a83e4",
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"ATT\",\n  \"claims\": [\n    {\n      \"claim_id\": \"att-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"N/A\",\n      \"calculation_id\": \"calc_0000000000000000000000000000000000000000000000000000000000000000\",\n      \"statement\": \"Data for gross leverage is null as there are no periods available for ATT at the current as-of date.\"\n    },\n    {\n      \"claim_id\": \"att-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"N/A\",\n      \"calculation_id\": \"calc_0000000000000000000000000000000000000000000000000000000000000000\",\n      \"statement\": \"Data for net leverage is null as there are no periods available for ATT at the current as-of date.\"\n    },\n    {\n      \"claim_id\": \"att-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"N/A\",\n      \"calculation_id\": \"calc_0000000000000000000000000000000000000000000000000000000000000000\",\n      \"statement\": \"Data for free cash flow is null as there are no periods available for ATT at the current as-of date.\"\n    }\n  ],\n  \"observations\": [\n    \"No credit metrics are available for ATT at the current as-of date.\",\n    \"The issuer profile confirms no periods are available for analysis.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 710,
+      "output_tokens": 508
+    }
+  },
+  "aebb3ad8aa8564eefdd81ad6f316bc99bc0667198ed00374304c26b4a2f0c07a": {
+    "duration_ms": 3225,
+    "fixture_id": "aebb3ad8aa8564eefdd81ad6f316bc99bc0667198ed00374304c26b4a2f0c07a",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "ATT"
+        },
+        "id": "call_10476035506540576212",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3v3A6A0rIx/G9VnZROte66mLlCh+AVRoGPkSrsdqOa42K844Conkefeb/VpPoke3GNUO0VkqtVjL4WHBP1d0f4gVir18yDfYZTDJg/sg9V4OTusyYz1gtPEnPFpHXlBgqyttmLZ9YwxsTHXoyLYLgEaZIJmja0UJ4BcYNCboOEsRowbBJPskaA8Xv5H11odBYcrqdIj0njixNrNjsk="
+      },
+      {
+        "args": {
+          "issuer_id": "ATT",
+          "max_periods": 4
+        },
+        "id": "call_10476035506540576497",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 536,
+      "output_tokens": 47
+    }
+  },
+  "af6833cbb067f89ef80d8d00ef3b04fa8b574f80949100080a217c585f23e0ef": {
+    "duration_ms": 2999,
+    "fixture_id": "af6833cbb067f89ef80d8d00ef3b04fa8b574f80949100080a217c585f23e0ef",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"summary\": \"This section summarizes the leverage metrics for the available issuers. Data for the alternative issuer is missing. Free cash flow currency amounts are not compared across different currencies.\",\n  \"comparison_claims\": [\n    {\n      \"claim_id\": \"comp_gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"issuer_ids\": [\n        \"CMCSA\",\n        \"FDX\"\n      ],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\",\n        \"calc_2b5a6a8a299756a60481868a6f97aace843173221856c6c8abdc3ca0e7ac9f74\"\n      ],\n      \"supporting_claim_ids\": [\n        \"cmcsa-gross_leverage\",\n        \"fdx-gross_leverage\"\n      ],\n      \"statement\": \"Comparing gross leverage, CMCSA at 2.61x vs FDX at 2.54x.\"\n    },\n    {\n      \"claim_id\": \"comp_net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"issuer_ids\": [\n        \"CMCSA\",\n        \"FDX\"\n      ],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_aad16b83eaadf510721c27f2c3d2e5f078ca82e5325a21f28652e70fcaf80d39\",\n        \"calc_d9f0eba231a80fd66539a3a1a5a7518c1867c9bcbb807faef6a12534d92ff3d7\"\n      ],\n      \"supporting_claim_ids\": [\n        \"cmcsa-net_leverage\",\n        \"fdx-net_leverage\"\n      ],\n      \"statement\": \"Comparing net leverage, CMCSA at 2.38x vs FDX at 1.21x.\"\n    }\n  ],\n  \"assumptions\": [\n    \"Data for the unavailable issuer is missing and omitted from comparisons.\",\n    \"Free cash flow currency amounts are not compared due to differing currency bases.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 1354,
+      "output_tokens": 628
+    }
+  },
+  "b285e7ca93c449ca090ecfe05f09705a9cffff7108ec33ed7ee286a2c8b45f9b": {
+    "duration_ms": 4529,
+    "fixture_id": "b285e7ca93c449ca090ecfe05f09705a9cffff7108ec33ed7ee286a2c8b45f9b",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "CMCSA",
+          "max_periods": 4
+        },
+        "id": "call_9097830508530319296",
+        "name": "get_credit_metrics",
+        "signature": "EqQBCqEBAVjVB3t5aUeJ6g23PEvAF6172mJACm78e51Un3qmXxzWQZJOcdfVJ0oiZuaD6uGLAfvk9ZZeCnR/FPFwYYoiiRIBnJc3DqY7k7IzDw7FHSjz3jBMdOyULZEwvDKlUHe3B1eMYUFZ9l9ZsVGjnXvXd9ZCOzrCBUJkXaavHsOw07h7sZwN/rsJbBtf1KmsJCob5wnfFw2zWB1QWSODei7Usbs="
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 519,
+      "output_tokens": 27
+    }
+  },
+  "b47297c3488b7f2d04386a0553093fca6ddc13a4bfdd87022279195b18f91879": {
+    "duration_ms": 4944,
+    "fixture_id": "b47297c3488b7f2d04386a0553093fca6ddc13a4bfdd87022279195b18f91879",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "CMCSA",
+          "max_periods": 4
+        },
+        "id": "call_11378442646518002149",
+        "name": "get_credit_metrics",
+        "signature": "EqQBCqEBAVjVB3tAPOe1f/6Nn/saNL4FRdgmcIPw3MzuOJSz+oUaFnTTEj3vGRTUVpmKtnuydlxob/RJvz9hIyj6En4rNZ1D/w+SciD+rXYi0oQWGdsGlVYFVI3KiTRu0e6xJywAHh5Ia0Q3utxEYfS/IzbwgHNMi2QLqFomNwVAzkWcbkl3GXHJpZlifP5I5i+SOkKmF/wPNG1b6Cicu6mI6RkEkZ8="
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 525,
+      "output_tokens": 27
+    }
+  },
+  "b90866ddecae738714584b340de15660045faefbd3986167f41d760c46719cde": {
+    "duration_ms": 3848,
+    "fixture_id": "b90866ddecae738714584b340de15660045faefbd3986167f41d760c46719cde",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "ATT"
+        },
+        "id": "call_8211946391194475760",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3tnQmJNhVdfK7oCBjxLI6UVuCO9YUOYsjv/wup36hTbtwE1uOusBc3NHJLiXKOFABuGlZjlt9ypDkUqwZTvUtBg4Vc0JqoIYU1JqdZWb7As6WUl1ywnXY+X9fVMG223rrRyOqTuOQFEXBn4wxGoIcr8H6puuizxYz8zVPE2AqH5qlCrWsY/z6ingnU/kcdGdliMgE/fW81seTacFHQ="
+      },
+      {
+        "args": {
+          "issuer_id": "ATT"
+        },
+        "id": "call_8211946391194472539",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 634,
+      "output_tokens": 40
+    }
+  },
+  "b9f57688b14c709a29b9b0d060711686dee759c87f3bd5c8a2543ac750682634": {
+    "duration_ms": 3284,
+    "fixture_id": "b9f57688b14c709a29b9b0d060711686dee759c87f3bd5c8a2543ac750682634",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"summary\": \"This credit synthesis compares UPS, Vodafone, and Comcast using the latest available calculation table metrics. The analysis reviews leverage, interest coverage, and liquidity ratios across issuers while strictly avoiding cross-currency absolute comparisons and estimations. Assumptions regarding reporting periods and currency bases are outlined below.\",\n  \"comparison_claims\": [\n    {\n      \"claim_id\": \"comp_gross_lev_ups_cmcsa\",\n      \"metric\": \"gross_leverage\",\n      \"issuer_ids\": [\n        \"UPS\",\n        \"CMCSA\"\n      ],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\",\n        \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\"\n      ],\n      \"supporting_claim_ids\": [\n        \"ups-gross_leverage\",\n        \"cmcsa-gross_leverage\"\n      ],\n      \"statement\": \"Comparing gross leverage, UPS at 2.50x vs Comcast at 2.61x.\"\n    },\n    {\n      \"claim_id\": \"comp_net_lev_ups_vod\",\n      \"metric\": \"net_leverage\",\n      \"issuer_ids\": [\n        \"UPS\",\n        \"VOD\"\n      ],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_41f706e19ab8597a80cf72426e585f3cef3efab945d30308fa408f282afc428e\",\n        \"calc_e6fa263d70fb7117648224caf74c80f16d12138ae920cd4f993285ff35ffc9ba\"\n      ],\n      \"supporting_claim_ids\": [\n        \"ups-net_leverage\",\n        \"vod-net_leverage\"\n      ],\n      \"statement\": \"Comparing net leverage, UPS at 1.85x vs Vodafone at 4.07x.\"\n    },\n    {\n      \"claim_id\": \"comp_int_cov_cmcsa_vod\",\n      \"metric\": \"interest_coverage\",\n      \"issuer_ids\": [\n        \"CMCSA\",\n        \"VOD\"\n      ],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_fad4cec66d0a0b69ef9be96603ba5e8a977a6ad5075ce93698c41e51a070dd1e\",\n        \"calc_8fe69c51576f845c40c62cdcf9dd9bd2c8a0070a35ffbbb9826909cbe7938d8b\"\n      ],\n      \"supporting_claim_ids\": [\n        \"cmcsa-interest_coverage\",\n        \"vod-interest_coverage\"\n      ],\n      \"statement\": \"Comparing interest coverage, Comcast at 4.28x vs Vodafone at -0.28x.\"\n    },\n    {\n      \"claim_id\": \"comp_liq_ratio_ups_vod\",\n      \"metric\": \"liquidity_ratio\",\n      \"issuer_ids\": [\n        \"UPS\",\n        \"VOD\"\n      ],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_a25a28b9bbc9cf41e3044bb2380521a68f32fe3679fc91131a6a001efd607c5e\",\n        \"calc_8eb1c0b6b2b92a7929b78f664e5eeb0550b117a27e2f0ed6f86eaf898c348ab0\"\n      ],\n      \"supporting_claim_ids\": [\n        \"ups-liquidity_ratio\",\n        \"vod-liquidity_ratio\"\n      ],\n      \"statement\": \"Comparing liquidity ratio, UPS at 7.14x vs Vodafone at 0.97x.\"\n    }\n  ],\n  \"assumptions\": [\n    \"All figures are drawn strictly from the provided calculation table and corresponding tool outputs.\",\n    \"Currency amounts are never converted or combined across different reporting currencies.\",\n    \"Peer comparisons are conducted using the latest available period basis for each issuer.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 2318,
+      "output_tokens": 1191
+    }
+  },
+  "c0c26e902c25cc8f8270d56df765b2121d29c0f8624665b86f31e0f25686bdc7": {
+    "duration_ms": 1947,
+    "fixture_id": "c0c26e902c25cc8f8270d56df765b2121d29c0f8624665b86f31e0f25686bdc7",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"FDX\",\n  \"claims\": [\n    {\n      \"claim_id\": \"fdx-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"FY2026\",\n      \"calculation_id\": \"calc_2b5a6a8a299756a60481868a6f97aace843173221856c6c8abdc3ca0e7ac9f74\",\n      \"statement\": \"FDX reported a gross leverage of 2.54x for FY2026.\"\n    },\n    {\n      \"claim_id\": \"fdx-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"FY2026\",\n      \"calculation_id\": \"calc_d9f0eba231a80fd66539a3a1a5a7518c1867c9bcbb807faef6a12534d92ff3d7\",\n      \"statement\": \"FDX reported a net leverage of 1.21x for FY2026.\"\n    },\n    {\n      \"claim_id\": \"fdx-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"FY2026\",\n      \"calculation_id\": \"calc_df9429ca07a54a423792fe8efeee28cefd60d3b0ca86bd1db780e46bb5cfa511\",\n      \"statement\": \"Free cash flow for the LTM period is missing for FDX in FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Gross leverage for FDX is 2.54x for the period ending FY2026.\",\n    \"Net leverage for FDX is 1.21x for the period ending FY2026.\",\n    \"Data for free cash flow LTM is unavailable (missing input) for FDX in FY2026.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 2035,
+      "output_tokens": 527
+    }
+  },
+  "c558064b2b984cd9691ea277200a4cfa466b7c9d7fa7dae102c1b242396b814e": {
+    "duration_ms": 1722,
+    "fixture_id": "c558064b2b984cd9691ea277200a4cfa466b7c9d7fa7dae102c1b242396b814e",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_ids\": [\n    \"UPS\",\n    \"VOD\",\n    \"ATT\",\n    \"CMCSA\"\n  ],\n  \"focus_metrics\": [\n    \"gross_leverage\",\n    \"net_leverage\",\n    \"interest_coverage\",\n    \"fcf_ltm\",\n    \"liquidity_ratio\",\n    \"liquidity_surplus\"\n  ],\n  \"tasks\": [\n    {\n      \"task_id\": \"analyze_ups\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"UPS\"\n    },\n    {\n      \"task_id\": \"analyze_vod\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"VOD\"\n    },\n    {\n      \"task_id\": \"analyze_att\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"ATT\"\n    },\n    {\n      \"task_id\": \"analyze_cmcsa\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"CMCSA\"\n    },\n    {\n      \"task_id\": \"compare_all\",\n      \"kind\": \"compare_issuers\",\n      \"depends_on\": [\n        \"analyze_ups\",\n        \"analyze_vod\",\n        \"analyze_att\",\n        \"analyze_cmcsa\"\n      ]\n    }\n  ],\n  \"rationale\": \"Peer credit comparison plan for UPS, VOD, ATT, and CMCSA focusing on leverage, coverage, liquidity, and free cash flow as of 2026-11-30.\"\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 288,
+      "output_tokens": 379
+    }
+  },
+  "cc9cc2cc6622515cef5332e11cde200c6b55f05359af4e2cd23d86742d3757ec": {
+    "duration_ms": 8656,
+    "fixture_id": "cc9cc2cc6622515cef5332e11cde200c6b55f05359af4e2cd23d86742d3757ec",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"CMCSA\",\n  \"claims\": [\n    {\n      \"claim_id\": \"cmcsa-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\",\n      \"statement\": \"Comcast reports a gross leverage of 2.61x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_aad16b83eaadf510721c27f2c3d2e5f078ca82e5325a21f28652e70fcaf80d39\",\n      \"statement\": \"Comcast reports a net leverage of 2.38x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_fad4cec66d0a0b69ef9be96603ba5e8a977a6ad5075ce93698c41e51a070dd1e\",\n      \"statement\": \"Comcast reports an interest coverage of 4.28x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_5facf81b7ab86a7c3d94745ba1d0699514156fdd84962768adf15ce33b3ad5b9\",\n      \"statement\": \"Comcast reports an LTM free cash flow of USD 19,667m for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_7c8458ecb0cd29c7eb981ddce5366658ca3f65e462e88448321a082c4c532d22\",\n      \"statement\": \"Comcast reports a liquidity ratio of 2.13x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_e8b9c46bac1b24f866c409fa16080fd40cdab2d6459a9ea3a5d9776ccc21bcf8\",\n      \"statement\": \"Comcast reports a liquidity surplus of USD 4,036m for Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Comcast maintains stable gross and net leverage ratios around 2.61x and 2.38x respectively in Q3 FY2026.\",\n    \"Comcast's LTM free cash flow remains strong at USD 19,667m in Q3 FY2026.\",\n    \"Interest coverage is steady at 4.28x for Q3 FY2026.\",\n    \"Liquidity ratio stands at 2.13x with a liquidity surplus of USD 4,036m in Q3 FY2026.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 7781,
+      "output_tokens": 1038
+    }
+  },
+  "cd165d96c462af917dbc6b65c2f04e8917cfc16bf5615c67d54a6ef1461d9d57": {
+    "duration_ms": 2857,
+    "fixture_id": "cd165d96c462af917dbc6b65c2f04e8917cfc16bf5615c67d54a6ef1461d9d57",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "ATT",
+          "max_periods": 4
+        },
+        "id": "call_954739340575704370",
+        "name": "get_credit_metrics",
+        "signature": "EqQBCqEBAVjVB3tLeHx5IdoGE0rScM6hBEWa4XrOjhXxXbwa7fqfLkCd31OBdWZ6JJOvK51+bRoWNEeqbeREON/0zCmKEWsJFx/NhpUDALVfotaiZ+q3JmmBOO3YlMs8AMFI3ukbV5zTxlPMTn828ScFnrPkO5Cqd3q2xk66s4urik5714CziIzNSlRRVBkVFPOYJg/ZRisfUAxrIZ+ZBGBPpOmLJ3M="
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 524,
+      "output_tokens": 26
+    }
+  },
+  "d9970be2ca52ee1ca567096372684c5b4d6628abd0902def2826da6b83efc116": {
+    "duration_ms": 6182,
+    "fixture_id": "d9970be2ca52ee1ca567096372684c5b4d6628abd0902def2826da6b83efc116",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"UPS\",\n  \"claims\": [\n    {\n      \"claim_id\": \"ups-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_daea8c60847f799cec02d8fb8b65d69432bf521dae81846c60f39dc5cad22767\",\n      \"statement\": \"UPS reported LTM free cash flow of USD 6,351m for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a25a28b9bbc9cf41e3044bb2380521a68f32fe3679fc91131a6a001efd607c5e\",\n      \"statement\": \"UPS reported a liquidity ratio of 7.14x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a1daa7e64cdedaeb3d1ccb2021767bf1780088414e8d27c0b0460c9c1d881559\",\n      \"statement\": \"UPS reported a liquidity surplus of USD 5,880m for Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Data for CMCSA is not available in the provided database or issuer coverage context.\",\n    \"All reported figures are based on verified SEC filings processed up to Q3 FY2026.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8083,
+      "output_tokens": 508
+    }
+  },
+  "e5bf30c212294bf93a2883c7d40be35c168af7f3af0f9276346ff08638ad32f0": {
+    "duration_ms": 2485,
+    "fixture_id": "e5bf30c212294bf93a2883c7d40be35c168af7f3af0f9276346ff08638ad32f0",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "UPS",
+          "max_periods": 4
+        },
+        "id": "call_6734231266806933037",
+        "name": "get_credit_metrics",
+        "signature": "EqQBCqEBAVjVB3seYmz73b728jX+eYYXgBOFrokQUP8bnYeOF0s+JjpRmFJVjW26Y9b3vdPraFtTJjTTOKaVZaOx6bxo3SAGCjrQ1jU1CtcxXJNuc1jtRjR6JRXNNdNAQAJ0u1+zJ70gFxzMl1qmjeM8jbZ1fnlnkDUROKk+YFAIZ6Y/jr70sGgDU0BK2NHJQyCmWYcvqSkyjlnAkxin4dkZIXd3r2I="
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 525,
+      "output_tokens": 26
+    }
+  },
+  "e9264486b9f1150a154121f2fb1784f517572d492472fff54305a60020f20056": {
+    "duration_ms": 2806,
+    "fixture_id": "e9264486b9f1150a154121f2fb1784f517572d492472fff54305a60020f20056",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "UPS"
+        },
+        "id": "call_14930609832509496119",
+        "name": "get_issuer_profile",
+        "signature": "EqQBCqEBAVjVB3s1HFscUfGYXPlMvvshaPfTNhSVIHomSoaI3PXkYke0HUwiL7FD2ncJYB0V1h4zMtM1WguXn6tdP5ZkI4QT60kU0ddOVIdgNZ0DffVTJGIvv66FWAgNmgpRtURtLuzcdgVuF5cYWhS6dTYbRZ4NnL2uNALI39INWeHWxtImcqnlT41u5umAur/FKw+Cn9/xft3Q2rLCm0OTz7Jwhys="
+      },
+      {
+        "args": {
+          "issuer_id": "UPS",
+          "max_periods": 4
+        },
+        "id": "call_14930609832509493784",
+        "name": "get_credit_metrics",
+        "signature": null
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 518,
+      "output_tokens": 46
+    }
+  },
+  "ea69f41e2db53c5c02c49ecafedcf7dfea6e336e5abbe60922d9c0ddd3bf8e4e": {
+    "duration_ms": 24433,
+    "fixture_id": "ea69f41e2db53c5c02c49ecafedcf7dfea6e336e5abbe60922d9c0ddd3bf8e4e",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"VOD\",\n  \"claims\": [\n    {\n      \"claim_id\": \"vod-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8dc5ca3dc1f36e0a38b1638d901cce0ab9b5fbe3cd07a376240f00354b235b39\",\n      \"statement\": \"Vodafone Group Plc reported gross leverage of 4.72x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_e6fa263d70fb7117648224caf74c80f16d12138ae920cd4f993285ff35ffc9ba\",\n      \"statement\": \"Vodafone Group Plc reported net leverage of 4.07x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8fe69c51576f845c40c62cdcf9dd9bd2c8a0070a35ffbbb9826909cbe7938d8b\",\n      \"statement\": \"Vodafone Group Plc reported interest coverage of -0.28x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_7af541a3198a72f78028655d05a58fcd444051e25524d23700a1dcca63bb4989\",\n      \"statement\": \"Vodafone Group Plc reported LTM free cash flow of EUR 7,906m for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_8eb1c0b6b2b92a7929b78f664e5eeb0550b117a27e2f0ed6f86eaf898c348ab0\",\n      \"statement\": \"Vodafone Group Plc reported a liquidity ratio of 0.97x for H1 FY2026.\"\n    },\n    {\n      \"claim_id\": \"vod-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"H1 FY2026\",\n      \"calculation_id\": \"calc_015ca3c6cac2291b974867faa684d35f10323e4b3bbbc59d013009453532edb1\",\n      \"statement\": \"Vodafone Group Plc reported a liquidity surplus of EUR -189m for H1 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Vodafone Group Plc operates under IFRS with semiannual reporting and fiscal year ending March 31.\",\n    \"Gross leverage was 4.72x and net leverage was 4.07x as of H1 FY2026.\",\n    \"Liquidity surplus is negative at EUR -189m as of H1 FY2026, with a liquidity ratio of 0.97x.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8131,
+      "output_tokens": 1005
+    }
+  },
+  "f213d12f01115c39929bd76e681b569f689471f7039ee696f74efb05bf99b5c1": {
+    "duration_ms": 7592,
+    "fixture_id": "f213d12f01115c39929bd76e681b569f689471f7039ee696f74efb05bf99b5c1",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"UPS\",\n  \"claims\": [\n    {\n      \"claim_id\": \"ups-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\",\n      \"statement\": \"UPS reported gross leverage of 2.50x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_41f706e19ab8597a80cf72426e585f3cef3efab945d30308fa408f282afc428e\",\n      \"statement\": \"UPS reported net leverage of 1.85x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_42dd091a28a79fe4bcdb665112fc5bc4b3a8386556dc77bcd39444c309d70f56\",\n      \"statement\": \"UPS reported interest coverage of 5.96x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-fcf_ltm\",\n      \"metric\": \"fcf_ltm\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_daea8c60847f799cec02d8fb8b65d69432bf521dae81846c60f39dc5cad22767\",\n      \"statement\": \"UPS reported FCF LTM of USD 6,351m for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_ratio\",\n      \"metric\": \"liquidity_ratio\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a25a28b9bbc9cf41e3044bb2380521a68f32fe3679fc91131a6a001efd607c5e\",\n      \"statement\": \"UPS reported a liquidity ratio of 7.14x for Q3 FY2026.\"\n    },\n    {\n      \"claim_id\": \"ups-liquidity_surplus\",\n      \"metric\": \"liquidity_surplus\",\n      \"period_label\": \"Q3 FY2026\",\n      \"calculation_id\": \"calc_a1daa7e64cdedaeb3d1ccb2021767bf1780088414e8d27c0b0460c9c1d881559\",\n      \"statement\": \"UPS reported a liquidity surplus of USD 5,880m for Q3 FY2026.\"\n    }\n  ],\n  \"observations\": [\n    \"Data for Vodafone, ATT, and Comcast is missing from the provided UPS tool results.\",\n    \"UPS maintained a stable financial position through Q3 FY2026 with positive free cash flow.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 7833,
+      "output_tokens": 928
+    }
+  },
+  "f55ca39e0d34e6d808ee51749a3b4715b9d4c9fa6209b37638ada758a8af2fa5": {
+    "duration_ms": 6379,
+    "fixture_id": "f55ca39e0d34e6d808ee51749a3b4715b9d4c9fa6209b37638ada758a8af2fa5",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_id\": \"CMCSA\",\n  \"claims\": [\n    {\n      \"claim_id\": \"cmcsa-gross_leverage\",\n      \"metric\": \"gross_leverage\",\n      \"period_label\": \"FY2025\",\n      \"calculation_id\": \"calc_6b9fbb19ffe82e79995a039ca7f5a875017e0a9313f20f95f0a534261913ec35\",\n      \"statement\": \"Comcast Corporation reported a gross leverage of 2.68x for FY2025 under US-GAAP.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-net_leverage\",\n      \"metric\": \"net_leverage\",\n      \"period_label\": \"FY2025\",\n      \"calculation_id\": \"calc_1b1b05405c142c128862e3fe1f1268af4f63d4c7e18656bb1632238feb519b39\",\n      \"statement\": \"Comcast Corporation reported a net leverage of 2.42x for FY2025 under US-GAAP.\"\n    },\n    {\n      \"claim_id\": \"cmcsa-interest_coverage\",\n      \"metric\": \"interest_coverage\",\n      \"period_label\": \"FY2025\",\n      \"calculation_id\": \"calc_308979fa0f38fd8148b2f69613162469e75cb171dafddd62cd7c66d2a23166b2\",\n      \"statement\": \"Comcast Corporation reported an interest coverage of 4.69x for FY2025 under US-GAAP.\"\n    }\n  ],\n  \"observations\": [\n    \"Comcast operates under US-GAAP with lease basis restricted to finance leases only.\",\n    \"Leverage metrics use reported EBITDA without discretionary adjustments outside standard definitions.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 8035,
+      "output_tokens": 509
+    }
+  },
+  "f851072a795ea06cf21d229a5b9c8c10611ac6640284b016dc56d82874e4eb37": {
+    "duration_ms": 3047,
+    "fixture_id": "f851072a795ea06cf21d229a5b9c8c10611ac6640284b016dc56d82874e4eb37",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"summary\": \"This evaluation reviews selected issuers using available metrics, noting that certain data points are missing or incomparable across different reporting currencies and periods. Comparisons focus on leverage and ratios where applicable.\",\n  \"comparison_claims\": [\n    {\n      \"claim_id\": \"comp_gross_lev_01\",\n      \"metric\": \"gross_leverage\",\n      \"issuer_ids\": [\"UPS\", \"CMCSA\"],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\",\n        \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\"\n      ],\n      \"statement\": \"Comparing gross leverage, UPS at 2.50x is lower than Comcast at 2.61x.\"\n    },\n    {\n      \"claim_id\": \"comp_net_lev_01\",\n      \"metric\": \"net_leverage\",\n      \"issuer_ids\": [\"UPS\", \"CMCSA\"],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_41f706e19ab8597a80cf72426e585f3cef3efab945d30308fa408f282afc428e\",\n        \"calc_aad16b83eaadf510721c27f2c3d2e5f078ca82e5325a21f28652e70fcaf80d39\"\n      ],\n      \"statement\": \"Comparing net leverage, UPS at 1.85x is lower than Comcast at 2.38x.\"\n    },\n    {\n      \"claim_id\": \"comp_int_cov_01\",\n      \"metric\": \"interest_coverage\",\n      \"issuer_ids\": [\"UPS\", \"CMCSA\"],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_42dd091a28a79fe4bcdb665112fc5bc4b3a8386556dc77bcd39444c309d70f56\",\n        \"calc_fad4cec66d0a0b69ef9be96603ba5e8a977a6ad5075ce93698c41e51a070dd1e\"\n      ],\n      \"statement\": \"Comparing interest coverage, UPS at 5.96x exceeds Comcast at 4.28x.\"\n    },\n    {\n      \"claim_id\": \"comp_liq_rat_01\",\n      \"metric\": \"liquidity_ratio\",\n      \"issuer_ids\": [\"CMCSA\", \"VOD\"],\n      \"period_basis\": \"latest\",\n      \"calculation_ids\": [\n        \"calc_7c8458ecb0cd29c7eb981ddce5366658ca3f65e462e88448321a082c4c532d22\",\n        \"calc_8eb1c0b6b2b92a7929b78f664e5eeb0550b117a27e2f0ed6f86eaf898c348ab0\"\n      ],\n      \"statement\": \"Comparing liquidity ratio, Comcast at 2.13x outpaces Vodafone at 0.97x.\"\n    }\n  ],\n  \"assumptions\": [\n    \"ATT data is omitted from comparisons due to missing metrics.\",\n    \"Currency differences prevent direct comparison of absolute cash flow and liquidity surplus amounts.\"\n  ]\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 2440,
+      "output_tokens": 986
+    }
+  },
+  "f943f7d2f7552e441fa3c62e3b0197b3e1ccc7c262e5db17b62dc7af1edbf4c0": {
+    "duration_ms": 1456,
+    "fixture_id": "f943f7d2f7552e441fa3c62e3b0197b3e1ccc7c262e5db17b62dc7af1edbf4c0",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": "{\n  \"issuer_ids\": [\n    \"UPS\",\n    \"CMCSA\"\n  ],\n  \"focus_metrics\": [\n    \"fcf_ltm\",\n    \"liquidity_ratio\",\n    \"liquidity_surplus\"\n  ],\n  \"tasks\": [\n    {\n      \"task_id\": \"analyze_ups\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"UPS\"\n    },\n    {\n      \"task_id\": \"analyze_cmcsa\",\n      \"kind\": \"analyze_issuer\",\n      \"issuer_id\": \"CMCSA\"\n    },\n    {\n      \"task_id\": \"compare_peers\",\n      \"kind\": \"compare_issuers\",\n      \"issuer_id\": null,\n      \"depends_on\": [\n        \"analyze_ups\",\n        \"analyze_cmcsa\"\n      ]\n    }\n  ],\n  \"rationale\": \"Evaluate free cash flow LTM, liquidity ratio, and liquidity surplus for UPS and CMCSA via individual issuer analysis tasks followed by a comparative peer task.\"\n}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 279,
+      "output_tokens": 252
+    }
+  },
+  "fc25fa9f94d5b639c7053e9c1b58557c83eeb4d361d88e8bb4bae948326c2957": {
+    "duration_ms": 5068,
+    "fixture_id": "fc25fa9f94d5b639c7053e9c1b58557c83eeb4d361d88e8bb4bae948326c2957",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "text": null,
+    "tool_calls": [
+      {
+        "args": {
+          "issuer_id": "CMCSA",
+          "max_periods": 4
+        },
+        "id": "call_2588997575642943288",
+        "name": "get_credit_metrics",
+        "signature": "EqQBCqEBAVjVB3spximN6/HuKS3aoTCOuWWP7b7P8jAPO/pbK1aEXDE7wvP0BOJX1edk0NQb3KjttYYCy0ZxCcXI8QiL0oyXBp3liWU4VCRDmUHYIj402PCmGgpQHllzHfUJsfTg6XYyv2DsGGVowrzrXfMcKok5bqLI+jHh+T3csFq/t8usZ8Ow85CsolFlmxgQXEKU8OwIFePRyTQ/lEWdO6REUdo="
+      }
+    ],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 525,
+      "output_tokens": 27
+    }
+  }
+}

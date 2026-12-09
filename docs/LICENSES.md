@@ -11,6 +11,8 @@ Project license: MIT (see `LICENSE`).
 | certifi | 2026.11.20 | MPL-2.0 | Transitive (httpx) | File-level copyleft; unmodified use is fine. |
 | pathspec | 1.1.1 | MPL-2.0 | Transitive (mypy, dev) | Dev only. |
 | typing_extensions | 4.16.0 | PSF-2.0 | Transitive | Permissive. |
+| @fontsource-variable/archivo | 5.3.1 | OFL-1.1 | Self-hosted display/UI variable font | Permissive open font license; bundled locally in `apps/web` with zero external font CDN calls. |
+| @fontsource-variable/martian-mono | 5.3.1 | OFL-1.1 | Self-hosted monospace readout variable font | Permissive open font license; bundled locally in `apps/web` with zero external font CDN calls. |
 
 ## Python runtime (direct)
 fastapi 0.165.2 MIT · pydantic 2.14.4 MIT · pydantic-settings 2.16.4 MIT · uvicorn 0.56.0 BSD-3-Clause · sqlalchemy 2.1.10 MIT · alembic 1.20.1 MIT · psycopg 3.3.9 LGPL-3.0-only.

@@ -177,7 +177,7 @@ def test_ingest_fetches_submissions_and_companyfacts_via_sec_client() -> None:
 
     settings = _offline_settings(sec_user_agent="AegisResearch ops@aegis.example")
     resp = ingest_discovered_issuer(req, settings, transport=httpx.MockTransport(handler))
-    assert resp.status == "ingested"
+    assert resp.status == "previewed"
     assert resp.issuer_id == "AAPL"
     assert resp.cik == "0000320193"
     assert resp.filings_loaded == 3

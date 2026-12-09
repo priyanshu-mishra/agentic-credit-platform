@@ -35,25 +35,26 @@ type ChartDatum = {
   key: string;
   label: string;
   sublabel: string;
-  pnl: number;
-  dv01: number;
-  marketValue: number;
+  pnl: number | null;
+  dv01: number | null;
+  marketValue: number | null;
+  currency: string;
 };
 
 const MONO_FONT = '"Martian Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
 
 function buildChartOption(rows: ChartDatum[], view: StressChartView): Record<string, unknown> {
-  const ordered = [...rows].sort((a, b) => a.pnl - b.pnl);
+  const ordered = [...rows].sort((a, b) => (a.pnl ?? Number.POSITIVE_INFINITY) - (b.pnl ?? Number.POSITIVE_INFINITY));
   const categories = ordered.map((row) => row.label);
   const values = ordered.map((row) => ({
     value: row.pnl,
     itemStyle: {
-      color: row.pnl >= 0 ? "#45E0BC" : "#FF5A45",
-      borderRadius: row.pnl >= 0 ? [0, 2, 2, 0] : [2, 0, 0, 2],
+      color: row.pnl !== null && row.pnl >= 0 ? "#45E0BC" : "#FF5A45",
+      borderRadius: row.pnl !== null && row.pnl >= 0 ? [0, 2, 2, 0] : [2, 0, 0, 2],
     },
   }));
 
-  const maxAbs = ordered.reduce((acc, row) => Math.max(acc, Math.abs(row.pnl)), 0);
+  const maxAbs = ordered.reduce((acc, row) => Math.max(acc, row.pnl !== null ? Math.abs(row.pnl) : 0), 0);
   const xMin = maxAbs === 0 ? -1000 : undefined;
   const xMax = maxAbs === 0 ? 1000 : undefined;
 
@@ -88,7 +89,8 @@ function buildChartOption(rows: ChartDatum[], view: StressChartView): Record<str
         const idx = typeof first?.dataIndex === "number" ? first.dataIndex : -1;
         const item = ordered[idx];
         if (!item) return "";
-        const pnlColor = item.pnl > 0 ? "#45E0BC" : item.pnl < 0 ? "#FF5A45" : "#EDEAE3";
+        const pnlColor =
+          item.pnl === null ? "#8C8A84" : item.pnl > 0 ? "#45E0BC" : item.pnl < 0 ? "#FF5A45" : "#EDEAE3";
         return [
           `<div style="color:#EDEAE3;font-weight:600;margin-bottom:4px;">${item.label}</div>`,
           item.sublabel
@@ -96,15 +98,15 @@ function buildChartOption(rows: ChartDatum[], view: StressChartView): Record<str
             : "",
           `<div style="display:flex;justify-content:space-between;gap:14px;">`,
           `<span style="color:#A8A69F;">Stressed P&amp;L</span>`,
-          `<span style="color:${pnlColor};font-weight:600;">${formatMoney(item.pnl, { signed: true })}</span>`,
+          `<span style="color:${pnlColor};font-weight:600;">${formatMoney(item.pnl, { signed: true, currency: item.currency })}</span>`,
           `</div>`,
           `<div style="display:flex;justify-content:space-between;gap:14px;margin-top:2px;">`,
           `<span style="color:#A8A69F;">DV01</span>`,
-          `<span style="color:#EDEAE3;">${formatMoney(item.dv01)}</span>`,
+          `<span style="color:#EDEAE3;">${formatMoney(item.dv01, { currency: item.currency })}</span>`,
           `</div>`,
           `<div style="display:flex;justify-content:space-between;gap:14px;margin-top:2px;">`,
           `<span style="color:#A8A69F;">Market Value</span>`,
-          `<span style="color:#EDEAE3;">${formatCompactMoney(item.marketValue)}</span>`,
+          `<span style="color:#EDEAE3;">${formatCompactMoney(item.marketValue, false, item.currency)}</span>`,
           `</div>`,
         ].join("");
       },
@@ -179,16 +181,22 @@ export function StressChart({ byIssuer, positions }: StressChartProps) {
         pnl: toNum(pos.pnl),
         dv01: toNum(pos.dv01),
         marketValue: toNum(pos.market_value),
+        currency: pos.currency || "USD",
       }));
     }
-    return byIssuer.map((item) => ({
-      key: item.issuer_id,
-      label: item.issuer_id,
-      sublabel: `${item.position_count} ${item.position_count === 1 ? "bond" : "bonds"} · ${toNum(item.weight_pct).toFixed(1)}% weight`,
-      pnl: toNum(item.pnl),
-      dv01: toNum(item.dv01),
-      marketValue: toNum(item.market_value),
-    }));
+    return byIssuer.map((item) => {
+      const weight = toNum(item.weight_pct);
+      const posCcy = positions.find((p) => p.issuer_id === item.issuer_id)?.currency ?? "USD";
+      return {
+        key: item.issuer_id,
+        label: item.issuer_id,
+        sublabel: `${item.position_count} ${item.position_count === 1 ? "bond" : "bonds"} · ${weight !== null ? `${weight.toFixed(1)}%` : "n/a"} weight · ${posCcy}`,
+        pnl: toNum(item.pnl),
+        dv01: toNum(item.dv01),
+        marketValue: toNum(item.market_value),
+        currency: posCcy,
+      };
+    });
   }, [byIssuer, positions, view]);
 
   const ariaLabel =
@@ -303,7 +311,7 @@ export function StressChart({ byIssuer, positions }: StressChartProps) {
             Loss (−)
           </span>
         </div>
-        <span>USD · Python kernel</span>
+        <span>Native currency (USD / EUR) · Python kernel</span>
       </div>
 
       {state === "failed" ? (

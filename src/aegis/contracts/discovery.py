@@ -10,6 +10,7 @@ _Frozen = ConfigDict(frozen=True, extra="forbid")
 
 DirectorySource = Literal["sec_live_index", "curated_public_index"]
 DiscoverIngestStatus = Literal[
+    "previewed",
     "ingested",
     "already_tracked",
     "requires_sec_user_agent",

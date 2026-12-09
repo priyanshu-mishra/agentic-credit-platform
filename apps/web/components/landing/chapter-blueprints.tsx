@@ -296,7 +296,7 @@ function FilingKernelBlueprint() {
         <rect x="344" y="144" width="182" height="44" rx="2" fill="#091513" stroke="#45E0BC" strokeOpacity="0.5" />
         <rect x="344" y="144" width="3" height="44" fill="#45E0BC" />
         <text x="355" y="160" fill="#45E0BC" fontSize="9" fontFamily={MONO} fontWeight="600">
-          calc_2b0fc77b
+          EXAMPLE · calc_2b0fc77b
         </text>
         <text x="355" y="177" fill="#EDEAE3" fontSize="11" fontFamily={MONO} fontWeight="600">
           1.85x Gross Leverage
@@ -304,19 +304,19 @@ function FilingKernelBlueprint() {
 
         {/* Evidence lineage pointer */}
         <text x="344" y="203" fill="#6C9CFF" fontSize="8.5" fontFamily={MONO}>
-          ↳ evd_94a1c0 · 2 filing facts bound
+          ↳ evd_94a1c0 · illustrative example
         </text>
       </g>
 
       {/* Bottom telemetry footer */}
       <text x="16" y="329" fill="#8C8A84" fontSize="8" fontFamily={MONO}>
+        ILLUSTRATIVE EXAMPLE
+      </text>
+      <text x="184" y="329" fill="#8C8A84" fontSize="8" fontFamily={MONO}>
         KERNEL ARITHMETIC: DECIMAL(28)
       </text>
-      <text x="242" y="329" fill="#8C8A84" fontSize="8" fontFamily={MONO}>
-        FUTURE LEAKAGE: 0
-      </text>
       <text x="412" y="329" fill="#45E0BC" fontSize="8" fontFamily={MONO}>
-        LINEAGE: 100% TRACED
+        CUTOFF: FAIL CLOSED
       </text>
     </svg>
   );
@@ -646,10 +646,10 @@ function VerifierRepairBlueprint() {
 
       {/* Bottom telemetry footer */}
       <text x="16" y="329" fill="#8C8A84" fontSize="8" fontFamily={MONO}>
-        RECOMPUTE TOLERANCE: 0.0001
+        ILLUSTRATIVE EXAMPLE
       </text>
-      <text x="234" y="329" fill="#FFB020" fontSize="8" fontFamily={MONO}>
-        BOUNDED CYCLES: MAX 2
+      <text x="184" y="329" fill="#8C8A84" fontSize="8" fontFamily={MONO}>
+        TOLERANCE: 0.0001 · MAX 2 CYCLES
       </text>
       <text x="412" y="329" fill="#45E0BC" fontSize="8" fontFamily={MONO}>
         SEAL: SHA-256 REV_
@@ -947,9 +947,9 @@ function ApprovalGateBlueprint() {
 
       {/* Bottom telemetry footer */}
       <text x="16" y="329" fill="#8C8A84" fontSize="8" fontFamily={MONO}>
-        AUTO-PUBLISH: DISABLED
+        ILLUSTRATIVE EXAMPLE
       </text>
-      <text x="218" y="329" fill="#8C8A84" fontSize="8" fontFamily={MONO}>
+      <text x="184" y="329" fill="#8C8A84" fontSize="8" fontFamily={MONO}>
         APPROVER: SIGNED AUDIT
       </text>
       <text x="412" y="329" fill="#45E0BC" fontSize="8" fontFamily={MONO}>

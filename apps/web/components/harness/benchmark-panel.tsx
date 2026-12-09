@@ -21,13 +21,13 @@ type EChartsCoreModule = {
 };
 
 export type ArchitectureMetrics = {
-  latencyMs: number;
-  totalTokens: number;
-  modelCalls: number;
-  checksPassed: number;
-  checksTotal: number;
+  latencyMs: number | null;
+  totalTokens: number | null;
+  modelCalls: number | null;
+  checksPassed: number | null;
+  checksTotal: number | null;
   verificationPassed: boolean;
-  passRatePct: number;
+  passRatePct: number | null;
 };
 
 export type BenchmarkTrial = {
@@ -38,24 +38,26 @@ export type BenchmarkTrial = {
   createdAt: string;
   multiAgent: ArchitectureMetrics;
   singleAgent: ArchitectureMetrics;
-  latencyDeltaMs: number;
+  latencyDeltaMs: number | null;
   latencyDeltaPct: number | null;
-  tokenDelta: number;
+  tokenDelta: number | null;
   tokenDeltaPct: number | null;
   verdict: string;
+  simulated: boolean;
+  disclaimer: string | null;
 };
 
 type ComparisonSnapshot = {
   label: string;
   multi: {
-    latencyMs: number;
-    totalTokens: number;
-    passRatePct: number;
+    latencyMs: number | null;
+    totalTokens: number | null;
+    passRatePct: number | null;
   };
   single: {
-    latencyMs: number;
-    totalTokens: number;
-    passRatePct: number;
+    latencyMs: number | null;
+    totalTokens: number | null;
+    passRatePct: number | null;
   };
 };
 
@@ -67,15 +69,6 @@ const DEFAULT_QUESTION =
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
-}
-
-function numVal(v: unknown, fallback = 0): number {
-  if (typeof v === "number" && Number.isFinite(v)) return v;
-  if (typeof v === "string" && v.trim() !== "") {
-    const n = Number(v);
-    if (Number.isFinite(n)) return n;
-  }
-  return fallback;
 }
 
 function optNumVal(v: unknown): number | null {
@@ -93,31 +86,28 @@ function strVal(v: unknown, fallback = ""): string {
 
 function parseArchMetrics(raw: unknown): ArchitectureMetrics {
   const r = isRecord(raw) ? raw : {};
-  const latencyMs = numVal(r.wall_ms ?? r.latency_ms ?? r.duration_ms ?? r.elapsed_ms, 0);
-  const totalTokens = numVal(r.total_tokens ?? r.tokens, 0);
-  const modelCalls = numVal(r.model_calls ?? r.calls, 0);
-  const checksPassed = numVal(r.checks_passed ?? r.passed_checks, 0);
-  const checksFailed = numVal(r.checks_failed ?? r.failed_checks, 0);
-  const checksTotal = numVal(
-    r.checks_total ?? r.total_checks,
-    checksPassed + checksFailed,
-  );
+  const latencyMs = optNumVal(r.wall_ms ?? r.latency_ms ?? r.duration_ms ?? r.elapsed_ms);
+  const totalTokens = optNumVal(r.total_tokens ?? r.tokens);
+  const modelCalls = optNumVal(r.model_calls ?? r.calls);
+  const checksPassed = optNumVal(r.checks_passed ?? r.passed_checks);
+  const checksFailed = optNumVal(r.checks_failed ?? r.failed_checks);
+  const checksTotal =
+    optNumVal(r.checks_total ?? r.total_checks) ??
+    (checksPassed !== null && checksFailed !== null ? checksPassed + checksFailed : null);
   const verificationPassed =
     typeof r.verification_passed === "boolean"
       ? r.verification_passed
       : typeof r.passed === "boolean"
         ? r.passed
-        : checksTotal > 0
+        : checksTotal !== null && checksTotal > 0 && checksPassed !== null
           ? checksPassed === checksTotal
           : false;
   const rawRate = optNumVal(r.verification_pass_rate_pct ?? r.pass_rate_pct ?? r.pass_rate);
-  let passRatePct: number;
+  let passRatePct: number | null = null;
   if (rawRate !== null) {
-    passRatePct = rawRate <= 1 && rawRate > 0 && checksTotal > 0 ? rawRate * 100 : rawRate;
-  } else if (checksTotal > 0) {
+    passRatePct = rawRate <= 1 && rawRate > 0 && checksTotal !== null && checksTotal > 0 ? rawRate * 100 : rawRate;
+  } else if (checksTotal !== null && checksTotal > 0 && checksPassed !== null) {
     passRatePct = (checksPassed / checksTotal) * 100;
-  } else {
-    passRatePct = verificationPassed ? 100 : 0;
   }
 
   return {
@@ -127,7 +117,8 @@ function parseArchMetrics(raw: unknown): ArchitectureMetrics {
     checksPassed,
     checksTotal,
     verificationPassed,
-    passRatePct: Math.max(0, Math.min(100, Number(passRatePct.toFixed(1)))),
+    passRatePct:
+      passRatePct !== null ? Math.max(0, Math.min(100, Number(passRatePct.toFixed(1)))) : null,
   };
 }
 
@@ -141,23 +132,25 @@ function parseTrial(raw: unknown, index: number): BenchmarkTrial | null {
   const singleAgent = parseArchMetrics(singleRaw);
   const deltas = isRecord(raw.deltas) ? raw.deltas : {};
 
-  const latencyDeltaMs = numVal(
-    deltas.latency_delta_ms ?? raw.latency_delta_ms ?? raw.latency_diff_ms,
-    multiAgent.latencyMs - singleAgent.latencyMs,
-  );
+  const latencyDeltaMs =
+    optNumVal(deltas.latency_delta_ms ?? raw.latency_delta_ms ?? raw.latency_diff_ms) ??
+    (multiAgent.latencyMs !== null && singleAgent.latencyMs !== null
+      ? multiAgent.latencyMs - singleAgent.latencyMs
+      : null);
   const latencyDeltaPct =
     optNumVal(deltas.latency_delta_pct ?? raw.latency_delta_pct) ??
-    (singleAgent.latencyMs > 0
+    (multiAgent.latencyMs !== null && singleAgent.latencyMs !== null && singleAgent.latencyMs > 0
       ? Number((((multiAgent.latencyMs - singleAgent.latencyMs) / singleAgent.latencyMs) * 100).toFixed(1))
       : null);
 
-  const tokenDelta = numVal(
-    deltas.token_delta ?? raw.token_delta ?? raw.tokens_delta,
-    multiAgent.totalTokens - singleAgent.totalTokens,
-  );
+  const tokenDelta =
+    optNumVal(deltas.token_delta ?? raw.token_delta ?? raw.tokens_delta) ??
+    (multiAgent.totalTokens !== null && singleAgent.totalTokens !== null
+      ? multiAgent.totalTokens - singleAgent.totalTokens
+      : null);
   const tokenDeltaPct =
     optNumVal(deltas.token_delta_pct ?? raw.token_delta_pct) ??
-    (singleAgent.totalTokens > 0
+    (multiAgent.totalTokens !== null && singleAgent.totalTokens !== null && singleAgent.totalTokens > 0
       ? Number((((multiAgent.totalTokens - singleAgent.totalTokens) / singleAgent.totalTokens) * 100).toFixed(1))
       : null);
 
@@ -178,6 +171,8 @@ function parseTrial(raw: unknown, index: number): BenchmarkTrial | null {
     tokenDelta,
     tokenDeltaPct,
     verdict: strVal(raw.verdict ?? raw.summary_verdict, "completed"),
+    simulated: raw.simulated === true,
+    disclaimer: typeof raw.disclaimer === "string" && raw.disclaimer.trim() ? raw.disclaimer : null,
   };
 }
 
@@ -212,16 +207,24 @@ function extractApiErrorMessage(payload: unknown, fallback: string): string {
   return fallback;
 }
 
-function formatMs(ms: number): string {
+function formatMs(ms: number | null): string {
+  if (ms === null) return "n/a";
   return `${Math.round(ms).toLocaleString("en-US")} ms`;
 }
 
-function formatSignedDelta(value: number, unit: string, pct: number | null): string {
+function formatSignedDelta(value: number | null, unit: string, pct: number | null): string {
+  if (value === null) return "n/a";
   const sign = value > 0 ? "+" : "";
   const formatted = `${sign}${Math.round(value).toLocaleString("en-US")} ${unit}`;
   if (pct === null) return formatted;
   const pctSign = pct > 0 ? "+" : "";
   return `${formatted} (${pctSign}${pct.toFixed(1)}%)`;
+}
+
+function meanOrNull(values: Array<number | null>): number | null {
+  const valid = values.filter((v): v is number => v !== null);
+  if (valid.length === 0) return null;
+  return valid.reduce((a, b) => a + b, 0) / valid.length;
 }
 
 function formatVerdictLabel(verdict: string): string {
@@ -248,12 +251,12 @@ function verdictTone(verdict: string): string {
 }
 
 function buildComparisonChartOption(snapshot: ComparisonSnapshot | null): Record<string, unknown> {
-  const multiLatency = snapshot ? Math.round(snapshot.multi.latencyMs) : 0;
-  const singleLatency = snapshot ? Math.round(snapshot.single.latencyMs) : 0;
-  const multiTokens = snapshot ? Math.round(snapshot.multi.totalTokens) : 0;
-  const singleTokens = snapshot ? Math.round(snapshot.single.totalTokens) : 0;
-  const multiPass = snapshot ? Number(snapshot.multi.passRatePct.toFixed(1)) : 0;
-  const singlePass = snapshot ? Number(snapshot.single.passRatePct.toFixed(1)) : 0;
+  const multiLatency = snapshot && snapshot.multi.latencyMs !== null ? Math.round(snapshot.multi.latencyMs) : null;
+  const singleLatency = snapshot && snapshot.single.latencyMs !== null ? Math.round(snapshot.single.latencyMs) : null;
+  const multiTokens = snapshot && snapshot.multi.totalTokens !== null ? Math.round(snapshot.multi.totalTokens) : null;
+  const singleTokens = snapshot && snapshot.single.totalTokens !== null ? Math.round(snapshot.single.totalTokens) : null;
+  const multiPass = snapshot && snapshot.multi.passRatePct !== null ? Number(snapshot.multi.passRatePct.toFixed(1)) : null;
+  const singlePass = snapshot && snapshot.single.passRatePct !== null ? Number(snapshot.single.passRatePct.toFixed(1)) : null;
 
   return {
     animation: false,
@@ -496,28 +499,17 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
       }
     }
     const n = trials.length;
-    const sum = trials.reduce(
-      (acc, t) => ({
-        mLat: acc.mLat + t.multiAgent.latencyMs,
-        sLat: acc.sLat + t.singleAgent.latencyMs,
-        mTok: acc.mTok + t.multiAgent.totalTokens,
-        sTok: acc.sTok + t.singleAgent.totalTokens,
-        mPass: acc.mPass + t.multiAgent.passRatePct,
-        sPass: acc.sPass + t.singleAgent.passRatePct,
-      }),
-      { mLat: 0, sLat: 0, mTok: 0, sTok: 0, mPass: 0, sPass: 0 },
-    );
     return {
       label: n === 1 ? `Latest trial (${trials[0].benchmarkId.slice(0, 12)})` : `Mean across ${n} paired trials`,
       multi: {
-        latencyMs: sum.mLat / n,
-        totalTokens: sum.mTok / n,
-        passRatePct: sum.mPass / n,
+        latencyMs: meanOrNull(trials.map((t) => t.multiAgent.latencyMs)),
+        totalTokens: meanOrNull(trials.map((t) => t.multiAgent.totalTokens)),
+        passRatePct: meanOrNull(trials.map((t) => t.multiAgent.passRatePct)),
       },
       single: {
-        latencyMs: sum.sLat / n,
-        totalTokens: sum.sTok / n,
-        passRatePct: sum.sPass / n,
+        latencyMs: meanOrNull(trials.map((t) => t.singleAgent.latencyMs)),
+        totalTokens: meanOrNull(trials.map((t) => t.singleAgent.totalTokens)),
+        passRatePct: meanOrNull(trials.map((t) => t.singleAgent.passRatePct)),
       },
     };
   }, [trials, selectedTrialId]);
@@ -646,8 +638,25 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
     }
   }
 
+  const hasSimulated = trials.some((t) => t.simulated);
+  const activeDisclaimer =
+    trials.find((t) => t.simulated && t.disclaimer)?.disclaimer ??
+    "PLACEHOLDER SIMULATION: illustrative benchmark baseline kept until live paired graph runs are recorded. Do not cite as measured model performance.";
+
   return (
     <div className="space-y-5" data-testid="architecture-benchmarks-panel">
+      {hasSimulated ? (
+        <div
+          role="status"
+          data-testid="benchmark-simulated-banner"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#FFB020]/45 bg-[#FFB020]/10 px-4 py-2.5 text-xs text-[#FFD17A]"
+        >
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFB020]">
+            PLACEHOLDER SIMULATION
+          </span>
+          <span className="text-[#EDEAE3]/90">{activeDisclaimer}</span>
+        </div>
+      ) : null}
       {/* Paired Trial Launcher */}
       <FadeIn>
         <section
@@ -843,17 +852,17 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                         Multi-Agent Parallel
                       </td>
                       <td className="font-readout px-3 py-2 font-mono tabular-nums text-[#EDEAE3]">
-                        {comparisonSnapshot ? formatMs(comparisonSnapshot.multi.latencyMs) : "—"}
+                        {comparisonSnapshot ? formatMs(comparisonSnapshot.multi.latencyMs) : "n/a"}
                       </td>
                       <td className="font-readout px-3 py-2 font-mono tabular-nums text-[#EDEAE3]">
-                        {comparisonSnapshot
+                        {comparisonSnapshot && comparisonSnapshot.multi.totalTokens !== null
                           ? Math.round(comparisonSnapshot.multi.totalTokens).toLocaleString("en-US")
-                          : "—"}
+                          : "n/a"}
                       </td>
                       <td className="font-readout px-3 py-2 font-mono tabular-nums text-[#45E0BC]">
-                        {comparisonSnapshot
+                        {comparisonSnapshot && comparisonSnapshot.multi.passRatePct !== null
                           ? `${comparisonSnapshot.multi.passRatePct.toFixed(1)}%`
-                          : "—"}
+                          : "n/a"}
                       </td>
                     </tr>
                     <tr>
@@ -861,19 +870,19 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                         Single-Agent Baseline
                       </td>
                       <td className="font-readout px-3 py-2 font-mono tabular-nums text-[#EDEAE3]">
-                        {comparisonSnapshot ? formatMs(comparisonSnapshot.single.latencyMs) : "—"}
+                        {comparisonSnapshot ? formatMs(comparisonSnapshot.single.latencyMs) : "n/a"}
                       </td>
                       <td className="font-readout px-3 py-2 font-mono tabular-nums text-[#EDEAE3]">
-                        {comparisonSnapshot
+                        {comparisonSnapshot && comparisonSnapshot.single.totalTokens !== null
                           ? Math.round(comparisonSnapshot.single.totalTokens).toLocaleString(
                               "en-US",
                             )
-                          : "—"}
+                          : "n/a"}
                       </td>
                       <td className="font-readout px-3 py-2 font-mono tabular-nums text-[#A8A69F]">
-                        {comparisonSnapshot
+                        {comparisonSnapshot && comparisonSnapshot.single.passRatePct !== null
                           ? `${comparisonSnapshot.single.passRatePct.toFixed(1)}%`
-                          : "—"}
+                          : "n/a"}
                       </td>
                     </tr>
                   </tbody>
@@ -944,8 +953,8 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                 <tbody className="divide-y divide-[rgba(237,234,227,0.1)]">
                   {trials.map((trial) => {
                     const isFocused = selectedTrialId === trial.benchmarkId;
-                    const fasterMulti = trial.latencyDeltaMs < 0;
-                    const fewerTokensMulti = trial.tokenDelta < 0;
+                    const fasterMulti = trial.latencyDeltaMs !== null && trial.latencyDeltaMs < 0;
+                    const fewerTokensMulti = trial.tokenDelta !== null && trial.tokenDelta < 0;
                     return (
                       <tr
                         key={trial.benchmarkId}
@@ -964,6 +973,11 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                             <span className="font-mono text-xs text-[#EDEAE3]">
                               {trial.benchmarkId.slice(0, 12)}
                             </span>
+                            {trial.simulated ? (
+                              <span className="rounded-[2px] border border-[#FFB020]/45 bg-[#FFB020]/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#FFB020]">
+                                SIMULATED
+                              </span>
+                            ) : null}
                             <span
                               onClick={(e) => e.stopPropagation()}
                               className="inline-flex items-center"
@@ -978,18 +992,20 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                           ) : null}
                         </td>
                         <td className="whitespace-nowrap px-3 py-2.5 align-top font-mono text-[#EDEAE3]">
-                          {trial.issuerIds.length > 0 ? trial.issuerIds.join(" · ") : "—"}
+                          {trial.issuerIds.length > 0 ? trial.issuerIds.join(" · ") : "n/a"}
                         </td>
                         <td className="font-readout whitespace-nowrap px-3 py-2.5 align-top font-mono tabular-nums">
                           <div className="text-[#45E0BC]">
                             {formatMs(trial.multiAgent.latencyMs)}
                             <span className="text-[#8C8A84]"> · </span>
                             <span className="text-[#EDEAE3]">
-                              {trial.multiAgent.modelCalls} calls
+                              {trial.multiAgent.modelCalls !== null ? `${trial.multiAgent.modelCalls} calls` : "n/a"}
                             </span>
                           </div>
                           <div className="mt-0.5 text-[11px] text-[#A8A69F]">
-                            {trial.multiAgent.checksPassed}/{trial.multiAgent.checksTotal} checks
+                            {trial.multiAgent.checksPassed !== null && trial.multiAgent.checksTotal !== null
+                              ? `${trial.multiAgent.checksPassed}/${trial.multiAgent.checksTotal} checks`
+                              : "n/a"}
                             <span className="text-[#8C8A84]"> · </span>
                             <span
                               className={
@@ -999,7 +1015,10 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                               }
                             >
                               {trial.multiAgent.verificationPassed ? "PASS" : "FAIL"} (
-                              {trial.multiAgent.passRatePct.toFixed(0)}%)
+                              {trial.multiAgent.passRatePct !== null
+                                ? `${trial.multiAgent.passRatePct.toFixed(0)}%`
+                                : "n/a"}
+                              )
                             </span>
                           </div>
                         </td>
@@ -1008,11 +1027,13 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                             {formatMs(trial.singleAgent.latencyMs)}
                             <span className="text-[#8C8A84]"> · </span>
                             <span className="text-[#EDEAE3]">
-                              {trial.singleAgent.modelCalls} calls
+                              {trial.singleAgent.modelCalls !== null ? `${trial.singleAgent.modelCalls} calls` : "n/a"}
                             </span>
                           </div>
                           <div className="mt-0.5 text-[11px] text-[#8C8A84]">
-                            {trial.singleAgent.checksPassed}/{trial.singleAgent.checksTotal} checks
+                            {trial.singleAgent.checksPassed !== null && trial.singleAgent.checksTotal !== null
+                              ? `${trial.singleAgent.checksPassed}/${trial.singleAgent.checksTotal} checks`
+                              : "n/a"}
                             <span className="text-[#8C8A84]"> · </span>
                             <span
                               className={
@@ -1022,7 +1043,10 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                               }
                             >
                               {trial.singleAgent.verificationPassed ? "PASS" : "FAIL"} (
-                              {trial.singleAgent.passRatePct.toFixed(0)}%)
+                              {trial.singleAgent.passRatePct !== null
+                                ? `${trial.singleAgent.passRatePct.toFixed(0)}%`
+                                : "n/a"}
+                              )
                             </span>
                           </div>
                         </td>
@@ -1031,7 +1055,7 @@ export function BenchmarkPanel({ issuers }: { issuers: Issuer[] }) {
                             className={
                               fasterMulti
                                 ? "text-[#45E0BC]"
-                                : trial.latencyDeltaMs > 0
+                                : trial.latencyDeltaMs !== null && trial.latencyDeltaMs > 0
                                   ? "text-[#FFB020]"
                                   : "text-[#A8A69F]"
                             }

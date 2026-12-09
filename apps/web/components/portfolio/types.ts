@@ -36,6 +36,17 @@ export type IssuerExposureSummary = {
   weight_pct: DecimalLike;
 };
 
+export type CurrencyTotals = {
+  currency: string;
+  position_count: number;
+  face_value: DecimalLike;
+  market_value: DecimalLike;
+  stressed_market_value: DecimalLike;
+  dv01: DecimalLike;
+  pnl: DecimalLike;
+  pnl_pct: DecimalLike;
+};
+
 export type PortfolioRiskResponse = {
   portfolio_id: string;
   name: string;
@@ -51,66 +62,89 @@ export type PortfolioRiskResponse = {
   total_pnl_pct: DecimalLike;
   positions: PositionStressResult[];
   by_issuer: IssuerExposureSummary[];
+  by_currency?: CurrencyTotals[];
+  currency_note?: string | null;
 };
 
-export function toNum(value: DecimalLike | null | undefined): number {
-  if (typeof value === "number") return Number.isFinite(value) ? value : 0;
-  if (typeof value === "string") {
+export function toNum(value: DecimalLike | null | undefined): number | null {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value === "string" && value.trim() !== "") {
     const n = Number(value);
-    return Number.isFinite(n) ? n : 0;
+    return Number.isFinite(n) ? n : null;
   }
-  return 0;
+  return null;
 }
 
-const CURRENCY_COMPACT = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
+const FORMATTER_CACHE = new Map<string, Intl.NumberFormat>();
 
-const CURRENCY_COMPACT_2 = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+function getCurrencyFormatter(currency: string, decimals: 0 | 2): Intl.NumberFormat {
+  const key = `${currency}:${decimals}`;
+  const cached = FORMATTER_CACHE.get(key);
+  if (cached) return cached;
+  const fmt = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+  FORMATTER_CACHE.set(key, fmt);
+  return fmt;
+}
 
-export function formatMoney(value: DecimalLike, opts?: { signed?: boolean; decimals?: 0 | 2 }): string {
+export function formatMoney(
+  value: DecimalLike | null | undefined,
+  opts?: { signed?: boolean; decimals?: 0 | 2; currency?: string },
+): string {
   const n = toNum(value);
+  if (n === null) return "n/a";
   const abs = Math.abs(n);
-  const formatter = opts?.decimals === 2 ? CURRENCY_COMPACT_2 : CURRENCY_COMPACT;
+  const currency = opts?.currency ?? "USD";
+  const formatter = getCurrencyFormatter(currency, opts?.decimals ?? 0);
   const formatted = formatter.format(abs);
   if (n < 0) return `-${formatted}`;
   if (opts?.signed && n > 0) return `+${formatted}`;
   return formatted;
 }
 
-export function formatCompactMoney(value: DecimalLike, signed = false): string {
+export function formatCompactMoney(
+  value: DecimalLike | null | undefined,
+  signed = false,
+  currency = "USD",
+): string {
   const n = toNum(value);
+  if (n === null) return "n/a";
   const abs = Math.abs(n);
   const sign = n < 0 ? "-" : signed && n > 0 ? "+" : "";
+  const sym = currency === "EUR" ? "€" : "$";
   if (abs >= 1_000_000) {
-    return `${sign}$${(abs / 1_000_000).toFixed(2)}M`;
+    return `${sign}${sym}${(abs / 1_000_000).toFixed(2)}M`;
   }
   if (abs >= 1_000) {
-    return `${sign}$${(abs / 1_000).toFixed(1)}K`;
+    return `${sign}${sym}${(abs / 1_000).toFixed(1)}K`;
   }
-  return `${sign}$${abs.toFixed(0)}`;
+  return `${sign}${sym}${abs.toFixed(0)}`;
 }
 
-export function formatPct(value: DecimalLike, opts?: { signed?: boolean; decimals?: number }): string {
+export function formatPct(
+  value: DecimalLike | null | undefined,
+  opts?: { signed?: boolean; decimals?: number },
+): string {
   const n = toNum(value);
+  if (n === null) return "n/a";
   const decimals = opts?.decimals ?? 2;
   const sign = n > 0 && opts?.signed ? "+" : "";
   return `${sign}${n.toFixed(decimals)}%`;
 }
 
-export function formatFixed(value: DecimalLike, decimals = 2): string {
-  return toNum(value).toFixed(decimals);
+export function formatFixed(value: DecimalLike | null | undefined, decimals = 2): string {
+  const n = toNum(value);
+  if (n === null) return "n/a";
+  return n.toFixed(decimals);
 }
 
-export function pnlColorClass(value: DecimalLike): string {
+export function pnlColorClass(value: DecimalLike | null | undefined): string {
   const n = toNum(value);
+  if (n === null) return "text-[#8C8A84]";
   if (n > 0) return "text-[#45E0BC]";
   if (n < 0) return "text-[#FF5A45]";
   return "text-[#EDEAE3]";

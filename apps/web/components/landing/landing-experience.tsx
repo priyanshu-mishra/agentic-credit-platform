@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { MotionConfig, motion } from "motion/react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   ChapterBlueprint,
   type BlueprintChapter,
@@ -17,50 +17,81 @@ const NetworkStage = dynamic(
 );
 
 const EASE_CHOREO: readonly [number, number, number, number] = [0.23, 1, 0.32, 1];
-const VIEWPORT = { once: true, amount: 0.2 } as const;
 
-/** Asymmetric wave choreography tiers (0ms -> 90ms -> 150ms shrinking gap). */
-const EYEBROW_MOTION = {
-  initial: { opacity: 0 },
-  whileInView: { opacity: 1 },
-  viewport: VIEWPORT,
-  transition: { duration: 0.36, delay: 0, ease: EASE_CHOREO },
-} as const;
+type ChapterSpec = {
+  index: BlueprintChapter;
+  num: string;
+  shortLabel: string;
+  eyebrow: string;
+  headline: string;
+  summary: string;
+  blueprintCaption: string;
+  blueprintTag: string;
+};
 
-const HEADLINE_MOTION = {
-  initial: { opacity: 0, y: 14 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: VIEWPORT,
-  transition: { duration: 0.52, delay: 0, ease: EASE_CHOREO },
-} as const;
-
-const BLUEPRINT_MOTION = {
-  initial: { opacity: 0, y: 10 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: VIEWPORT,
-  transition: { duration: 0.48, delay: 0.09, ease: EASE_CHOREO },
-} as const;
-
-const SUPPORT_MOTION = {
-  initial: { opacity: 0, y: 6 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: VIEWPORT,
-  transition: { duration: 0.42, delay: 0.15, ease: EASE_CHOREO },
-} as const;
-
-const CHAPTERS = [
-  { id: "chapter-01", num: "01", label: "Kernel" },
-  { id: "chapter-02", num: "02", label: "Fan-out" },
-  { id: "chapter-03", num: "03", label: "Verifier" },
-  { id: "chapter-04", num: "04", label: "Studio" },
-  { id: "chapter-05", num: "05", label: "Gate" },
+const CHAPTERS: readonly ChapterSpec[] = [
+  {
+    index: 0,
+    num: "01",
+    shortLabel: "Filing Kernel",
+    eyebrow: "01 / 05 · What Aegis Does",
+    headline: "Credit research where every number is proven.",
+    summary:
+      "Aegis is an institutional credit research platform for portfolio managers and quant teams. Instead of letting language models do financial math, Aegis computes every leverage, coverage, and liquidity metric in a Python Decimal engine backed by SEC 10-K, 10-Q, 20-F, and ESEF filings. Strict point-in-time cutoffs block future data from leaking into historical analysis.",
+    blueprintCaption: "Illustrative example: temporal cutoff gate and Python Decimal kernel",
+    blueprintTag: "ILLUSTRATIVE EXAMPLE",
+  },
+  {
+    index: 1,
+    num: "02",
+    shortLabel: "Parallel Agents",
+    eyebrow: "02 / 05 · Multi-Agent Orchestration",
+    headline: "Parallel issuer analysts, one shared cutoff.",
+    summary:
+      "When you compare peers such as UPS, Vodafone, and Comcast, a LangGraph planner fans out an isolated analyst per issuer in parallel. Each analyst calls only allowlisted data tools under strict policy checks, then hands structured outputs to a synthesis agent. Every execution node is inspectable in the live topology canvas.",
+    blueprintCaption: "Illustrative example: LangGraph parallel fan-out and policy gates",
+    blueprintTag: "ILLUSTRATIVE EXAMPLE",
+  },
+  {
+    index: 2,
+    num: "03",
+    shortLabel: "Deterministic Verifier",
+    eyebrow: "03 / 05 · Verification & Repair",
+    headline: "Language models draft. Python verifies.",
+    summary:
+      "Before any memo reaches a portfolio manager, a 9-check deterministic verifier recomputes every cited metric in Python Decimal, checks accounting basis disclosures across US-GAAP and IFRS, and verifies source filing citations. Hard failures route automatically into a bounded repair loop until the memo passes or fails closed.",
+    blueprintCaption: "Illustrative example: 9-check deterministic verifier and repair loop",
+    blueprintTag: "ILLUSTRATIVE EXAMPLE",
+  },
+  {
+    index: 3,
+    num: "04",
+    shortLabel: "Workspaces",
+    eyebrow: "04 / 05 · PM & Developer Workspaces",
+    headline: "Built for credit desks and quant engineers.",
+    summary:
+      "Beyond structured filings, upload credit agreements or memos into the Document RAG Studio for citation-linked covenant extraction, run parallel rate and spread shocks in the Portfolio Risk workbench with currency-separated USD and EUR totals, and press Cmd+Shift+D anywhere to open Developer Mode for raw payloads and live traces.",
+    blueprintCaption: "Illustrative example: Document RAG pipeline and concurrent harness",
+    blueprintTag: "ILLUSTRATIVE EXAMPLE",
+  },
+  {
+    index: 4,
+    num: "05",
+    shortLabel: "Approval Gate",
+    eyebrow: "05 / 05 · Fail-Closed Governance",
+    headline: "Nothing publishes without human sign-off.",
+    summary:
+      "Every verified memo enters the approval queue locked to its exact SHA-256 revision hash. Portfolio managers inspect each metric, formula input, and source filing span before signing off. If the underlying draft changes mid-review, publication fails closed with a 409 Conflict instead of silently publishing stale numbers.",
+    blueprintCaption: "Illustrative example: exact-revision SHA-256 human approval gate",
+    blueprintTag: "ILLUSTRATIVE EXAMPLE",
+  },
 ] as const;
 
 const DISPLAY_STYLE: CSSProperties = {
-  fontSize: "clamp(34px, 4.4vw, 64px)",
-  lineHeight: 0.98,
-  letterSpacing: "-0.028em",
-  fontVariationSettings: '"wdth" 122',
+  fontSize: "clamp(28px, 3.6vw, 52px)",
+  lineHeight: 1.02,
+  letterSpacing: "-0.025em",
+  fontVariationSettings: '"wdth" 118',
 };
 
 function statusDotClass(status: RunStatus): string {
@@ -91,30 +122,20 @@ function statusLabel(status: RunStatus): string {
   }
 }
 
-function BlueprintFrame({
-  chapter,
-  caption,
-  tag,
-}: {
-  chapter: BlueprintChapter;
-  caption: string;
-  tag: string;
-}) {
-  return (
-    <motion.figure
-      {...BLUEPRINT_MOTION}
-      className="w-full overflow-hidden rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10]/92 shadow-[0_24px_64px_rgba(0,0,0,0.55)] backdrop-blur-sm"
-    >
-      <div className="w-full">
-        <ChapterBlueprint chapter={chapter} />
-      </div>
-      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(237,234,227,0.12)] bg-[#050608]/90 px-4 py-2.5 font-mono text-[11px]">
-        <span className="text-[#EDEAE3]">{caption}</span>
-        <span className="uppercase tracking-[0.14em] text-[#8B929C]">{tag}</span>
-      </figcaption>
-    </motion.figure>
-  );
-}
+const SLIDE_VARIANTS = {
+  enter: (dir: number) => ({
+    opacity: 0,
+    x: dir >= 0 ? 28 : -28,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+  },
+  exit: (dir: number) => ({
+    opacity: 0,
+    x: dir >= 0 ? -24 : 24,
+  }),
+};
 
 export function LandingExperience({
   runs,
@@ -124,640 +145,420 @@ export function LandingExperience({
   apiOnline: boolean;
 }) {
   const progressRef = useRef(0);
-  const [activeChapter, setActiveChapter] = useState(0);
+  const wheelLockRef = useRef(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
 
-  useEffect(() => {
-    const updateScroll = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      progressRef.current = p;
-      const idx = Math.min(CHAPTERS.length - 1, Math.max(0, Math.round(p * (CHAPTERS.length - 1))));
-      setActiveChapter((prev) => (prev === idx ? prev : idx));
-    };
-
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("resize", updateScroll);
-    };
+  const goTo = useCallback((nextIndex: number) => {
+    setActiveIndex((prev) => {
+      const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, nextIndex));
+      if (clamped === prev) return prev;
+      setDirection(clamped > prev ? 1 : -1);
+      progressRef.current = clamped / (CHAPTERS.length - 1);
+      return clamped;
+    });
   }, []);
 
+  const stepBy = useCallback(
+    (delta: number) => {
+      goTo(activeIndex + delta);
+    },
+    [activeIndex, goTo],
+  );
+
+  // Sync progressRef on mount and keyboard arrow navigation
+  useEffect(() => {
+    progressRef.current = activeIndex / (CHAPTERS.length - 1);
+  }, [activeIndex]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goTo(activeIndex + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goTo(activeIndex - 1);
+      }
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      // Only trigger chapter step on desktop viewports when vertical scroll isn't needed
+      if (window.innerWidth < 1024) return;
+      if (Math.abs(e.deltaY) < 28) return;
+      const now = Date.now();
+      if (now - wheelLockRef.current < 520) return;
+      wheelLockRef.current = now;
+      if (e.deltaY > 0 && activeIndex < CHAPTERS.length - 1) {
+        goTo(activeIndex + 1);
+      } else if (e.deltaY < 0 && activeIndex > 0) {
+        goTo(activeIndex - 1);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("wheel", onWheel);
+    };
+  }, [activeIndex, goTo]);
+
+  const chapter = CHAPTERS[activeIndex];
   const totalCount = apiOnline ? runs.length : null;
   const publishedCount = apiOnline ? runs.filter((r) => r.status === "published").length : null;
   const waitingCount = apiOnline ? runs.filter((r) => r.status === "waiting_approval").length : null;
   const latestModel = apiOnline
     ? (runs.find((r) => r.model && r.model.trim().length > 0)?.model ?? "Fixture kernel")
     : null;
-  const recentRuns = runs.slice(0, 5);
-
-  const scrollToChapter = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const reduce =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  };
+  const recentRuns = runs.slice(0, 3);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative w-full overflow-x-clip bg-[#050608] text-[#EDEAE3]">
+      <div
+        data-testid="landing-product-stage"
+        className="relative flex min-h-screen w-full flex-col justify-between overflow-x-clip bg-[#050608] pb-12 pt-16 text-[#EDEAE3]"
+      >
+        {/* 3D Morphing Particle Nebula Backdrop */}
         <NetworkStage progressRef={progressRef} />
 
-        {/* Minimal fixed right-edge Chapter Rail (xl+ only so 1280px-1440px content stays clear) */}
-        <nav
-          aria-label="Landing chapters"
-          className="fixed right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-3.5 xl:flex"
-        >
-          {CHAPTERS.map((ch, idx) => {
-            const isActive = activeChapter === idx;
-            return (
-              <button
-                key={ch.id}
-                type="button"
-                onClick={() => scrollToChapter(ch.id)}
-                aria-current={isActive ? "step" : undefined}
-                className="group flex items-center gap-2.5 py-0.5 text-right focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EDEAE3]"
-              >
-                <span
-                  className={
-                    isActive
-                      ? "font-mono text-[10px] uppercase tracking-[0.18em] text-[#EDEAE3]"
-                      : "font-mono text-[10px] uppercase tracking-[0.18em] text-[#8B929C] opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-                  }
-                >
-                  {ch.label}
-                </span>
-                <span
-                  className={
-                    isActive
-                      ? "font-mono text-[11px] tabular-nums text-[#EDEAE3]"
-                      : "font-mono text-[11px] tabular-nums text-[#8B929C] transition-colors duration-150 group-hover:text-[#EDEAE3]"
-                  }
-                >
-                  {ch.num}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={
-                    isActive
-                      ? "h-2 w-2 rounded-[1px] bg-[#EDEAE3]"
-                      : "h-1.5 w-1.5 rounded-[1px] border border-[#8B929C]/70 bg-transparent transition-colors duration-150 group-hover:border-[#EDEAE3]"
-                  }
-                />
-              </button>
-            );
-          })}
-        </nav>
+        {/* Subtle radial readability vignette over the 3D stage so foreground copy stays crisp */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[1]"
+          style={{
+            background:
+              "radial-gradient(ellipse 85% 75% at 50% 48%, rgba(5,6,8,0.42) 0%, rgba(5,6,8,0.78) 100%)",
+          }}
+        />
 
-        {/* 5-Chapter Balanced 12-Column Editorial Sequence */}
-        <div className="relative z-10">
-          {/* CHAPTER 01: DETERMINISTIC FILING KERNEL */}
-          <section
-            id="chapter-01"
-            aria-labelledby="ch-01-heading"
-            className="flex min-h-[88vh] items-center"
-          >
-            <div className="mx-auto w-full max-w-[1320px] px-6 py-16 md:px-12 xl:pr-28 lg:py-20">
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                <div className="min-w-0 space-y-6 lg:col-span-6">
-                  <motion.p
-                    {...EYEBROW_MOTION}
-                    className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A8A69F]"
-                  >
-                    01 / 05 — Deterministic Filing Kernel
-                  </motion.p>
-                  <motion.h2
-                    {...HEADLINE_MOTION}
-                    id="ch-01-heading"
-                    className="font-display max-w-[15ch] break-words font-semibold text-[#EDEAE3]"
+        {/* Center Interactive Product Stage with Frosted-Ink Reading Plates */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 items-center px-5 py-4 md:px-10 lg:py-6">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.section
+              key={chapter.num}
+              custom={direction}
+              variants={SLIDE_VARIANTS}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.28, ease: EASE_CHOREO }}
+              aria-labelledby={`chapter-heading-${chapter.num}`}
+              data-testid={`landing-chapter-${chapter.num}`}
+              className="grid w-full grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8"
+            >
+              {/* Left Column: High-Contrast Frosted-Ink Editorial Reading Plate */}
+              <div className="flex min-w-0 flex-col justify-between rounded-[2px] border border-[rgba(237,234,227,0.18)] bg-[#050608]/90 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.72)] backdrop-blur-md sm:p-7 lg:col-span-6">
+                <div className="space-y-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#45E0BC]">
+                    {chapter.eyebrow}
+                  </p>
+
+                  <h2
+                    id={`chapter-heading-${chapter.num}`}
+                    className="font-display max-w-[17ch] break-words font-semibold text-[#EDEAE3]"
                     style={DISPLAY_STYLE}
                   >
-                    Credit research that proves every number.
-                  </motion.h2>
-                  <motion.p
-                    {...SUPPORT_MOTION}
-                    className="max-w-xl text-[15px] leading-relaxed text-[#A8A69F] sm:text-base"
-                  >
-                    Aegis v0.1.0 is an institutional credit research workbench built for portfolio
-                    managers and quant developers. Rather than trusting LLM arithmetic, every
-                    leverage, coverage, and liquidity metric is computed in a filing-backed Python{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">Decimal</span> kernel
-                    enforcing point-in-time{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">as-of</span> cutoffs
-                    across{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">
-                      10-K / 10-Q / 20-F / ESEF
-                    </span>{" "}
-                    filings — backed by live SEC EDGAR issuer discovery.
-                  </motion.p>
+                    {chapter.headline}
+                  </h2>
 
-                  {/* Hairline kernel readout — static, zero entrance movement */}
-                  <div className="grid grid-cols-3 divide-x divide-[#23272E] border-y border-[#23272E] bg-[#050608]/80 backdrop-blur-sm">
-                    <div className="min-w-0 px-3 py-3 sm:px-3.5">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        Filings
-                      </div>
-                      <div className="mt-1 truncate font-mono text-xs font-medium text-[#EDEAE3]">
-                        10-K · 10-Q · 20-F · ESEF
-                      </div>
-                    </div>
-                    <div className="min-w-0 px-3 py-3 sm:px-3.5">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        Arithmetic
-                      </div>
-                      <div className="mt-1 truncate font-mono text-xs font-medium text-[#45E0BC]">
-                        Python Decimal
-                      </div>
-                    </div>
-                    <div className="min-w-0 px-3 py-3 sm:px-3.5">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        Discovery
-                      </div>
-                      <div className="mt-1 truncate font-mono text-xs font-medium text-[#EDEAE3]">
-                        Live SEC EDGAR
-                      </div>
-                    </div>
-                  </div>
+                  <p className="max-w-xl text-[15px] leading-relaxed text-[#D4D1C9]">
+                    {chapter.summary}
+                  </p>
 
-                  <motion.div
-                    {...SUPPORT_MOTION}
-                    className="flex flex-wrap items-center gap-3 pt-1"
-                  >
-                    <Link
-                      href="/research"
-                      className="inline-flex items-center justify-center rounded-[2px] border border-[#EDEAE3] bg-[#EDEAE3] px-5 py-2.5 text-[13px] font-medium text-[#050608] transition-[transform,background-color,border-color] duration-150 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] active:scale-[0.98]"
+                  {/* Chapter-specific factual readout strip */}
+                  {activeIndex === 0 ? (
+                    <div className="grid grid-cols-1 divide-y divide-[#23272E] rounded-[2px] border border-[#23272E] bg-[#0A0C10]/95 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Filings
+                        </div>
+                        <div className="mt-1 truncate font-mono text-xs font-medium text-[#EDEAE3]">
+                          10-K · 10-Q · 20-F
+                        </div>
+                      </div>
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Arithmetic
+                        </div>
+                        <div className="mt-1 truncate font-mono text-xs font-medium text-[#45E0BC]">
+                          Python Decimal
+                        </div>
+                      </div>
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Cutoffs
+                        </div>
+                        <div className="mt-1 truncate font-mono text-xs font-medium text-[#EDEAE3]">
+                          Point-in-time
+                        </div>
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {activeIndex === 1 ? (
+                    <div
+                      aria-label="Live orchestration telemetry"
+                      className="grid grid-cols-2 divide-y divide-[#23272E] rounded-[2px] border border-[#23272E] bg-[#0A0C10]/95 sm:grid-cols-4 sm:divide-x sm:divide-y-0"
                     >
-                      Enter workbench
-                    </Link>
-                    <Link
-                      href="/issuers"
-                      className="inline-flex items-center justify-center rounded-[2px] border border-[#23272E] bg-[#050608]/75 px-4 py-2.5 text-[13px] font-medium text-[#EDEAE3] backdrop-blur-sm transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/50 hover:bg-[#111317] active:scale-[0.98]"
-                    >
-                      SEC Discovery
-                    </Link>
-                    <Link
-                      href="/harness"
-                      className="inline-flex items-center justify-center rounded-[2px] border border-[#23272E] bg-[#050608]/75 px-4 py-2.5 text-[13px] font-medium text-[#EDEAE3] backdrop-blur-sm transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/50 hover:bg-[#111317] active:scale-[0.98]"
-                    >
-                      Open harness
-                    </Link>
-                  </motion.div>
-                </div>
-
-                <div className="min-w-0 lg:col-span-6">
-                  <BlueprintFrame
-                    chapter={0}
-                    caption="Blueprint 01 · Temporal lineage & Decimal kernel"
-                    tag="SEC / ESEF"
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* CHAPTER 02: PARALLEL MULTI-AGENT ORCHESTRATION */}
-          <section
-            id="chapter-02"
-            aria-labelledby="ch-02-heading"
-            className="flex min-h-[88vh] items-center"
-          >
-            <div className="mx-auto w-full max-w-[1320px] px-6 py-16 md:px-12 xl:pr-28 lg:py-20">
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                <div className="min-w-0 space-y-6 lg:col-span-6">
-                  <motion.p
-                    {...EYEBROW_MOTION}
-                    className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A8A69F]"
-                  >
-                    02 / 05 — Parallel Multi-Agent Orchestration
-                  </motion.p>
-                  <motion.h2
-                    {...HEADLINE_MOTION}
-                    id="ch-02-heading"
-                    className="font-display max-w-[15ch] break-words font-semibold text-[#EDEAE3]"
-                    style={DISPLAY_STYLE}
-                  >
-                    Parallel analysts. One cutoff. Zero leakage.
-                  </motion.h2>
-                  <motion.p
-                    {...SUPPORT_MOTION}
-                    className="max-w-xl text-[15px] leading-relaxed text-[#A8A69F] sm:text-base"
-                  >
-                    A <span className="font-mono text-[13px] text-[#EDEAE3]">LangGraph</span>{" "}
-                    planner dispatches isolated issuer specialists in parallel — powered by Gemini
-                    3.5 Flash-Lite with automatic{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">429</span> failover and
-                    strict policy gates. Inspect every live execution step inside the interactive
-                    pan/zoom DAG and Node Inspector.
-                  </motion.p>
-
-                  {/* Live orchestration telemetry strip — static, zero entrance movement */}
-                  <div
-                    aria-label="Live orchestration telemetry"
-                    className="grid grid-cols-2 divide-y divide-[#23272E] border-y border-[#23272E] bg-[#050608]/80 backdrop-blur-sm sm:grid-cols-4 sm:divide-x sm:divide-y-0"
-                  >
-                    <div className="min-w-0 px-3.5 py-3">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        Total runs
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Total runs
+                        </div>
+                        <div className="mt-1 font-mono text-base font-medium tabular-nums text-[#EDEAE3]">
+                          {totalCount === null ? "n/a" : totalCount}
+                        </div>
                       </div>
-                      <div className="mt-1 font-mono text-lg font-medium tabular-nums text-[#EDEAE3]">
-                        {totalCount === null ? "—" : totalCount}
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Published
+                        </div>
+                        <div className="mt-1 font-mono text-base font-medium tabular-nums text-[#45E0BC]">
+                          {publishedCount === null ? "n/a" : publishedCount}
+                        </div>
+                      </div>
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Waiting
+                        </div>
+                        <div className="mt-1 font-mono text-base font-medium tabular-nums text-[#FFB020]">
+                          {waitingCount === null ? "n/a" : waitingCount}
+                        </div>
+                      </div>
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Model
+                        </div>
+                        <div
+                          className="mt-1 truncate font-mono text-xs font-medium text-[#EDEAE3]"
+                          title={latestModel ?? "API unreachable"}
+                        >
+                          {latestModel ?? "n/a"}
+                        </div>
                       </div>
                     </div>
-                    <div className="min-w-0 px-3.5 py-3">
-                      <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        {publishedCount !== null && publishedCount > 0 ? (
-                          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#45E0BC]" />
-                        ) : null}
-                        <span>Published</span>
+                  ) : null}
+
+                  {activeIndex === 2 ? (
+                    <div className="grid grid-cols-1 divide-y divide-[#23272E] rounded-[2px] border border-[#23272E] bg-[#0A0C10]/95 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Verifier
+                        </div>
+                        <div className="mt-1 truncate font-mono text-xs font-medium text-[#EDEAE3]">
+                          9 Python checks
+                        </div>
                       </div>
-                      <div className="mt-1 font-mono text-lg font-medium tabular-nums text-[#EDEAE3]">
-                        {publishedCount === null ? "—" : publishedCount}
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Repair loop
+                        </div>
+                        <div className="mt-1 truncate font-mono text-xs font-medium text-[#FFB020]">
+                          Bounded max 2
+                        </div>
+                      </div>
+                      <div className="min-w-0 px-3 py-2.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8B929C]">
+                          Revision seal
+                        </div>
+                        <div className="mt-1 truncate font-mono text-xs font-medium text-[#45E0BC]">
+                          SHA-256 hash
+                        </div>
                       </div>
                     </div>
-                    <div className="min-w-0 px-3.5 py-3">
-                      <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        {waitingCount !== null && waitingCount > 0 ? (
-                          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#FFB020]" />
-                        ) : null}
-                        <span>Waiting</span>
-                      </div>
-                      <div className="mt-1 font-mono text-lg font-medium tabular-nums text-[#EDEAE3]">
-                        {waitingCount === null ? "—" : waitingCount}
-                      </div>
-                    </div>
-                    <div className="min-w-0 px-3.5 py-3">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        Active model
-                      </div>
-                      <div
-                        className="mt-1 truncate font-mono text-xs font-medium text-[#EDEAE3]"
-                        title={latestModel ?? "API unreachable"}
-                      >
-                        {latestModel ?? "—"}
-                      </div>
-                    </div>
-                  </div>
+                  ) : null}
 
-                  <motion.div
-                    {...SUPPORT_MOTION}
-                    className="flex flex-wrap items-center gap-3 pt-1"
-                  >
-                    <Link
-                      href="/research"
-                      className="inline-flex items-center justify-center rounded-[2px] border border-[#23272E] bg-[#050608]/75 px-4 py-2.5 text-[13px] font-medium text-[#EDEAE3] backdrop-blur-sm transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/50 hover:bg-[#111317] active:scale-[0.98]"
-                    >
-                      Inspect live DAG →
-                    </Link>
-                  </motion.div>
-                </div>
-
-                <div className="min-w-0 lg:col-span-6">
-                  <BlueprintFrame
-                    chapter={1}
-                    caption="Blueprint 02 · LangGraph parallel fan-out & interactive DAG"
-                    tag="MULTI-AGENT"
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* CHAPTER 03: 9-CHECK DETERMINISTIC VERIFIER & PAIRED BENCHMARKS */}
-          <section
-            id="chapter-03"
-            aria-labelledby="ch-03-heading"
-            className="flex min-h-[88vh] items-center"
-          >
-            <div className="mx-auto w-full max-w-[1320px] px-6 py-16 md:px-12 xl:pr-28 lg:py-20">
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                <div className="min-w-0 space-y-6 lg:col-span-6">
-                  <motion.p
-                    {...EYEBROW_MOTION}
-                    className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A8A69F]"
-                  >
-                    03 / 05 — Deterministic Verifier &amp; Paired Evals
-                  </motion.p>
-                  <motion.h2
-                    {...HEADLINE_MOTION}
-                    id="ch-03-heading"
-                    className="font-display max-w-[14ch] break-words font-semibold text-[#EDEAE3]"
-                    style={DISPLAY_STYLE}
-                  >
-                    LLMs draft. Python verifies.
-                  </motion.h2>
-                  <motion.p
-                    {...SUPPORT_MOTION}
-                    className="max-w-xl text-[15px] leading-relaxed text-[#A8A69F] sm:text-base"
-                  >
-                    Every synthesized claim passes through a 9-check deterministic verifier that
-                    recomputes cited metrics in Python{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">Decimal</span>, routes
-                    hard failures through bounded repair cycles, and benchmarks Single-Agent vs
-                    Multi-Agent architectures side-by-side in the paired eval harness before sealing
-                    a SHA-256{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">revision_hash</span>.
-                  </motion.p>
-
-                  {/* Hairline invariant strip — static, zero entrance movement */}
-                  <div
-                    aria-label="Verification invariants"
-                    className="grid grid-cols-2 divide-y divide-[#23272E] border-y border-[#23272E] bg-[#050608]/80 backdrop-blur-sm sm:grid-cols-4 sm:divide-x sm:divide-y-0"
-                  >
-                    <div className="min-w-0 px-3.5 py-3">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        Verifier suite
-                      </div>
-                      <div className="mt-1 font-mono text-xs font-medium tabular-nums text-[#EDEAE3]">
-                        9 hard &amp; adv
-                      </div>
-                    </div>
-                    <div className="min-w-0 px-3.5 py-3">
-                      <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#FFB020]" />
-                        <span>Repair loop</span>
-                      </div>
-                      <div className="mt-1 font-mono text-xs font-medium text-[#EDEAE3]">
-                        Bounded max 2
-                      </div>
-                    </div>
-                    <div className="min-w-0 px-3.5 py-3">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        Paired evals
-                      </div>
-                      <div className="mt-1 font-mono text-xs font-medium text-[#45E0BC]">
-                        Single vs Multi
-                      </div>
-                    </div>
-                    <div className="min-w-0 px-3.5 py-3">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        Revision seal
-                      </div>
-                      <div className="mt-1 font-mono text-xs font-medium text-[#EDEAE3]">
-                        SHA-256 rev_
-                      </div>
-                    </div>
-                  </div>
-
-                  <motion.div
-                    {...SUPPORT_MOTION}
-                    className="flex flex-wrap items-center gap-3 pt-1"
-                  >
-                    <Link
-                      href="/harness"
-                      className="inline-flex items-center justify-center rounded-[2px] border border-[#23272E] bg-[#050608]/75 px-4 py-2.5 text-[13px] font-medium text-[#EDEAE3] backdrop-blur-sm transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/50 hover:bg-[#111317] active:scale-[0.98]"
-                    >
-                      Run paired benchmarks →
-                    </Link>
-                  </motion.div>
-                </div>
-
-                <div className="min-w-0 lg:col-span-6">
-                  <BlueprintFrame
-                    chapter={2}
-                    caption="Blueprint 03 · 9-check deterministic verifier, repair & evals"
-                    tag="FAIL-CLOSED"
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* CHAPTER 04: DOCUMENT RAG STUDIO, PORTFOLIO RISK & DEVELOPER MODE */}
-          <section
-            id="chapter-04"
-            aria-labelledby="ch-04-heading"
-            className="flex min-h-[88vh] items-center"
-          >
-            <div className="mx-auto w-full max-w-[1320px] px-6 py-16 md:px-12 xl:pr-28 lg:py-20">
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                <div className="min-w-0 space-y-6 lg:col-span-6">
-                  <motion.p
-                    {...EYEBROW_MOTION}
-                    className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A8A69F]"
-                  >
-                    04 / 05 — Document RAG, Portfolio Stress &amp; Dev Mode
-                  </motion.p>
-                  <motion.h2
-                    {...HEADLINE_MOTION}
-                    id="ch-04-heading"
-                    className="font-display max-w-[15ch] break-words font-semibold text-[#EDEAE3]"
-                    style={DISPLAY_STYLE}
-                  >
-                    Beyond filings. Built for PMs &amp; Quant Devs.
-                  </motion.h2>
-                  <motion.p
-                    {...SUPPORT_MOTION}
-                    className="max-w-xl text-[15px] leading-relaxed text-[#A8A69F] sm:text-base"
-                  >
-                    Upload credit agreements, indentures, or earnings transcripts into the Custom
-                    Document RAG Studio for citation-grounded covenant extraction, run parallel rate
-                    and credit-spread shocks in the Portfolio Risk Engine with{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">DV01</span> &amp; full
-                    revaluation, and toggle Global Developer Mode anywhere with{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">Cmd+Shift+D</span>.
-                  </motion.p>
-
-                  {/* Hairline studio navigation strip — static, zero entrance movement */}
-                  <div className="grid grid-cols-1 divide-y divide-[#23272E] border-y border-[#23272E] bg-[#050608]/80 backdrop-blur-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                    <Link
-                      href="/rag"
-                      className="group block min-w-0 px-3.5 py-3.5 transition-colors duration-150 hover:bg-[#111317]/90 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#EDEAE3]"
-                    >
-                      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        <span className="flex items-center gap-1.5">
-                          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#6C9CFF]" />
-                          Document RAG
-                        </span>
-                        <span className="text-[#EDEAE3] transition-transform duration-150 group-hover:translate-x-0.5">
-                          →
-                        </span>
-                      </div>
-                      <div className="mt-1 text-xs font-medium text-[#EDEAE3]">
-                        Custom corpus studio
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/portfolio"
-                      className="group block min-w-0 px-3.5 py-3.5 transition-colors duration-150 hover:bg-[#111317]/90 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#EDEAE3]"
-                    >
-                      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        <span className="flex items-center gap-1.5">
-                          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#45E0BC]" />
-                          Portfolio Risk
-                        </span>
-                        <span className="text-[#EDEAE3] transition-transform duration-150 group-hover:translate-x-0.5">
-                          →
-                        </span>
-                      </div>
-                      <div className="mt-1 text-xs font-medium text-[#EDEAE3]">
-                        DV01 &amp; full revaluation
-                      </div>
-                    </Link>
-
-                    <div className="min-w-0 px-3.5 py-3.5">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
-                        Developer mode
-                      </div>
-                      <div className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#EDEAE3]">
-                        <kbd className="rounded-[2px] border border-[#23272E] bg-[#111317] px-1.5 py-0.5 font-mono text-[10px] text-[#EDEAE3]">
-                          Cmd+Shift+D
-                        </kbd>
-                        <span className="text-[11px] text-[#A8A69F]">Live trace</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="min-w-0 lg:col-span-6">
-                  <BlueprintFrame
-                    chapter={3}
-                    caption="Blueprint 04 · Document RAG, Portfolio Stress & Swarm Harness"
-                    tag="BUDGET GUARDED"
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* CHAPTER 05: FAIL-CLOSED HUMAN APPROVAL GATE */}
-          <section
-            id="chapter-05"
-            aria-labelledby="ch-05-heading"
-            className="flex min-h-[88vh] items-center"
-          >
-            <div className="mx-auto w-full max-w-[1320px] px-6 py-16 md:px-12 xl:pr-28 lg:py-24">
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                <div className="min-w-0 space-y-6 lg:col-span-6">
-                  <motion.p
-                    {...EYEBROW_MOTION}
-                    className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A8A69F]"
-                  >
-                    05 / 05 — Fail-Closed Human Approval Gate
-                  </motion.p>
-                  <motion.h2
-                    {...HEADLINE_MOTION}
-                    id="ch-05-heading"
-                    className="font-display max-w-[14ch] break-words font-semibold text-[#EDEAE3]"
-                    style={DISPLAY_STYLE}
-                  >
-                    Your desk. Your sign-off.
-                  </motion.h2>
-                  <motion.p
-                    {...SUPPORT_MOTION}
-                    className="max-w-xl text-[15px] leading-relaxed text-[#A8A69F] sm:text-base"
-                  >
-                    Nothing publishes automatically. Portfolio managers inspect every formula input,
-                    source filing span, and verification cycle inside the{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">/approvals</span> queue,
-                    then sign off against the exact SHA-256{" "}
-                    <span className="font-mono text-[13px] text-[#EDEAE3]">revision_hash</span>.
-                    Stale or mutated revisions fail closed with{" "}
-                    <span className="font-mono text-[13px] text-[#FF5A45]">409 Conflict</span>.
-                  </motion.p>
-
-                  {/* Live recent runs hairline strip — static, zero entrance movement */}
-                  <div className="border-y border-[#23272E] bg-[#050608]/85 backdrop-blur-sm">
-                    <div className="flex items-center justify-between border-b border-[#23272E] px-4 py-2.5">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8B929C]">
-                        Recent runs
-                      </span>
+                  {activeIndex === 3 ? (
+                    <div className="grid grid-cols-1 divide-y divide-[#23272E] rounded-[2px] border border-[#23272E] bg-[#0A0C10]/95 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                       <Link
-                        href="/research"
-                        className="font-mono text-[11px] text-[#A8A69F] transition-colors duration-150 hover:text-[#EDEAE3]"
+                        href="/rag"
+                        className="group block min-w-0 px-3 py-2.5 transition-colors hover:bg-[#141A24]"
                       >
-                        All runs →
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6C9CFF]">
+                          Document RAG →
+                        </div>
+                        <div className="mt-1 text-xs font-medium text-[#EDEAE3]">
+                          Covenant extraction
+                        </div>
+                      </Link>
+                      <Link
+                        href="/portfolio"
+                        className="group block min-w-0 px-3 py-2.5 transition-colors hover:bg-[#141A24]"
+                      >
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#45E0BC]">
+                          Portfolio Risk →
+                        </div>
+                        <div className="mt-1 text-xs font-medium text-[#EDEAE3]">
+                          DV01 &amp; USD/EUR stress
+                        </div>
+                      </Link>
+                      <Link
+                        href="/issuers"
+                        className="group block min-w-0 px-3 py-2.5 transition-colors hover:bg-[#141A24]"
+                      >
+                        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#EDEAE3]">
+                          SEC Discovery →
+                        </div>
+                        <div className="mt-1 text-xs font-medium text-[#A8A69F]">
+                          Search &amp; preview EDGAR
+                        </div>
                       </Link>
                     </div>
+                  ) : null}
 
-                    {!apiOnline ? (
-                      <div className="px-4 py-3.5 font-mono text-xs text-[#A8A69F]">
-                        API unreachable — recent runs will appear automatically once connected.
+                  {activeIndex === 4 ? (
+                    <div className="rounded-[2px] border border-[#23272E] bg-[#0A0C10]/95">
+                      <div className="flex items-center justify-between border-b border-[#23272E] px-3 py-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C]">
+                          Recent runs
+                        </span>
+                        <Link
+                          href="/approvals"
+                          className="font-mono text-[10px] text-[#45E0BC] hover:underline"
+                        >
+                          Approval queue →
+                        </Link>
                       </div>
-                    ) : recentRuns.length === 0 ? (
-                      <div className="px-4 py-3.5 font-mono text-xs text-[#A8A69F]">
-                        No runs recorded yet. Launch a research run to populate the gate.
-                      </div>
-                    ) : (
-                      <ul className="divide-y divide-[#23272E]">
-                        {recentRuns.map((run) => (
-                          <li key={run.run_id}>
-                            <Link
-                              href={`/research/${run.run_id}`}
-                              className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-3 transition-colors duration-150 hover:bg-[#111317]/90 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#EDEAE3]"
-                            >
-                              <div className="min-w-0 flex-1">
-                                <div className="truncate text-[13px] font-medium text-[#EDEAE3] group-hover:underline group-hover:underline-offset-4">
-                                  {run.question}
-                                </div>
-                                <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[11px] text-[#8B929C]">
-                                  <span className="tabular-nums">{run.run_id.slice(0, 14)}…</span>
-                                  <span>{run.issuer_ids.join(" · ")}</span>
-                                </div>
-                              </div>
-                              <div className="flex shrink-0 items-center gap-3 font-mono text-[11px]">
-                                <span className="inline-flex items-center gap-1.5 text-[#EDEAE3]">
+                      {!apiOnline ? (
+                        <div className="px-3 py-2.5 font-mono text-xs text-[#A8A69F]">
+                          API offline. Connect the backend to list live runs.
+                        </div>
+                      ) : recentRuns.length === 0 ? (
+                        <div className="px-3 py-2.5 font-mono text-xs text-[#A8A69F]">
+                          No runs recorded yet. Launch a run from Research.
+                        </div>
+                      ) : (
+                        <ul className="divide-y divide-[#23272E]">
+                          {recentRuns.map((run) => (
+                            <li key={run.run_id}>
+                              <Link
+                                href={`/research/${run.run_id}`}
+                                className="flex items-center justify-between gap-3 px-3 py-2 text-xs transition-colors hover:bg-[#141A24]"
+                              >
+                                <span className="truncate font-medium text-[#EDEAE3]">
+                                  {run.issuer_ids.join(" · ")} : {run.question}
+                                </span>
+                                <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] text-[#EDEAE3]">
                                   <span
                                     aria-hidden="true"
                                     className={`h-1.5 w-1.5 rounded-full ${statusDotClass(run.status)}`}
                                   />
                                   {statusLabel(run.status)}
+                                  <span className="hidden text-[#8B929C] sm:inline">
+                                    · {fmtTime(run.created_at)}
+                                  </span>
                                 </span>
-                                <span className="hidden tabular-nums text-[#8B929C] sm:inline">
-                                  {fmtTime(run.created_at)}
-                                </span>
-                              </div>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-
-                  <motion.div
-                    {...SUPPORT_MOTION}
-                    className="flex flex-wrap items-center gap-3 pt-1"
-                  >
-                    <Link
-                      href="/research"
-                      className="inline-flex items-center justify-center rounded-[2px] border border-[#EDEAE3] bg-[#EDEAE3] px-5 py-2.5 text-[13px] font-medium text-[#050608] transition-[transform,background-color,border-color] duration-150 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] active:scale-[0.98]"
-                    >
-                      Launch research
-                    </Link>
-                    <Link
-                      href="/approvals"
-                      className="inline-flex items-center justify-center rounded-[2px] border border-[#23272E] bg-[#050608]/75 px-4 py-2.5 text-[13px] font-medium text-[#EDEAE3] backdrop-blur-sm transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/50 hover:bg-[#111317] active:scale-[0.98]"
-                    >
-                      Approval queue
-                    </Link>
-                    <Link
-                      href="/portfolio"
-                      className="inline-flex items-center justify-center rounded-[2px] border border-[#23272E] bg-[#050608]/75 px-4 py-2.5 text-[13px] font-medium text-[#EDEAE3] backdrop-blur-sm transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/50 hover:bg-[#111317] active:scale-[0.98]"
-                    >
-                      Portfolio stress
-                    </Link>
-                    <Link
-                      href="/issuers"
-                      className="inline-flex items-center justify-center rounded-[2px] border border-[#23272E] bg-[#050608]/75 px-4 py-2.5 text-[13px] font-medium text-[#EDEAE3] backdrop-blur-sm transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/50 hover:bg-[#111317] active:scale-[0.98]"
-                    >
-                      Explore issuers
-                    </Link>
-                  </motion.div>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ) : null}
                 </div>
 
-                <div className="min-w-0 lg:col-span-6">
-                  <BlueprintFrame
-                    chapter={4}
-                    caption="Blueprint 05 · Optimistic SHA-256 human approval gate"
-                    tag="HUMAN IN LOOP"
-                  />
+                {/* Primary CTAs inside reading plate */}
+                <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[rgba(237,234,227,0.12)] pt-4">
+                  <Link
+                    href="/research"
+                    className="inline-flex items-center justify-center rounded-[2px] border border-[#EDEAE3] bg-[#EDEAE3] px-4 py-2 text-[13px] font-medium text-[#050608] transition-[transform,background-color] duration-150 hover:bg-[#FFFFFF] active:scale-[0.98]"
+                  >
+                    Enter workbench
+                  </Link>
+                  <Link
+                    href="/issuers"
+                    className="inline-flex items-center justify-center rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#0A0C10] px-3.5 py-2 text-[13px] font-medium text-[#EDEAE3] transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/50 hover:bg-[#141A24] active:scale-[0.98]"
+                  >
+                    Explore issuers
+                  </Link>
+                  <Link
+                    href="/approvals"
+                    className="inline-flex items-center justify-center rounded-[2px] border border-[rgba(237,234,227,0.22)] bg-[#0A0C10] px-3.5 py-2 text-[13px] font-medium text-[#EDEAE3] transition-[transform,border-color,background-color] duration-150 hover:border-[#EDEAE3]/50 hover:bg-[#141A24] active:scale-[0.98]"
+                  >
+                    Approval queue
+                  </Link>
                 </div>
               </div>
+
+              {/* Right Column: Synchronized Architecture Blueprint Plate */}
+              <figure className="flex min-w-0 flex-col justify-between overflow-hidden rounded-[2px] border border-[rgba(237,234,227,0.18)] bg-[#07090D]/95 shadow-[0_24px_80px_rgba(0,0,0,0.72)] backdrop-blur-md lg:col-span-6">
+                <div className="flex flex-1 items-center p-2">
+                  <ChapterBlueprint chapter={chapter.index} />
+                </div>
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(237,234,227,0.14)] bg-[#050608]/95 px-4 py-2.5 font-mono text-[11px]">
+                  <span className="text-[#EDEAE3]">{chapter.blueprintCaption}</span>
+                  <span className="rounded-[2px] border border-[#FFB020]/35 bg-[#FFB020]/10 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-[#FFB020]">
+                    {chapter.blueprintTag}
+                  </span>
+                </figcaption>
+              </figure>
+            </motion.section>
+          </AnimatePresence>
+        </div>
+
+        {/* Bottom Interactive Chapter Switcher Dock */}
+        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-6 md:px-10">
+          <nav
+            aria-label="Product walkthrough chapters"
+            data-testid="landing-chapter-dock"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608]/90 px-3.5 py-2.5 backdrop-blur-md"
+          >
+            <div className="flex flex-wrap items-center gap-1.5">
+              {CHAPTERS.map((ch, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={ch.num}
+                    type="button"
+                    onClick={() => goTo(idx)}
+                    aria-current={isActive ? "step" : undefined}
+                    data-testid={`chapter-pill-${ch.num}`}
+                    className={
+                      isActive
+                        ? "inline-flex items-center gap-2 rounded-[2px] border border-[#EDEAE3] bg-[#EDEAE3] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#050608] transition-colors"
+                        : "inline-flex items-center gap-2 rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#0A0C10]/90 px-3 py-1.5 font-mono text-[11px] text-[#A8A69F] transition-colors hover:border-[rgba(237,234,227,0.38)] hover:text-[#EDEAE3]"
+                    }
+                  >
+                    <span className="tabular-nums">{ch.num}</span>
+                    <span className="hidden sm:inline">{ch.shortLabel}</span>
+                  </button>
+                );
+              })}
             </div>
-          </section>
+
+            <div className="flex items-center gap-2">
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B929C] md:inline">
+                Keys ← / → or scroll
+              </span>
+              <button
+                type="button"
+                onClick={() => stepBy(-1)}
+                disabled={activeIndex === 0}
+                aria-label="Previous chapter"
+                data-testid="chapter-prev"
+                className="rounded-[2px] border border-[rgba(237,234,227,0.2)] bg-[#0A0C10] px-2.5 py-1.5 font-mono text-[11px] text-[#EDEAE3] transition-colors hover:border-[#EDEAE3]/50 hover:bg-[#141A24] disabled:opacity-35"
+              >
+                Prev
+              </button>
+              <button
+                type="button"
+                onClick={() => stepBy(1)}
+                disabled={activeIndex === CHAPTERS.length - 1}
+                aria-label="Next chapter"
+                data-testid="chapter-next"
+                className="rounded-[2px] border border-[rgba(237,234,227,0.2)] bg-[#0A0C10] px-2.5 py-1.5 font-mono text-[11px] text-[#EDEAE3] transition-colors hover:border-[#EDEAE3]/50 hover:bg-[#141A24] disabled:opacity-35"
+              >
+                Next
+              </button>
+            </div>
+          </nav>
         </div>
       </div>
     </MotionConfig>

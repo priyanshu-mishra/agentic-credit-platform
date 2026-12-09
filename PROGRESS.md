@@ -199,3 +199,17 @@ Owner priority change 2026-12-09: working demo first. Visual workbench, multi-ag
   - recording and pacing locks are per process only.
 - Integration: once the owner merges `ui-workbench`, rerun the full-stack Playwright demo.
 - M2a remainder: VZ and FDX mappings (0/8), known answers for the new issuers, ADR-003 timings, PR #2.
+
+## 2026-12-09: Phase 0 Integrity Remediation & Overview Stage Overhaul (complete)
+
+### Changes
+- **Failover & Fixtures:** Added `AEGIS_MODEL_FAILOVER=off|disclosed` (default `off`) in `config.py`/`factory.py`/`gemini.py`; renamed flash-lite recording `data/model-fixtures/demo.json` → `demo-flash-lite.json`.
+- **Benchmarks Honesty:** Seeded benchmarks now use `mode="fixture"`, `simulated=True`, and `PLACEHOLDER SIMULATION` disclaimers; unknown tickers return HTTP `422` instead of hash-derived metrics; real non-simulated trials supersede placeholders.
+- **Missing ≠ Zero & Currency Split:** Removed `?? 0` / default-0 coercions in portfolio and benchmark UI; added `by_currency` (USD & EUR separately) + `currency_note` on `/v1/portfolio` and `/portfolio`.
+- **RAG & Discovery Honesty:** Dropped `score <= 0` chunks from RAG citations, surfaced `extractive_fallback` and `verification_note`, and changed non-persisted SEC fetches to `status="previewed"` / `"Preview SEC data"`.
+- **Overview & Docs:** Rebuilt `/` as a single-viewport frosted-ink interactive product stage synced to the 3D nebula, labelled all static blueprint figures `ILLUSTRATIVE EXAMPLE`, cleaned copy in `README.md` and `docs/site/`, updated `.gitignore` and `docs/LICENSES.md` (OFL-1.1 fonts).
+
+### Commands and results (actual)
+- `uv run ruff check . && uv run ruff format --check . && uv run mypy src tests migrations && uv run pytest -q -m "not db"`: clean, **301 passed** (59 db tests deselected).
+- `corepack pnpm --filter @aegis/web lint && typecheck && build`: exit 0.
+- Playwright `workbench.spec.ts`: **10 passed** (7.8s); desktop (`1440×900`) and mobile (`390×844`) screenshots visually inspected (0 mobile horizontal overflow).

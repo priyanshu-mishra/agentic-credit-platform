@@ -274,8 +274,7 @@ def score_chunks(
 
     scored.sort(key=lambda item: (-item[0], item[1].doc_id, item[1].index))
     positive = [c for s, c in scored if s > 0.0]
-    selected = positive[:top_k] if positive else [c for _, c in scored[:top_k]]
-    return tuple(selected)
+    return tuple(positive[:top_k])
 
 
 def _preloaded_documents() -> tuple[RagDocumentCreate, ...]:
@@ -602,12 +601,16 @@ def run_rag_workflow(
         and settings.gemini_api_key is not None
         and bool(settings.gemini_api_key.get_secret_value())
     )
-    used_mode: Literal["live", "fixture"] = "fixture"
+    used_mode: Literal["live", "fixture", "extractive_fallback"] = "fixture"
     used_model: str | None = None
     synth_status: Literal["ok", "fallback"] = "fallback"
     synth_summary = ""
     answer = ""
     final_risks: tuple[str, ...] = tuple(extracted_risks)
+    verified = False
+    verification_note = (
+        "Deterministic extractive summary from positive-scoring chunks; no model arithmetic."
+    )
 
     if has_live_key and retrieved:
         try:
@@ -616,8 +619,12 @@ def run_rag_workflow(
             )
             used_mode = "live"
             synth_status = "ok"
+            verified = False
+            verification_note = (
+                "Unverified live model synthesis: verify figures and claims against cited chunks."
+            )
             synth_summary = (
-                f"Synthesized grounded {request.workflow} response via {used_model or 'gemini'} "
+                f"Synthesized {request.workflow} draft via {used_model or 'gemini'} "
                 f"citing {len(retrieved)} chunk(s)."
             )
         except Exception as exc:
@@ -625,9 +632,14 @@ def run_rag_workflow(
             logger.warning("rag synthesizer fallback (%s)", type(exc).__name__)
             answer = _build_extractive_answer(request, retrieved, extracted_risks)
             final_risks = tuple(extracted_risks)
-            used_mode = "live"
+            used_mode = "extractive_fallback"
             used_model = None
             synth_status = "fallback"
+            verified = True
+            verification_note = (
+                "Live model unavailable; returned deterministic extractive summary "
+                "from positive-scoring chunks."
+            )
             synth_summary = (
                 "Live model synthesis unavailable; returned deterministic extractive summary "
                 f"citing {len(retrieved)} chunk(s)."
@@ -638,6 +650,7 @@ def run_rag_workflow(
         used_mode = "fixture"
         used_model = None
         synth_status = "fallback"
+        verified = True
         synth_summary = (
             "Fixture mode active; returned deterministic extractive summary "
             f"citing {len(retrieved)} chunk(s)."
@@ -675,4 +688,6 @@ def run_rag_workflow(
         citations=citations,
         steps=tuple(steps),
         total_duration_ms=total_duration_ms,
+        verified=verified,
+        verification_note=verification_note,
     )

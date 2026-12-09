@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import logging
 import random
 import threading
 import time
@@ -30,6 +31,7 @@ MODELS_CONFIG = Path(__file__).resolve().parents[3] / "configs" / "models.yaml"
 TIMEOUT_MS = 60_000
 MAX_ATTEMPTS = 3
 BASE_DELAY_S = 1.0
+logger = logging.getLogger(__name__)
 
 
 def _retryable(exc: Exception) -> bool:
@@ -180,9 +182,20 @@ class GeminiProvider:
                 except Exception as exc:
                     last_exc = exc
                     if _is_quota_error(exc) and has_fallback:
+                        logger.warning(
+                            "gemini failover: %s -> %s (429)",
+                            model_id,
+                            self._models[idx + 1],
+                        )
                         break  # immediately fail over to the next model with available quota
                     if attempt == MAX_ATTEMPTS - 1 or not _retryable(exc):
                         if has_fallback and _retryable(exc):
+                            logger.warning(
+                                "gemini failover: %s -> %s (%s)",
+                                model_id,
+                                self._models[idx + 1],
+                                getattr(exc, "code", type(exc).__name__),
+                            )
                             break
                         code = getattr(exc, "code", None)
                         raise ProviderError(

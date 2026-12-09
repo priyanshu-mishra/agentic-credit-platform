@@ -12,6 +12,7 @@ import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 export type DirectorySource = "sec_live_index" | "curated_public_index";
 
 export type DiscoverIngestStatus =
+  | "previewed"
   | "ingested"
   | "already_tracked"
   | "requires_sec_user_agent"
@@ -95,6 +96,7 @@ function parseIngestResponse(raw: unknown): DiscoverIngestResponse | null {
   if (!isRecord(raw)) return null;
   const status = raw.status;
   if (
+    status !== "previewed" &&
     status !== "ingested" &&
     status !== "already_tracked" &&
     status !== "requires_sec_user_agent" &&
@@ -332,7 +334,7 @@ export function IssuerDiscovery({ trackedTickers = [] }: IssuerDiscoveryProps) {
           <p className="font-readout text-[10px] uppercase tracking-[0.14em] text-[#8C8A84]">
             SEC EDGAR Directory
           </p>
-          <CardTitle className="mt-0.5">Discover &amp; Ingest Public Issuers</CardTitle>
+          <CardTitle className="mt-0.5">Discover &amp; Preview Public Issuers</CardTitle>
         </div>
         {response ? (
           <div className="flex items-center gap-2">
@@ -442,9 +444,11 @@ export function IssuerDiscovery({ trackedTickers = [] }: IssuerDiscoveryProps) {
             className={
               feedback.status === "ingested" || feedback.status === "already_tracked"
                 ? "flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#45E0BC]/35 bg-[#45E0BC]/10 px-3 py-2.5 text-xs text-[#EDEAE3]"
-                : feedback.status === "requires_sec_user_agent"
-                  ? "flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#FFB020]/35 bg-[#FFB020]/10 px-3 py-2.5 text-xs text-[#FFD17A]"
-                  : "flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#FF5A45]/40 bg-[#FF5A45]/10 px-3 py-2.5 text-xs text-[#FF8B7B]"
+                : feedback.status === "previewed"
+                  ? "flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#6C9CFF]/40 bg-[#6C9CFF]/10 px-3 py-2.5 text-xs text-[#EDEAE3]"
+                  : feedback.status === "requires_sec_user_agent"
+                    ? "flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#FFB020]/35 bg-[#FFB020]/10 px-3 py-2.5 text-xs text-[#FFD17A]"
+                    : "flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#FF5A45]/40 bg-[#FF5A45]/10 px-3 py-2.5 text-xs text-[#FF8B7B]"
             }
           >
             <div className="space-y-0.5">
@@ -456,14 +460,16 @@ export function IssuerDiscovery({ trackedTickers = [] }: IssuerDiscoveryProps) {
                   variant={
                     feedback.status === "ingested" || feedback.status === "already_tracked"
                       ? "accent"
-                      : feedback.status === "requires_sec_user_agent"
-                        ? "warning"
-                        : "danger"
+                      : feedback.status === "previewed"
+                        ? "indigo"
+                        : feedback.status === "requires_sec_user_agent"
+                          ? "warning"
+                          : "danger"
                   }
                 >
                   {feedback.status}
                 </Badge>
-                {feedback.status === "ingested" ? (
+                {feedback.status === "ingested" || feedback.status === "previewed" ? (
                   <span className="font-readout text-[11px] tabular-nums text-[#A8A69F]">
                     {feedback.filings_loaded} filings · {feedback.facts_loaded} facts
                   </span>
@@ -551,7 +557,7 @@ export function IssuerDiscovery({ trackedTickers = [] }: IssuerDiscoveryProps) {
                               disabled={ingestingTicker !== null}
                               onClick={() => void handleIngest(entry)}
                             >
-                              {isIngesting ? "Ingesting…" : "Ingest from SEC"}
+                              {isIngesting ? "Fetching preview…" : "Preview SEC data"}
                             </Button>
                           )}
                         </TD>
