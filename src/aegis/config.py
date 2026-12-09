@@ -35,7 +35,12 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     gemini_model: str = "gemini-4-hydrogen"
     model_failover: Literal["off", "disclosed"] = "off"
-    gemini_fallback_models: tuple[str, ...] = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
+    gemini_fallback_models: tuple[str, ...] = (
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-3.6-flash",
+        "gemini-3.1-flash-lite",
+    )
     model_fixture_path: Path = DEFAULT_FIXTURE_PATH
 
     @model_validator(mode="after")

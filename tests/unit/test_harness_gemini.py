@@ -10,7 +10,7 @@ import pytest
 from google.genai import errors, types
 from pydantic import SecretStr
 
-from aegis.harness.gemini import GeminiProvider, to_config, to_contents
+from aegis.harness.gemini import COOLDOWN_S, GeminiProvider, to_config, to_contents
 from aegis.harness.providers import Message, ModelRequest, ProviderError, ToolCall
 
 KEY = SecretStr("sk-test-key")
@@ -176,3 +176,99 @@ def test_quota_429_falls_back_to_next_model() -> None:
     assert resp.text == "fallback-ok"
     assert resp.model == "gemini-3.5-flash-lite"
     assert [c["model"] for c in client.calls] == ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]
+
+
+def test_unavailable_503_fast_fails_over_to_next_model(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    sleeps: list[float] = []
+    client = FakeClient([errors.ServerError(503, {}), _raw([types.Part(text="healthy-ok")])])
+    provider = GeminiProvider(
+        KEY,
+        "gemini-4-hydrogen",
+        fallback_models=("gemini-3.5-flash-lite", "gemini-3.5-flash"),
+        client=client,
+        sleep=sleeps.append,
+        prices={},
+    )
+    with caplog.at_level("WARNING"):
+        resp = provider.complete(_req())
+    assert resp.text == "healthy-ok"
+    assert resp.model == "gemini-3.5-flash-lite"
+    assert [c["model"] for c in client.calls] == ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]
+    assert sleeps == []
+    assert "gemini failover: gemini-4-hydrogen -> gemini-3.5-flash-lite (503)" in caplog.text
+    assert KEY.get_secret_value() not in caplog.text
+
+
+def test_cooldown_skips_recently_overloaded_model_and_recovers() -> None:
+    clock = [100.0]
+    client = FakeClient(
+        [
+            errors.ServerError(503, {}),
+            _raw([types.Part(text="first-fallback")]),
+            _raw([types.Part(text="second-direct")]),
+            _raw([types.Part(text="recovered-primary")]),
+        ]
+    )
+    provider = GeminiProvider(
+        KEY,
+        "gemini-4-hydrogen",
+        fallback_models=("gemini-3.5-flash-lite",),
+        client=client,
+        sleep=lambda _: None,
+        now=lambda: clock[0],
+        prices={},
+    )
+    first = provider.complete(_req())
+    assert first.text == "first-fallback"
+    assert first.model == "gemini-3.5-flash-lite"
+
+    clock[0] += COOLDOWN_S - 1.0
+    second = provider.complete(_req())
+    assert second.text == "second-direct"
+    assert second.model == "gemini-3.5-flash-lite"
+
+    clock[0] += 2.0
+    third = provider.complete(_req())
+    assert third.text == "recovered-primary"
+    assert third.model == "gemini-4-hydrogen"
+
+    assert [c["model"] for c in client.calls] == [
+        "gemini-4-hydrogen",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-4-hydrogen",
+    ]
+
+
+def test_cooldown_429_skips_primary_and_keeps_cooled_as_last_resort() -> None:
+    clock = [50.0]
+    client = FakeClient(
+        [
+            errors.APIError(429, {}),
+            _raw([types.Part(text="fallback-ok")]),
+            errors.ServerError(503, {}),
+            _raw([types.Part(text="primary-last-resort")]),
+        ]
+    )
+    provider = GeminiProvider(
+        KEY,
+        "gemini-4-hydrogen",
+        fallback_models=("gemini-3.5-flash-lite",),
+        client=client,
+        sleep=lambda _: None,
+        now=lambda: clock[0],
+        prices={},
+    )
+    assert provider.complete(_req()).model == "gemini-3.5-flash-lite"
+    clock[0] += 5.0
+    resp = provider.complete(_req())
+    assert resp.text == "primary-last-resort"
+    assert resp.model == "gemini-4-hydrogen"
+    assert [c["model"] for c in client.calls] == [
+        "gemini-4-hydrogen",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-4-hydrogen",
+    ]
