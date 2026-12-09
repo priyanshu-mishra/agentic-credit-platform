@@ -3,7 +3,7 @@ import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
-export const EMIL_EASE = [0.32, 0.72, 0, 1] as const;
+export const EMIL_EASE = [0.23, 1, 0.32, 1] as const;
 
 export function FadeIn({
   children,
@@ -22,9 +22,9 @@ export function FadeIn({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 4 }}
+      initial={{ opacity: 0, y: 3 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.18, delay, ease: EMIL_EASE }}
+      transition={{ duration: 0.16, delay, ease: EMIL_EASE }}
       className={className}
     >
       {children}
@@ -33,18 +33,19 @@ export function FadeIn({
 }
 
 const DOT_COLORS = {
-  teal: "bg-[#2DD4BF]",
-  amber: "bg-[#F59E0B]",
+  emerald: "bg-[#34D399]",
+  teal: "bg-[#34D399]",
+  amber: "bg-[#FBBF24]",
   red: "bg-[#F87171]",
-  muted: "bg-[#8B929C]",
+  muted: "bg-[#71717A]",
 } as const;
 
 export function StatusPulse({
-  color = "teal",
+  color = "emerald",
   active = true,
   className,
 }: {
-  color?: "teal" | "amber" | "red" | "muted";
+  color?: "emerald" | "teal" | "amber" | "red" | "muted";
   active?: boolean;
   className?: string;
 }) {

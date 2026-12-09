@@ -2,35 +2,40 @@
 
 :root {
   color-scheme: dark;
-  --bg-ink: #0A0B0D;
-  --surface-1: #111317;
-  --surface-2: #16191E;
-  --hairline: #23272E;
-  --hairline-strong: #323842;
-  --text-primary: #E6E8EB;
-  --text-muted: #8B929C;
-  --accent-teal: #2DD4BF;
-  --accent-amber: #F59E0B;
-  --accent-red: #F87171;
+  --bg-canvas: #09090B;
+  --bg-ink: #09090B;
+  --surface-1: #101013;
+  --surface-2: #16161B;
+  --hairline: #222228;
+  --hairline-strong: #32323C;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --semantic-emerald: #34D399;
+  --semantic-amber: #FBBF24;
+  --semantic-crimson: #F87171;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-ink);
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
   text-rendering: optimizeLegibility;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-teal);
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
 }
 
 dialog::backdrop {
-  background: rgba(5, 6, 8, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(9, 9, 11, 0.76);
+  backdrop-filter: blur(2px);
 }
 
 .tabular-nums {
@@ -39,17 +44,9 @@ dialog::backdrop {
 
 .aegis-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(230, 232, 235, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(230, 232, 235, 0.035) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.aegis-spotlight {
-  background-image: radial-gradient(
-    680px circle at 10% 0%,
-    rgba(45, 212, 191, 0.08),
-    transparent 62%
-  );
+    linear-gradient(to right, rgba(244, 244, 245, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 245, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -60,7 +57,7 @@ dialog::backdrop {
     }
     50% {
       opacity: 0;
-      transform: scale(2.1);
+      transform: scale(2);
     }
   }
 
@@ -74,15 +71,15 @@ dialog::backdrop {
   }
 
   .aegis-pulse-ring {
-    animation: aegis-pulse 2s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+    animation: aegis-pulse 2s var(--ease-drawer) infinite;
   }
 
   .aegis-skeleton-shimmer {
     background-image: linear-gradient(
       90deg,
-      #1A1E26 0%,
-      #232833 50%,
-      #1A1E26 100%
+      #16161B 0%,
+      #222228 50%,
+      #16161B 100%
     );
     background-size: 200% 100%;
     animation: aegis-shimmer 1.8s ease-in-out infinite;

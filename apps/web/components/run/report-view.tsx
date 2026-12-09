@@ -17,7 +17,7 @@ const STATE_LABEL = {
 
 function Missing({ id }: { id: string }) {
   return (
-    <span role="alert" className="text-xs font-medium text-[#FCA5A5]">
+    <span role="alert" className="text-xs font-medium text-[#F87171]">
       Calculation {id.slice(0, 13)} is missing from this revision; no number is shown.
     </span>
   );
@@ -39,33 +39,35 @@ function MetricClaimCard({
   const calc = calcs[claim.calculation_id];
   return (
     <li
-      className="rounded-md border border-[#23272E] bg-[#16191E] p-3.5 text-sm transition-colors duration-150 hover:border-[#323842]"
+      className="rounded-md border border-[#222228] bg-[#16161B] p-3.5 text-sm transition-colors duration-150 hover:border-[#2E2E36]"
       data-testid="claim-card"
       data-claim-id={claim.claim_id}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded border border-[#2D333D] bg-[#111317] px-1.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded border border-[#222228] bg-[#101013] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#F4F4F5]">
             {claim.issuer_id}
           </span>
-          <span className="text-xs font-medium text-[#E6E8EB]">{metricLabel(claim.metric)}</span>
+          <span className="text-xs font-medium text-[#D4D4D8]">{metricLabel(claim.metric)}</span>
         </div>
-        <span className="rounded border border-[#23272E] bg-[#111317] px-2 py-0.5 font-mono text-[11px] text-[#8B929C]">
+        <span className="rounded border border-[#222228] bg-[#101013] px-2 py-0.5 font-mono text-[11px] text-[#71717A]">
           {claim.period_label}
         </span>
       </div>
 
-      <div className="py-2 text-lg leading-tight">
+      <div className="py-2 text-lg leading-tight text-[#F4F4F5]">
         {calc ? <NumFrom c={calc} /> : <Missing id={claim.calculation_id} />}
       </div>
 
-      <p className="text-xs leading-relaxed text-[#C8CDD5]">
-        <span className="font-medium text-[#8B929C]">Draft statement: </span>
-        {claim.statement}
-      </p>
+      <div className="space-y-0.5">
+        <p className="text-[11px] font-medium text-[#71717A]">
+          Analyst wording · figures verified against calculations
+        </p>
+        <p className="text-xs leading-relaxed text-[#D4D4D8]">{claim.statement}</p>
+      </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#23272E]/80 pt-2 text-xs">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[#8B929C]">Citations</span>
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#222228] pt-2 text-xs">
+        <span className="text-xs font-medium text-[#71717A]">Citations</span>
         <CitationChip calculationId={claim.calculation_id} onOpen={onOpen} />
       </div>
     </li>
@@ -83,38 +85,44 @@ function ComparisonClaimCard({
 }) {
   return (
     <li
-      className="rounded-md border border-[#23272E] bg-[#16191E] p-3.5 text-sm transition-colors duration-150 hover:border-[#323842]"
+      className="rounded-md border border-[#222228] bg-[#16161B] p-3.5 text-sm transition-colors duration-150 hover:border-[#2E2E36]"
       data-testid="claim-card"
       data-claim-id={claim.claim_id}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Badge variant="indigo">Comparison</Badge>
-          <span className="text-xs font-medium text-[#E6E8EB]">{metricLabel(claim.metric)}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="default" className="normal-case tracking-normal">
+            Comparison
+          </Badge>
+          <span className="text-xs font-medium text-[#D4D4D8]">{metricLabel(claim.metric)}</span>
         </div>
-        <span className="rounded border border-[#23272E] bg-[#111317] px-2 py-0.5 font-mono text-[11px] text-[#8B929C]">
+        <span className="rounded border border-[#222228] bg-[#101013] px-2 py-0.5 font-mono text-[11px] text-[#71717A]">
           {claim.period_basis}
         </span>
       </div>
 
-      <div className="my-2.5 overflow-x-auto rounded border border-[#23272E] bg-[#0A0B0D]/70">
+      <div className="my-2.5 overflow-x-auto rounded border border-[#222228] bg-[#09090B]">
         <table className="w-full border-collapse text-xs">
-          <tbody className="divide-y divide-[#23272E]">
+          <tbody className="divide-y divide-[#222228]">
             {claim.calculation_ids.map((id) => {
               const calc = calcs[id];
               return (
-                <tr key={id} className="hover:bg-[#16191E]/60">
-                  <th scope="row" className="px-3 py-2 text-left font-medium text-[#E6E8EB]">
+                <tr key={id} className="hover:bg-[#16161B]">
+                  <th scope="row" className="px-3 py-2 text-left font-medium text-[#F4F4F5]">
                     {calc ? (
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="font-mono font-semibold text-[#2DD4BF]">{calc.issuer_id}</span>
-                        <span className="font-mono text-[11px] text-[#8B929C]">({calc.period_label})</span>
+                        <span className="font-mono font-semibold text-[#F4F4F5]">
+                          {calc.issuer_id}
+                        </span>
+                        <span className="font-mono text-[11px] text-[#71717A]">
+                          ({calc.period_label})
+                        </span>
                       </span>
                     ) : (
-                      <span className="font-mono text-[#8B929C]">?</span>
+                      <span className="font-mono text-[#71717A]">?</span>
                     )}
                   </th>
-                  <td className="px-3 py-2 text-right">
+                  <td className="px-3 py-2 text-right tabular-nums text-[#F4F4F5]">
                     {calc ? <NumFrom c={calc} /> : <Missing id={id} />}
                   </td>
                 </tr>
@@ -124,13 +132,15 @@ function ComparisonClaimCard({
         </table>
       </div>
 
-      <p className="text-xs leading-relaxed text-[#C8CDD5]">
-        <span className="font-medium text-[#8B929C]">Draft statement: </span>
-        {claim.statement}
-      </p>
+      <div className="space-y-0.5">
+        <p className="text-[11px] font-medium text-[#71717A]">
+          Analyst wording · figures verified against calculations
+        </p>
+        <p className="text-xs leading-relaxed text-[#D4D4D8]">{claim.statement}</p>
+      </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#23272E]/80 pt-2 text-xs">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[#8B929C]">Citations</span>
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#222228] pt-2 text-xs">
+        <span className="text-xs font-medium text-[#71717A]">Citations</span>
         {claim.calculation_ids.map((id) => (
           <CitationChip key={id} calculationId={id} onOpen={onOpen} />
         ))}
@@ -154,10 +164,8 @@ function ClaimSection({
   return (
     <section className="space-y-2.5">
       <div className="flex items-center justify-between">
-        <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8B929C]">
-          {title}
-        </h3>
-        <span className="font-mono text-[11px] tabular-nums text-[#8B929C]">{claims.length}</span>
+        <h3 className="text-[13px] font-medium text-[#A1A1AA]">{title}</h3>
+        <span className="font-mono text-xs tabular-nums text-[#71717A]">{claims.length}</span>
       </div>
       <ul className="space-y-2.5">
         {claims.map((c) =>
@@ -181,11 +189,11 @@ export function ReportView({
 }) {
   if (!revision) {
     return (
-      <Card data-testid="report-empty">
-        <CardHeader>
-          <CardTitle>Report</CardTitle>
+      <Card className="border-[#222228] bg-[#101013] text-[#F4F4F5]" data-testid="report-empty">
+        <CardHeader className="border-[#222228]">
+          <CardTitle className="text-[13px] font-medium text-[#A1A1AA]">Report</CardTitle>
         </CardHeader>
-        <CardContent className="text-sm text-[#8B929C]">
+        <CardContent className="text-sm text-[#71717A]">
           No report revision yet. It appears after synthesis and verification.
         </CardContent>
       </Card>
@@ -203,10 +211,12 @@ export function ReportView({
   const footerSections = allFooterSections.filter((s) => s.items.length > 0);
 
   return (
-    <Card data-testid="report-view">
-      <CardHeader className="flex flex-wrap items-center justify-between gap-2">
+    <Card className="border-[#222228] bg-[#101013] text-[#F4F4F5]" data-testid="report-view">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-2 border-[#222228]">
         <div className="flex flex-wrap items-center gap-2">
-          <CardTitle>Report revision {revision.revision}</CardTitle>
+          <CardTitle className="text-sm font-semibold text-[#F4F4F5]">
+            Report revision {revision.revision}
+          </CardTitle>
           <Badge
             variant={
               revision.state === "published"
@@ -222,7 +232,7 @@ export function ReportView({
         </div>
         <div className="flex min-w-0 items-center gap-1.5">
           <span
-            className="break-all font-mono text-[11px] text-[#8B929C]"
+            className="break-all font-mono text-[11px] text-[#71717A]"
             data-testid="revision-hash"
           >
             {revision.revision_hash}
@@ -233,11 +243,9 @@ export function ReportView({
 
       <CardContent className="space-y-4">
         <FadeIn className="space-y-4">
-          <div className="rounded-r-md border border-[#23272E] border-l-2 border-l-[#2DD4BF]/75 bg-[#16191E]/85 px-4 py-3">
-            <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
-              Executive summary
-            </p>
-            <p className="text-sm leading-relaxed text-[#E6E8EB]">{r.summary}</p>
+          <div className="rounded-md border border-[#222228] border-l-2 border-l-[#71717A] bg-[#16161B] px-4 py-3">
+            <p className="mb-1 text-xs font-medium text-[#A1A1AA]">Executive summary</p>
+            <p className="text-sm leading-relaxed text-[#F4F4F5]">{r.summary}</p>
           </div>
 
           <ClaimSection
@@ -263,13 +271,13 @@ export function ReportView({
                     <h3
                       className={
                         tone === "warning"
-                          ? "font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FBBF24]"
-                          : "font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8B929C]"
+                          ? "text-[13px] font-medium text-[#FBBF24]"
+                          : "text-[13px] font-medium text-[#A1A1AA]"
                       }
                     >
                       {label}
                     </h3>
-                    <ul className="space-y-1 pl-4 text-xs leading-relaxed text-[#C8CDD5] list-disc marker:text-[#3E4652]">
+                    <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-[#D4D4D8] marker:text-[#52525B]">
                       {items.map((x) => (
                         <li key={x}>{x}</li>
                       ))}

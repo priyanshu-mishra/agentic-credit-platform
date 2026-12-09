@@ -26,39 +26,16 @@ type EChartsInstance = {
 type EChartsCoreModule = {
   use: (extensions: unknown[]) => void;
   init: (el: HTMLElement) => EChartsInstance;
-  graphic: {
-    LinearGradient: new (
-      x: number,
-      y: number,
-      x2: number,
-      y2: number,
-      colorStops: Array<{ offset: number; color: string }>,
-    ) => unknown;
-  };
 };
 
-function buildOption(
-  core: EChartsCoreModule,
-  periods: PeriodMetrics[],
-  view: ChartView,
-): Record<string, unknown> {
+function buildOption(periods: PeriodMetrics[], view: ChartView): Record<string, unknown> {
   const asc = [...periods].reverse();
   const labels = asc.map((p) => p.period_label);
 
-  const tealGradient = new core.graphic.LinearGradient(0, 0, 0, 1, [
-    { offset: 0, color: "rgba(45, 212, 191, 0.20)" },
-    { offset: 1, color: "rgba(45, 212, 191, 0.00)" },
-  ]);
-  const indigoGradient = new core.graphic.LinearGradient(0, 0, 0, 1, [
-    { offset: 0, color: "rgba(129, 140, 248, 0.16)" },
-    { offset: 1, color: "rgba(129, 140, 248, 0.00)" },
-  ]);
-
-  const fcfUnit =
-    asc.find((p) => p.metrics.fcf_ltm?.unit)?.metrics.fcf_ltm?.unit ?? "";
+  const fcfUnit = asc.find((p) => p.metrics.fcf_ltm?.unit)?.metrics.fcf_ltm?.unit ?? "";
 
   const baseAxisLabel = {
-    color: "#8B929C",
+    color: "#71717A",
     fontSize: 11,
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   };
@@ -68,18 +45,18 @@ function buildOption(
     backgroundColor: "transparent",
     tooltip: {
       trigger: "axis",
-      backgroundColor: "#16191E",
-      borderColor: "#23272E",
+      backgroundColor: "#101013",
+      borderColor: "#27272F",
       borderWidth: 1,
       padding: [8, 12],
       textStyle: {
-        color: "#E6E8EB",
+        color: "#F4F4F5",
         fontSize: 12,
         fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
       },
       axisPointer: {
         type: "line",
-        lineStyle: { color: "#2DD4BF", opacity: 0.35, width: 1 },
+        lineStyle: { color: "#52525B", width: 1, type: "dashed" },
       },
       valueFormatter: (value: unknown) => {
         if (value === null || value === undefined || typeof value !== "number") return "n/a";
@@ -92,25 +69,25 @@ function buildOption(
       right: 4,
       icon: "roundRect",
       itemWidth: 10,
-      itemHeight: 3,
-      textStyle: { color: "#8B929C", fontSize: 11 },
+      itemHeight: 2,
+      textStyle: { color: "#A1A1AA", fontSize: 11 },
     },
     grid: { left: 56, right: 18, top: 34, bottom: 28 },
     xAxis: {
       type: "category",
       data: labels,
-      axisLine: { lineStyle: { color: "#23272E" } },
+      axisLine: { lineStyle: { color: "#222228" } },
       axisTick: { show: false },
       axisLabel: baseAxisLabel,
     },
     yAxis: {
       type: "value",
       scale: true,
-      name: view === "fcf" ? (fcfUnit || undefined) : "x",
-      nameTextStyle: { color: "#8B929C", fontSize: 10, padding: [0, 0, 0, -10] },
+      name: view === "fcf" ? fcfUnit || undefined : "x",
+      nameTextStyle: { color: "#71717A", fontSize: 10, padding: [0, 0, 0, -10] },
       axisLine: { show: false },
       axisTick: { show: false },
-      splitLine: { lineStyle: { color: "#23272E", type: "dashed" } },
+      splitLine: { lineStyle: { color: "#1F1F24", type: "dashed" } },
       axisLabel: {
         ...baseAxisLabel,
         formatter: (value: number) => {
@@ -126,19 +103,18 @@ function buildOption(
   if (view === "coverage") {
     return {
       ...baseOption,
-      color: ["#2DD4BF"],
+      color: ["#F4F4F5"],
       legend: { ...baseOption.legend, data: ["Interest coverage (x)"] },
       series: [
         {
           name: "Interest coverage (x)",
           type: "line",
-          smooth: 0.25,
+          smooth: 0.2,
           connectNulls: false,
           symbol: "circle",
-          symbolSize: 6,
-          lineStyle: { width: 2, color: "#2DD4BF" },
-          itemStyle: { color: "#2DD4BF", borderColor: "#0A0B0D", borderWidth: 1.5 },
-          areaStyle: { color: tealGradient },
+          symbolSize: 5,
+          lineStyle: { width: 2, color: "#F4F4F5" },
+          itemStyle: { color: "#F4F4F5", borderColor: "#09090B", borderWidth: 1.5 },
           data: asc.map((p) => toPlotNum(p.metrics.interest_coverage?.value ?? null)),
         },
       ],
@@ -149,19 +125,18 @@ function buildOption(
     const seriesName = fcfUnit ? `Free cash flow LTM (${fcfUnit})` : "Free cash flow LTM";
     return {
       ...baseOption,
-      color: ["#2DD4BF"],
+      color: ["#F4F4F5"],
       legend: { ...baseOption.legend, data: [seriesName] },
       series: [
         {
           name: seriesName,
           type: "line",
-          smooth: 0.25,
+          smooth: 0.2,
           connectNulls: false,
           symbol: "circle",
-          symbolSize: 6,
-          lineStyle: { width: 2, color: "#2DD4BF" },
-          itemStyle: { color: "#2DD4BF", borderColor: "#0A0B0D", borderWidth: 1.5 },
-          areaStyle: { color: tealGradient },
+          symbolSize: 5,
+          lineStyle: { width: 2, color: "#F4F4F5" },
+          itemStyle: { color: "#F4F4F5", borderColor: "#09090B", borderWidth: 1.5 },
           data: asc.map((p) => toPlotNum(p.metrics.fcf_ltm?.value ?? null)),
         },
       ],
@@ -170,31 +145,29 @@ function buildOption(
 
   return {
     ...baseOption,
-    color: ["#2DD4BF", "#818CF8"],
+    color: ["#F4F4F5", "#60A5FA"],
     legend: { ...baseOption.legend, data: ["Gross leverage (x)", "Net leverage (x)"] },
     series: [
       {
         name: "Gross leverage (x)",
         type: "line",
-        smooth: 0.25,
+        smooth: 0.2,
         connectNulls: false,
         symbol: "circle",
-        symbolSize: 6,
-        lineStyle: { width: 2, color: "#2DD4BF" },
-        itemStyle: { color: "#2DD4BF", borderColor: "#0A0B0D", borderWidth: 1.5 },
-        areaStyle: { color: tealGradient },
+        symbolSize: 5,
+        lineStyle: { width: 2, color: "#F4F4F5" },
+        itemStyle: { color: "#F4F4F5", borderColor: "#09090B", borderWidth: 1.5 },
         data: asc.map((p) => toPlotNum(p.metrics.gross_leverage?.value ?? null)),
       },
       {
         name: "Net leverage (x)",
         type: "line",
-        smooth: 0.25,
+        smooth: 0.2,
         connectNulls: false,
         symbol: "diamond",
-        symbolSize: 6,
-        lineStyle: { width: 2, type: "dashed", color: "#818CF8" },
-        itemStyle: { color: "#818CF8", borderColor: "#0A0B0D", borderWidth: 1.5 },
-        areaStyle: { color: indigoGradient },
+        symbolSize: 5,
+        lineStyle: { width: 1.75, type: "dashed", color: "#60A5FA" },
+        itemStyle: { color: "#60A5FA", borderColor: "#09090B", borderWidth: 1.5 },
         data: asc.map((p) => toPlotNum(p.metrics.net_leverage?.value ?? null)),
       },
     ],
@@ -204,7 +177,6 @@ function buildOption(
 export function LeverageChart({ periods }: { periods: PeriodMetrics[] }) {
   const el = useRef<HTMLDivElement>(null);
   const chartRef = useRef<EChartsInstance | null>(null);
-  const coreRef = useRef<EChartsCoreModule | null>(null);
   const [view, setView] = useState<ChartView>("leverage");
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
 
@@ -238,10 +210,9 @@ export function LeverageChart({ periods }: { periods: PeriodMetrics[] }) {
           comps.LegendComponent,
           rend.CanvasRenderer,
         ]);
-        coreRef.current = typedCore;
         const c = typedCore.init(el.current);
         chartRef.current = c;
-        c.setOption(buildOption(typedCore, periods, view), { notMerge: true });
+        c.setOption(buildOption(periods, view), { notMerge: true });
         window.addEventListener("resize", onResize);
         setState("ready");
       } catch {
@@ -259,8 +230,8 @@ export function LeverageChart({ periods }: { periods: PeriodMetrics[] }) {
   }, [periods]);
 
   useEffect(() => {
-    if (state !== "ready" || !chartRef.current || !coreRef.current) return;
-    chartRef.current.setOption(buildOption(coreRef.current, periods, view), { notMerge: true });
+    if (state !== "ready" || !chartRef.current) return;
+    chartRef.current.setOption(buildOption(periods, view), { notMerge: true });
   }, [view, periods, state]);
 
   return (
@@ -269,7 +240,7 @@ export function LeverageChart({ periods }: { periods: PeriodMetrics[] }) {
         <div
           role="group"
           aria-label="Chart metric view"
-          className="inline-flex rounded-md border border-[#23272E] bg-[#0A0B0D] p-0.5"
+          className="inline-flex rounded-md border border-[#222228] bg-[#09090B] p-0.5"
         >
           {VIEWS.map((item) => {
             const active = view === item.id;
@@ -279,10 +250,10 @@ export function LeverageChart({ periods }: { periods: PeriodMetrics[] }) {
                 type="button"
                 onClick={() => setView(item.id)}
                 className={cn(
-                  "rounded px-2.5 py-1 font-mono text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]",
+                  "rounded px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4F4F5]/70",
                   active
-                    ? "bg-[#16191E] text-[#2DD4BF] shadow-[inset_0_0_0_1px_rgba(45,212,191,0.3)]"
-                    : "text-[#8B929C] hover:text-[#E6E8EB]",
+                    ? "bg-[#16161B] text-[#F4F4F5] shadow-[inset_0_0_0_1px_#2E2E36]"
+                    : "text-[#71717A] hover:text-[#D4D4D8]",
                 )}
               >
                 {item.label}
@@ -290,7 +261,7 @@ export function LeverageChart({ periods }: { periods: PeriodMetrics[] }) {
             );
           })}
         </div>
-        <span className="font-mono text-[11px] text-[#8B929C]">
+        <span className="font-mono text-[11px] text-[#71717A]">
           Null values render as gaps · source: kernel calculations
         </span>
       </div>

@@ -8,13 +8,11 @@ import type { Plan } from "@/lib/types";
 export function PlanCard({ plan, view }: { plan: Plan | null; view: RunView }) {
   if (!plan) {
     return (
-      <Card className="border-[#23272E] bg-[#111317] text-[#E6E8EB]">
-        <CardHeader className="border-[#23272E]">
-          <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[#8B929C]">
-            Plan
-          </CardTitle>
+      <Card className="border-[#222228] bg-[#101013] text-[#F4F4F5]">
+        <CardHeader className="border-[#222228]">
+          <CardTitle className="text-[13px] font-medium text-[#A1A1AA]">Plan</CardTitle>
         </CardHeader>
-        <CardContent className="text-xs text-[#8B929C]">
+        <CardContent className="text-xs text-[#71717A]">
           {view.planInvalid
             ? "The plan event had an unrecognised shape and is not shown."
             : "Waiting for the planner..."}
@@ -34,27 +32,25 @@ export function PlanCard({ plan, view }: { plan: Plan | null; view: RunView }) {
   ];
 
   return (
-    <Card className="border-[#23272E] bg-[#111317] text-[#E6E8EB]" data-testid="plan-card">
-      <CardHeader className="flex flex-wrap items-center justify-between gap-2 border-[#23272E]">
-        <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[#8B929C]">
-          Plan
-        </CardTitle>
-        <span className="font-mono text-[11px] tabular-nums text-[#8B929C]">
+    <Card className="border-[#222228] bg-[#101013] text-[#F4F4F5]" data-testid="plan-card">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-2 border-[#222228]">
+        <CardTitle className="text-[13px] font-medium text-[#A1A1AA]">Plan</CardTitle>
+        <span className="font-mono text-[11px] tabular-nums text-[#71717A]">
           {ordered.filter(done).length} / {ordered.length} tasks complete
         </span>
       </CardHeader>
       <CardContent className="space-y-3">
-        <p className="text-sm leading-relaxed text-[#E6E8EB]" data-testid="plan-rationale">
+        <p className="text-sm leading-relaxed text-[#F4F4F5]" data-testid="plan-rationale">
           {plan.rationale}
         </p>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-[#8B929C]">Focus metrics:</span>
+          <span className="text-[#A1A1AA]">Focus metrics:</span>
           {plan.focus_metrics.map((m) => (
             <Badge
               key={m}
-              variant="accent"
-              className="normal-case tracking-normal"
+              variant="default"
+              className="border-[#222228] bg-[#16161B] font-sans text-[11px] font-medium normal-case tracking-normal text-[#D4D4D8]"
               data-testid="focus-chip"
             >
               {metricLabel(m)}
@@ -62,7 +58,7 @@ export function PlanCard({ plan, view }: { plan: Plan | null; view: RunView }) {
           ))}
         </div>
 
-        <ol className="space-y-1.5 rounded border border-[#23272E] bg-[#0A0B0D]/60 p-2.5">
+        <ol className="space-y-1.5 rounded-md border border-[#222228] bg-[#09090B] p-2.5">
           {ordered.map((t) => {
             const isDone = done(t);
             return (
@@ -74,25 +70,25 @@ export function PlanCard({ plan, view }: { plan: Plan | null; view: RunView }) {
               >
                 <span
                   className={`inline-block size-1.5 shrink-0 rounded-full ${
-                    isDone ? "bg-[#2DD4BF]" : "bg-[#525A68]"
+                    isDone ? "bg-[#34D399]" : "bg-[#52525B]"
                   }`}
                   aria-hidden="true"
                 />
-                <span className="font-mono font-medium text-[#E6E8EB]">{t.task_id}</span>
-                <span className="text-[#C8CDD5]">
+                <span className="font-mono font-medium text-[#F4F4F5]">{t.task_id}</span>
+                <span className="text-[#D4D4D8]">
                   {t.kind === "analyze_issuer"
                     ? `Analyse ${t.issuer_id ?? "?"}`
                     : `Compare ${plan.issuer_ids.join(", ")}`}
                 </span>
-                <span className={`font-mono ${isDone ? "text-[#2DD4BF]" : "text-[#8B929C]"}`}>
+                <span className={`font-mono ${isDone ? "text-[#34D399]" : "text-[#71717A]"}`}>
                   {isDone ? "[done]" : "[pending]"}
                 </span>
                 {t.depends_on.length ? (
-                  <span className="font-mono text-[11px] text-[#8B929C]">
+                  <span className="font-mono text-[11px] text-[#71717A]">
                     depends on {t.depends_on.join(", ")}
                   </span>
                 ) : (
-                  <span className="font-mono text-[11px] text-[#8B929C]">runs in parallel</span>
+                  <span className="font-mono text-[11px] text-[#71717A]">runs in parallel</span>
                 )}
               </li>
             );

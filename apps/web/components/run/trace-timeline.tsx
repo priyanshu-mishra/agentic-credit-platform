@@ -13,9 +13,9 @@ type Span = {
 };
 
 const COLOR = {
-  node: "bg-[#64748B]",
-  tool: "bg-[#2DD4BF]",
-  model: "bg-[#F59E0B]",
+  node: "bg-[#A1A1AA]",
+  tool: "bg-[#60A5FA]",
+  model: "bg-[#FBBF24]",
 } as const;
 
 /** CSS waterfall from event timestamps and durations. No hidden reasoning is shown, only spans and usage. */
@@ -65,53 +65,55 @@ export function TraceTimeline({ view }: { view: RunView }) {
   const total = Math.max(1, Math.max(view.t1, ...spans.map((s) => s.end)) - t0);
 
   return (
-    <Card className="border-[#23272E] bg-[#111317] text-[#E6E8EB]" data-testid="trace-timeline">
-      <CardHeader className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-[#23272E]">
-        <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[#8B929C]">
-          Trace
-        </CardTitle>
-        <span className="font-mono text-xs tabular-nums text-[#8B929C]">
+    <Card
+      id="trace"
+      className="scroll-mt-16 border-[#222228] bg-[#101013] text-[#F4F4F5]"
+      data-testid="trace-timeline"
+    >
+      <CardHeader className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-[#222228]">
+        <CardTitle className="text-[13px] font-medium text-[#A1A1AA]">Trace</CardTitle>
+        <span className="font-mono text-xs tabular-nums text-[#71717A]">
           Total {fmtMs(spans.length ? total : null)} / {view.calls} model call(s) /{" "}
           {view.tokens.toLocaleString("en-US")} tokens
           {view.unknownTokenCalls ? ` (+${view.unknownTokenCalls} unknown)` : ""} / cost{" "}
           {view.costUnknown ? "unknown" : `$${view.costTotal}`}
         </span>
-        <span className="ml-auto flex items-center gap-3 text-[11px] text-[#8B929C]">
+        <span className="ml-auto flex items-center gap-3 text-[11px] text-[#A1A1AA]">
           <span className="inline-flex items-center gap-1.5">
-            <i className="inline-block size-2 rounded-xs bg-[#64748B]" aria-hidden="true" />
+            <i className="inline-block size-2 rounded-xs bg-[#A1A1AA]" aria-hidden="true" />
             node
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <i className="inline-block size-2 rounded-xs bg-[#2DD4BF]" aria-hidden="true" />
+            <i className="inline-block size-2 rounded-xs bg-[#60A5FA]" aria-hidden="true" />
             tool
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <i className="inline-block size-2 rounded-xs bg-[#F59E0B]" aria-hidden="true" />
+            <i className="inline-block size-2 rounded-xs bg-[#FBBF24]" aria-hidden="true" />
             model
           </span>
         </span>
       </CardHeader>
       <CardContent>
         {spans.length === 0 ? (
-          <p className="text-xs text-[#8B929C]">No spans yet.</p>
+          <p className="text-xs text-[#71717A]">No spans yet.</p>
         ) : (
           <ol className="space-y-1" aria-label="Span waterfall">
             {spans.map((s) => (
               <li
                 key={s.key}
-                className="grid grid-cols-[8rem_1fr] items-center gap-2 rounded px-1 py-0.5 text-xs transition-colors hover:bg-[#16191E] md:grid-cols-[14rem_1fr_16rem]"
+                className="grid grid-cols-[8rem_1fr] items-center gap-2 rounded px-1 py-0.5 text-xs transition-colors hover:bg-[#16161B] md:grid-cols-[14rem_1fr_16rem]"
                 data-testid="trace-row"
                 data-kind={s.kind}
               >
                 <span
-                  className="truncate font-mono text-[#E6E8EB]"
+                  className="truncate font-mono text-[#F4F4F5]"
                   title={`${s.label}${s.branch ? ` [${s.branch}]` : ""}`}
                 >
                   {s.label}
-                  {s.branch ? <span className="text-[#8B929C]"> [{s.branch}]</span> : null}
+                  {s.branch ? <span className="text-[#71717A]"> [{s.branch}]</span> : null}
                 </span>
                 <span
-                  className="relative h-2.5 overflow-hidden rounded-xs border border-[#23272E]/80 bg-[#0A0B0D]"
+                  className="relative h-2.5 overflow-hidden rounded-xs border border-[#222228] bg-[#09090B]"
                   aria-hidden="true"
                 >
                   <span
@@ -122,7 +124,7 @@ export function TraceTimeline({ view }: { view: RunView }) {
                     }}
                   />
                 </span>
-                <span className="col-span-2 truncate pl-[8.5rem] font-mono text-[11px] tabular-nums text-[#8B929C] md:col-span-1 md:pl-0 md:text-right">
+                <span className="col-span-2 truncate pl-[8.5rem] font-mono text-[11px] tabular-nums text-[#71717A] md:col-span-1 md:pl-0 md:text-right">
                   {s.detail}
                 </span>
               </li>

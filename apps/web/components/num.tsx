@@ -12,19 +12,19 @@ export function Num({ output, unit, warnings = [] }: { output: string | null; un
         data-raw={output ?? "null"}
         className={
           f.isNull
-            ? "font-mono tabular-nums text-[#8B929C]"
-            : "font-mono font-semibold tabular-nums text-[#E6E8EB]"
+            ? "font-mono tabular-nums text-[#71717A]"
+            : "font-mono font-semibold tabular-nums text-[#F4F4F5]"
         }
       >
         {f.text}
       </span>
       {warnings.map((w) => (
-        <Badge key={w} variant="warning" className="normal-case tracking-normal" title={w}>
+        <Badge key={w} variant="warning" title={w}>
           Warning: {warningText(w)}
         </Badge>
       ))}
       {f.isNull && warnings.length === 0 ? (
-        <span className="text-xs text-[#8B929C]">(no value reported)</span>
+        <span className="text-xs text-[#71717A]">(no value reported)</span>
       ) : null}
     </span>
   );

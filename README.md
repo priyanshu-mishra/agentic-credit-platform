@@ -64,18 +64,25 @@ flowchart LR
 
 ## Workbench Tour
 
-### 1. Issuer Credit Analytics & Lineage Drill-Down (`/issuers/[id]`)
+### 1. Multi-Agent Harness Studio & Eval Matrix (`/harness`)
+Dispatch 1 to 4 concurrent multi-agent research runs in parallel with institutional workflow presets (*Peer credit matrix*, *Temporal as-of sensitivity*, *Single-issuer deep verification*), shared token/call/deadline budget guardrails, live swarm monitoring, ECharts telemetry, and a deterministic verification audit matrix.
+
+<p align="center">
+  <img src="docs/assets/aegis-harness.png" alt="Aegis Multi-Agent Harness Studio with Parallel Batch Launcher and ECharts Eval Matrix" width="100%" />
+</p>
+
+### 2. Issuer Credit Analytics & Lineage Drill-Down (`/issuers/[id]`)
 Eight-period credit trajectory charts (ECharts: Gross/Net Leverage, Interest Coverage, Free Cash Flow) paired with a tabular-numeral metric matrix. Every single cell links directly to its immutable `calculation_id` and SEC/ESEF XBRL source facts.
 
 <p align="center">
   <img src="docs/assets/aegis-issuer-metrics.png" alt="UPS 8-Period Credit Metrics and ECharts Trajectory" width="100%" />
 </p>
 
-### 2. Live Multi-Agent Run, Verification & Approval Gate (`/research/[runId]`)
-Watch the 2D DAG and 3D Agent Constellation update from the same event reducer, inspect parallel analyst lanes and tool calls, trace token/latency waterfalls, drill into SEC filing evidence via the keyboard-accessible Evidence Drawer, and sign off on the exact `revision_hash`.
+### 3. Fail-Closed Human Approval Queue (`/approvals`) & Live Run View (`/research/[runId]`)
+Review verified draft revisions, inspect claim counts and check outcomes, and sign off or reject exact SHA-256 `revision_hash` artifacts directly from the queue or inside the live run workspace.
 
 <p align="center">
-  <img src="docs/assets/aegis-live-run.png" alt="Live Multi-Agent Credit Comparison Run View" width="100%" />
+  <img src="docs/assets/aegis-approvals.png" alt="Aegis Fail-Closed Human Approval Queue" width="100%" />
 </p>
 
 ---

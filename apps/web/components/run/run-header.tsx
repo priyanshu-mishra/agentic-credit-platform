@@ -34,12 +34,12 @@ function BudgetBar({ used, max }: { used: number; max: number }) {
   const high = pct >= 80;
   return (
     <div
-      className="mt-1.5 h-[3px] w-full overflow-hidden rounded-full bg-[#23272E]"
+      className="mt-1.5 h-[3px] w-full overflow-hidden rounded-full bg-[#222228]"
       aria-hidden="true"
     >
       <div
         className={`h-full rounded-full transition-all duration-200 ${
-          high ? "bg-[#F59E0B]" : "bg-[#2DD4BF]"
+          high ? "bg-[#FBBF24]" : "bg-[#A1A1AA]"
         }`}
         style={{ width: `${pct}%` }}
       />
@@ -83,23 +83,23 @@ export function RunHeader({
 
   return (
     <header
-      className="space-y-3 rounded-md border border-[#23272E] bg-[#111317] p-4 text-[#E6E8EB]"
+      className="space-y-3.5 rounded-lg border border-[#222228] bg-[#101013] p-4 text-[#F4F4F5]"
       data-testid="run-header"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#E6E8EB]">
+        <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#F4F4F5]">
           <span>Run</span>
-          <span className="font-mono text-xs text-[#C8CDD5]">{run.run_id}</span>
+          <span className="font-mono text-xs text-[#A1A1AA]">{run.run_id}</span>
         </h2>
         <CopyButton value={run.run_id} label="Copy ID" />
         <Badge variant={STATUS_VARIANT(status)} data-testid="run-status">
           {STATUS_LABEL[status] ?? status}
         </Badge>
-        <Badge variant={run.mode === "fixture" ? "accent" : "warning"} data-testid="run-mode">
+        <Badge variant={run.mode === "fixture" ? "default" : "warning"} data-testid="run-mode">
           {run.mode === "fixture" ? "FIXTURE MODE" : `LIVE MODEL ${run.model ?? "UNKNOWN"}`}
         </Badge>
         <span
-          className="ml-auto inline-flex items-center gap-1.5 font-mono text-xs text-[#8B929C]"
+          className="ml-auto inline-flex items-center gap-1.5 font-mono text-xs text-[#A1A1AA]"
           data-testid="conn-state"
           aria-live="polite"
         >
@@ -108,29 +108,27 @@ export function RunHeader({
         </span>
       </div>
 
-      <p className="text-sm leading-relaxed text-[#E6E8EB]">{run.question}</p>
+      <p className="text-sm leading-relaxed text-[#F4F4F5]">{run.question}</p>
 
-      <dl className="grid grid-cols-2 gap-3 rounded border border-[#23272E] bg-[#16191E]/70 p-3 text-xs md:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 rounded-md border border-[#222228] bg-[#16161B] p-3 text-xs md:grid-cols-4">
         <div>
-          <dt className="text-[11px] uppercase tracking-wider text-[#8B929C]">Issuers</dt>
-          <dd className="mt-0.5 font-mono text-[#E6E8EB]">{run.issuer_ids.join(", ")}</dd>
+          <dt className="text-xs font-medium text-[#71717A]">Issuers</dt>
+          <dd className="mt-0.5 font-mono text-[#F4F4F5]">{run.issuer_ids.join(", ")}</dd>
         </div>
         <div>
-          <dt className="text-[11px] uppercase tracking-wider text-[#8B929C]">As-of</dt>
-          <dd className="mt-0.5 font-mono tabular-nums text-[#E6E8EB]">{fmtTime(run.as_of)}</dd>
+          <dt className="text-xs font-medium text-[#71717A]">As-of</dt>
+          <dd className="mt-0.5 font-mono tabular-nums text-[#F4F4F5]">{fmtTime(run.as_of)}</dd>
         </div>
         <div>
-          <dt className="text-[11px] uppercase tracking-wider text-[#8B929C]">
-            Model calls (budget)
-          </dt>
-          <dd className="mt-0.5 font-mono tabular-nums text-[#E6E8EB]" data-testid="budget-calls">
+          <dt className="text-xs font-medium text-[#71717A]">Model calls (budget)</dt>
+          <dd className="mt-0.5 font-mono tabular-nums text-[#F4F4F5]" data-testid="budget-calls">
             {calls} / {maxCalls}
           </dd>
           <BudgetBar used={calls} max={maxCalls} />
         </div>
         <div>
-          <dt className="text-[11px] uppercase tracking-wider text-[#8B929C]">Tokens (budget)</dt>
-          <dd className="mt-0.5 font-mono tabular-nums text-[#E6E8EB]" data-testid="budget-tokens">
+          <dt className="text-xs font-medium text-[#71717A]">Tokens (budget)</dt>
+          <dd className="mt-0.5 font-mono tabular-nums text-[#F4F4F5]" data-testid="budget-tokens">
             {tokenText}
           </dd>
           <BudgetBar used={tokens} max={maxTokens} />
@@ -139,13 +137,15 @@ export function RunHeader({
 
       <div className="space-y-2">
         <AgentGraph2D topology={graph} />
-        <details className="group rounded border border-[#23272E] bg-[#0A0B0D]/70" open>
-          <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#8B929C] transition-colors hover:text-[#E6E8EB]">
-            <span>3D Agent Constellation</span>
-            <span className="text-[10px] text-[#8B929C] group-open:hidden">Expand</span>
-            <span className="hidden text-[10px] text-[#8B929C] group-open:inline">Collapse</span>
+        <details className="group rounded-md border border-[#222228] bg-[#09090B]" open>
+          <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]">
+            <span>3D agent constellation</span>
+            <span className="font-mono text-[11px] text-[#71717A] group-open:hidden">Expand</span>
+            <span className="hidden font-mono text-[11px] text-[#71717A] group-open:inline">
+              Collapse
+            </span>
           </summary>
-          <div className="border-t border-[#23272E] p-1">
+          <div className="border-t border-[#222228] p-1">
             <ConstellationDynamic topology={graph} height={180} />
           </div>
         </details>
@@ -154,26 +154,26 @@ export function RunHeader({
       {run.error ? (
         <p
           role="alert"
-          className="rounded border border-[#F87171]/40 bg-[#F87171]/10 p-2.5 text-xs text-[#F87171]"
+          className="rounded border border-[#F87171]/35 bg-[#F87171]/10 p-2.5 text-xs text-[#F87171]"
         >
           Run error: {run.error}
         </p>
       ) : null}
       {status === "cancelled" ? (
-        <p className="rounded border border-[#23272E] bg-[#16191E] p-2.5 text-xs text-[#C8CDD5]">
+        <p className="rounded border border-[#222228] bg-[#16161B] p-2.5 text-xs text-[#A1A1AA]">
           This run was cancelled. Partial results below are not a published report.
         </p>
       ) : null}
       {refreshError ? (
         <p
           role="alert"
-          className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-2.5 text-xs text-[#F59E0B]"
+          className="rounded border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-2.5 text-xs text-[#FBBF24]"
         >
           Could not refresh run state: {refreshError}. Showing the last known state.
         </p>
       ) : null}
       {malformed > 0 ? (
-        <p className="font-mono text-xs text-[#F59E0B]">
+        <p className="font-mono text-xs text-[#FBBF24]">
           {malformed} malformed event(s) ignored.
         </p>
       ) : null}

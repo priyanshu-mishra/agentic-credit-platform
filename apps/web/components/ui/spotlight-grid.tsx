@@ -11,12 +11,11 @@ export function SpotlightGrid({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-xl border border-[#23272E] bg-[#0D0F13]",
+        "relative overflow-hidden rounded-md border border-[#222228] bg-[#09090B]",
         className,
       )}
     >
-      <div aria-hidden="true" className="aegis-grid-bg pointer-events-none absolute inset-0 opacity-70" />
-      <div aria-hidden="true" className="aegis-spotlight pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="aegis-grid-bg pointer-events-none absolute inset-0 opacity-60" />
       <div className="relative z-10">{children}</div>
     </div>
   );

@@ -3,49 +3,79 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
+type NavIconKind = "overview" | "research" | "harness" | "approvals" | "traces" | "issuers";
+
 type NavItem = {
   href: string;
   label: string;
   exact?: boolean;
-  icon: "overview" | "research" | "issuers";
+  icon: NavIconKind;
 };
 
-const ACTIVE: NavItem[] = [
+const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Overview", exact: true, icon: "overview" },
   { href: "/research", label: "Research", icon: "research" },
+  { href: "/harness", label: "Harness", icon: "harness" },
+  { href: "/approvals", label: "Approvals", icon: "approvals" },
+  { href: "/traces", label: "Traces", icon: "traces" },
   { href: "/issuers", label: "Issuers", icon: "issuers" },
 ];
 
-const LATER = ["Portfolio", "Approvals", "Traces", "Evaluations"];
-
-function NavIcon({ kind, active }: { kind: NavItem["icon"]; active: boolean }) {
-  const cls = cn("h-4 w-4 shrink-0 transition-colors", active ? "text-[#2DD4BF]" : "text-[#8B929C] group-hover:text-[#E6E8EB]");
-  if (kind === "overview") {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className={cls}>
-        <rect x="2" y="2" width="5" height="5" rx="1" />
-        <rect x="9" y="2" width="5" height="5" rx="1" />
-        <rect x="2" y="9" width="5" height="5" rx="1" />
-        <rect x="9" y="9" width="5" height="5" rx="1" />
-      </svg>
-    );
-  }
-  if (kind === "research") {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className={cls}>
-        <path d="M3 3.5h10M3 7h7M3 10.5h5" strokeLinecap="round" />
-        <circle cx="11.5" cy="11" r="2.25" />
-        <path d="m13.2 12.7 1.3 1.3" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className={cls}>
-      <path d="M2.5 13.5h11" strokeLinecap="round" />
-      <path d="M4 13.5V4.5l4-2 4 2v9" strokeLinejoin="round" />
-      <path d="M6.5 7h3M6.5 9.5h3" strokeLinecap="round" />
-    </svg>
+function NavIcon({ kind, active }: { kind: NavIconKind; active: boolean }) {
+  const cls = cn(
+    "h-[15px] w-[15px] shrink-0 transition-[color] duration-150",
+    active ? "text-[#F4F4F5]" : "text-[#71717A] group-hover:text-[#A1A1AA]",
   );
+
+  switch (kind) {
+    case "overview":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+          <rect x="2" y="2" width="5" height="5" rx="1" />
+          <rect x="9" y="2" width="5" height="5" rx="1" />
+          <rect x="2" y="9" width="5" height="5" rx="1" />
+          <rect x="9" y="9" width="5" height="5" rx="1" />
+        </svg>
+      );
+    case "research":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+          <path d="M3 3.5h10M3 7h7M3 10.5h5" strokeLinecap="round" />
+          <circle cx="11.5" cy="11" r="2.25" />
+          <path d="m13.2 12.7 1.3 1.3" strokeLinecap="round" />
+        </svg>
+      );
+    case "harness":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+          <circle cx="3.5" cy="8" r="1.5" />
+          <circle cx="12.5" cy="4" r="1.5" />
+          <circle cx="12.5" cy="12" r="1.5" />
+          <path d="M5 7.4 11 4.6M5 8.6l6 2.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "approvals":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+          <path d="M8 2 3 4v4c0 3 2.1 5.2 5 6 2.9-.8 5-3 5-6V4L8 2Z" strokeLinejoin="round" />
+          <path d="m5.8 8.2 1.5 1.5 3-3.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "traces":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+          <path d="M2 8h2.5l1.5-3.5 2.5 7 1.5-3.5H14" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "issuers":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className={cls}>
+          <path d="M2.5 13.5h11" strokeLinecap="round" />
+          <path d="M4 13.5V4.5l4-2 4 2v9" strokeLinejoin="round" />
+          <path d="M6.5 7h3M6.5 9.5h3" strokeLinecap="round" />
+        </svg>
+      );
+  }
 }
 
 export function Nav() {
@@ -53,59 +83,39 @@ export function Nav() {
   return (
     <nav
       aria-label="Primary"
-      className="shrink-0 border-b border-[#23272E] bg-[#0D0F13] px-2 py-2 md:w-52 md:border-b-0 md:border-r md:px-2.5 md:py-3"
+      className="shrink-0 border-b border-[#222228] bg-[#09090B] px-2 py-2 md:w-52 md:border-b-0 md:border-r md:px-2.5 md:py-3"
     >
-      <div className="mb-2 hidden px-2 text-[10px] font-semibold uppercase tracking-widest text-[#8B929C] md:block">
+      <div className="mb-2 hidden px-2.5 text-[13px] font-medium text-[#71717A] md:block">
         Workbench
       </div>
-      <ul className="flex gap-1 overflow-x-auto text-sm md:block md:space-y-0.5">
-        {ACTIVE.map((i) => {
-          const on = i.exact ? path === i.href : path === i.href || path.startsWith(`${i.href}/`);
+      <ul className="flex gap-1 overflow-x-auto text-[13px] md:block md:space-y-0.5">
+        {NAV_ITEMS.map((item) => {
+          const on = item.exact ? path === item.href : path === item.href || path.startsWith(`${item.href}/`);
           return (
-            <li key={i.href}>
+            <li key={item.href}>
               <Link
-                href={i.href}
+                href={item.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "group relative flex items-center gap-2.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm transition-colors duration-150",
+                  "group relative flex items-center gap-2.5 whitespace-nowrap rounded px-2.5 py-1.5 text-[13px] transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
                   on
-                    ? "bg-[#16191E] font-medium text-[#E6E8EB] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]"
-                    : "text-[#8B929C] hover:bg-[#111317] hover:text-[#E6E8EB]",
+                    ? "bg-[#18181E] font-medium text-[#F4F4F5]"
+                    : "text-[#A1A1AA] hover:bg-[#101013] hover:text-[#F4F4F5]",
                 )}
               >
                 {on ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-y-1.5 left-0 hidden w-0.5 rounded-r bg-[#2DD4BF] md:block"
+                    className="absolute inset-y-1.5 left-0 hidden w-0.5 rounded-r bg-[#FAFAFA] md:block"
                   />
                 ) : null}
-                <NavIcon kind={i.icon} active={on} />
-                <span>{i.label}</span>
+                <NavIcon kind={item.icon} active={on} />
+                <span>{item.label}</span>
               </Link>
             </li>
           );
         })}
       </ul>
-      <div className="mt-4 hidden border-t border-[#23272E] pt-3 md:block">
-        <div className="mb-1.5 px-2 text-[10px] font-semibold uppercase tracking-widest text-[#8B929C]">
-          Roadmap
-        </div>
-        <ul className="space-y-0.5 text-sm">
-          {LATER.map((label) => (
-            <li key={label}>
-              <a
-                role="link"
-                aria-disabled="true"
-                tabIndex={0}
-                className="flex cursor-not-allowed items-center justify-between whitespace-nowrap rounded-md px-2.5 py-1.5 text-[#8B929C]/70"
-              >
-                <span>{label}</span>
-                <span className="font-mono text-[10px] text-[#8B929C]/60">later</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
     </nav>
   );
 }

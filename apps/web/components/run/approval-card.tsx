@@ -70,11 +70,15 @@ export function ApprovalCard({
   return (
     <Card
       data-testid="approval-card"
-      className={waiting ? "border-[#F59E0B]/40" : undefined}
+      className={
+        waiting
+          ? "border-[#FBBF24]/50 bg-[#141418] text-[#F4F4F5]"
+          : "border-[#222228] bg-[#101013] text-[#F4F4F5]"
+      }
     >
-      <CardHeader className="flex flex-wrap items-center justify-between gap-2">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-2 border-[#222228]">
         <div className="flex items-center gap-2">
-          <CardTitle>Approval</CardTitle>
+          <CardTitle className="text-sm font-semibold text-[#F4F4F5]">Approval</CardTitle>
           <Badge variant={waiting ? "warning" : "muted"}>
             {waiting ? "DECISION NEEDED" : "NOT ACTIONABLE"}
           </Badge>
@@ -84,7 +88,7 @@ export function ApprovalCard({
 
       <CardContent className="space-y-3">
         {waiting ? (
-          <div className="flex items-start gap-2 rounded-md border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-3 py-2 text-xs text-[#FBBF24]">
+          <div className="flex items-start gap-2 rounded-md border border-[#FBBF24]/30 bg-[#FBBF24]/[0.06] px-3 py-2 text-xs text-[#FBBF24]">
             <svg
               aria-hidden="true"
               viewBox="0 0 16 16"
@@ -102,14 +106,12 @@ export function ApprovalCard({
 
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#8B929C]">
-              Exact revision to approve
-            </p>
+            <p className="text-xs font-medium text-[#A1A1AA]">Exact revision to approve</p>
             {revisionHash ? <CopyButton value={revisionHash} label="Copy hash" /> : null}
           </div>
-          <div className="rounded-md border border-[#23272E] bg-[#0A0B0D] px-2.5 py-2">
+          <div className="rounded-md border border-[#222228] bg-[#09090B] px-2.5 py-2">
             <p
-              className="break-all font-mono text-xs text-[#E6E8EB]"
+              className="break-all font-mono text-xs text-[#F4F4F5]"
               data-testid="approval-hash"
             >
               {revisionHash ?? "none yet"}
@@ -119,7 +121,7 @@ export function ApprovalCard({
 
         <div className="space-y-1.5">
           <label
-            className="block text-xs font-medium text-[#C8CDD5]"
+            className="block text-xs font-medium text-[#A1A1AA]"
             htmlFor="reject-reason"
           >
             Reason (required to reject)
@@ -132,6 +134,7 @@ export function ApprovalCard({
             disabled={!enabled}
             maxLength={1000}
             placeholder="Document rationale for rejection or sign-off notes..."
+            className="border-[#222228] bg-[#16161B] text-xs text-[#F4F4F5] placeholder:text-[#71717A] focus-visible:border-[#52525B] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F4F4F5]/50"
           />
         </div>
 
@@ -158,8 +161,8 @@ export function ApprovalCard({
             data-testid="approval-message"
             className={
               msg.kind === "error"
-                ? "rounded-md border border-[#F87171]/40 bg-[#F87171]/10 px-3 py-2 text-xs text-[#FCA5A5]"
-                : "rounded-md border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-3 py-2 text-xs text-[#2DD4BF]"
+                ? "rounded-md border border-[#F87171]/35 bg-[#F87171]/10 px-3 py-2 text-xs text-[#F87171]"
+                : "rounded-md border border-[#34D399]/35 bg-[#34D399]/10 px-3 py-2 text-xs text-[#34D399]"
             }
           >
             {msg.text}
@@ -170,29 +173,27 @@ export function ApprovalCard({
           <>
             <Separator />
             <div className="space-y-1.5">
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8B929C]">
+              <h3 className="text-[13px] font-medium text-[#A1A1AA]">
                 Approval history ({approvals.length})
               </h3>
               <ul className="space-y-1.5 text-xs" aria-label="Decisions">
                 {approvals.map((a) => (
                   <li
                     key={`${a.revision_hash}-${a.decided_at}`}
-                    className="rounded-md border border-[#23272E] bg-[#16191E] px-2.5 py-2"
+                    className="rounded-md border border-[#222228] bg-[#16161B] px-2.5 py-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5">
                         <Badge variant={a.decision === "approve" ? "accent" : "danger"}>
                           {a.decision.toUpperCase()}
                         </Badge>
-                        <span className="font-medium text-[#E6E8EB]">{a.reviewer}</span>
+                        <span className="font-medium text-[#F4F4F5]">{a.reviewer}</span>
                       </div>
-                      <span className="font-mono text-[11px] tabular-nums text-[#8B929C]">
+                      <span className="font-mono text-[11px] tabular-nums text-[#71717A]">
                         {fmtTime(a.decided_at)}
                       </span>
                     </div>
-                    {a.reason ? (
-                      <p className="mt-1 text-[#C8CDD5]">{a.reason}</p>
-                    ) : null}
+                    {a.reason ? <p className="mt-1 text-[#D4D4D8]">{a.reason}</p> : null}
                   </li>
                 ))}
               </ul>
