@@ -180,18 +180,38 @@ test("issuer page: table with calculation links, chart and error state", async (
   expect(g.consoleErrors.filter((e) => !e.includes("404"))).toEqual([]);
 });
 
+test("reduced motion uses static constellation fallback with zero console errors", async ({ page }) => {
+  const g = guard(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByTestId("constellation-svg-fallback")).toBeVisible({ timeout: 10_000 });
+  await page.goto(`/research/${rid(1)}`);
+  await expect(page.getByTestId("constellation-svg-fallback")).toBeVisible({ timeout: 10_000 });
+  expect(g.blocked).toEqual([]);
+  expect(g.consoleErrors).toEqual([]);
+});
+
 test("screenshots at 1440x900 and 390x844", async ({ page }) => {
   const dir = path.join(__dirname, "..", "test-results", "screenshots");
   fs.mkdirSync(dir, { recursive: true });
   for (const [w, h] of [[1440, 900], [390, 844]]) {
     await page.setViewportSize({ width: w, height: h });
+    await page.goto("/");
+    await expect(page.locator("canvas").or(page.getByTestId("constellation-svg-fallback")).first()).toBeVisible({ timeout: 10_000 });
+    await page.screenshot({ path: path.join(dir, `home-${w}x${h}.png`), fullPage: true });
     await page.goto("/research");
     await expect(page.getByRole("table", { name: "Recent runs" })).toBeVisible();
     await page.screenshot({ path: path.join(dir, `research-${w}x${h}.png`), fullPage: true });
     await page.goto(`/research/${rid(1)}`);
     await expect(page.getByTestId("conn-state")).toContainText("live");
     await expect(page.getByTestId("report-view")).toBeVisible();
+    await expect(page.locator("canvas").or(page.getByTestId("constellation-svg-fallback")).first()).toBeVisible({ timeout: 10_000 });
     await page.screenshot({ path: path.join(dir, `run-${w}x${h}.png`), fullPage: true });
+    if (w === 1440) {
+      await page.goto("/issuers/UPS");
+      await expect(page.getByTestId("leverage-chart")).toHaveAttribute("data-state", "ready");
+      await page.screenshot({ path: path.join(dir, `issuer-ups-${w}x${h}.png`), fullPage: true });
+    }
     if (w === 390) expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   }
 });

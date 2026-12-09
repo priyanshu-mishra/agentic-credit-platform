@@ -13,3 +13,6 @@ minimumReleaseAgeExclude:
   - next@16.5.1
   - '@next/eslint-plugin-next@16.5.1'
   - eslint-config-next@16.5.1
+  - framer-motion@15.0.2
+  - motion-dom@15.0.2
+  - motion@15.0.2

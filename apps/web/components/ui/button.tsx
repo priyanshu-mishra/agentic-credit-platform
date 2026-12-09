@@ -4,16 +4,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-1 rounded border px-3 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50",
+  "inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45",
   {
     variants: {
       variant: {
-        primary: "border-teal-800 bg-teal-700 text-white hover:bg-teal-800",
-        outline: "border-slate-400 bg-white text-slate-900 hover:bg-slate-100",
-        danger: "border-red-800 bg-white text-red-800 hover:bg-red-50",
-        ghost: "border-transparent bg-transparent text-slate-800 hover:bg-slate-100",
+        primary:
+          "border-[#2DD4BF] bg-[#2DD4BF] text-[#0A0B0D] font-semibold hover:bg-[#5EEAD4] hover:border-[#5EEAD4] active:bg-[#14B8A6]",
+        outline:
+          "border-[#2D333D] bg-[#16191E] text-[#E6E8EB] hover:border-[#3E4652] hover:bg-[#1C2027]",
+        danger:
+          "border-[#F87171]/45 bg-[#F87171]/10 text-[#FCA5A5] hover:border-[#F87171]/70 hover:bg-[#F87171]/20",
+        ghost:
+          "border-transparent bg-transparent text-[#8B929C] hover:bg-[#16191E] hover:text-[#E6E8EB]",
       },
-      size: { default: "", sm: "px-2 py-1 text-xs" },
+      size: {
+        default: "",
+        sm: "px-2.5 py-1 text-xs",
+      },
     },
     defaultVariants: { variant: "outline", size: "default" },
   },
