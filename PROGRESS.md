@@ -140,8 +140,11 @@ Owner merges PR #1. Then plan M2 in plan mode: DHL Group and Deutsche Telekom (s
 ### Acceptance status
 M2A-01, M2A-03, M2A-06 true with evidence. M2A-02, 04, 05, 07, 08 false (owner ingests, known answers, timings, independent review). P0 items unchanged.
 
+- Owner SEC ingest (2026-12-08 21:28 CET) stored VZ, CMCSA, FDX; name check passed for all three. ATT has no artifacts (not ingested, or refused by the name check; to be confirmed).
+- `aegis load --issuer VZ CMCSA FDX`: 74,532 facts in 8.6 s wall (rejected only form_not_allowed). Coverage at 2026-11-30: CMCSA 8/8 complete periods, **VZ 0/8 and FDX 0/8** (mapping gaps, to be found in the known-answer pass).
+
 ### Blockers / owner steps
-1. `uv run aegis ingest sec --issuer VZ ATT CMCSA FDX`
+1. `uv run aegis ingest sec --issuer ATT` (report the output if the name check refuses it)
 2. Download DHL and DTE ESEF packages (FY2024, FY2025), then `uv sync --extra esef` and `uv run aegis ingest esef --issuer DHL --file <zip> --published-at <ISO tz> --source-url <https url>`.
 
 ### Next task
