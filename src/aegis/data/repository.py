@@ -38,7 +38,7 @@ issuer_t = sa.Table(
     metadata,
     sa.Column("issuer_id", sa.Text, primary_key=True),
     sa.Column("name", sa.Text, nullable=False),
-    sa.Column("cik", sa.CHAR(10), nullable=False),
+    sa.Column("cik", sa.CHAR(10)),
     sa.Column("lei", sa.Text),
     sa.Column("country", sa.CHAR(2), nullable=False),
     sa.Column("accounting_standard", sa.Text, nullable=False),
@@ -328,12 +328,18 @@ class Repository:
                 .mappings()
                 .one()
             )
+        if str(fact["accession"]).startswith("esef:"):
+            source_url = str(artifact["uri"])
+        elif issuer["cik"] is None:
+            raise ValueError(f"SEC accession {fact['accession']} on issuer without cik")
+        else:
+            source_url = filing_index_url(issuer["cik"], fact["accession"])
         return EvidenceDetail(
             evidence=_evidence(ev),
             fact=_fact(fact),
             filing=_filing(filing),
             artifact=_artifact(artifact),
-            filing_index_url=filing_index_url(issuer["cik"], fact["accession"]),
+            source_url=source_url,
         )
 
 

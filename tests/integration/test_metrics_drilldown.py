@@ -97,7 +97,7 @@ def test_metric_to_evidence_drilldown(client: TestClient, repo: Repository) -> N
         detail = ev.json()
         assert detail["artifact"]["sha256"] in artifact_shas
         assert detail["fact"]["locator"].startswith("/facts/us-gaap/")
-        assert detail["filing_index_url"].startswith("https://www.sec.gov/Archives/edgar/data/1/")
+        assert detail["source_url"].startswith("https://www.sec.gov/Archives/edgar/data/1/")
 
 
 def test_as_of_before_q3_filing_hides_q3(client: TestClient) -> None:

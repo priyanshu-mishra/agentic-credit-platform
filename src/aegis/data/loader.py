@@ -24,7 +24,12 @@ from aegis.contracts.financial import (
 )
 from aegis.contracts.ids import content_id
 from aegis.data.mapping import load_issuers
-from aegis.data.normalize import parse_companyfacts, parse_submissions
+from aegis.data.normalize import (
+    EsefParseError,
+    parse_companyfacts,
+    parse_esef_facts,
+    parse_submissions,
+)
 from aegis.data.repository import Repository, create_repository
 
 
@@ -64,7 +69,6 @@ def load_issuer(repo: Repository, store: RawStoreLike, issuer: IssuerConfig) -> 
                     f"{known.accepted_at.isoformat()} vs {filing.accepted_at.isoformat()}"
                 )
             filings.setdefault(filing.accession, filing)
-    filings_inserted = repo.insert_filings(list(filings.values()))
 
     facts: list[FactRecord] = []
     rejected: Counter[str] = Counter()
@@ -72,6 +76,20 @@ def load_issuer(repo: Repository, store: RawStoreLike, issuer: IssuerConfig) -> 
         result = parse_companyfacts(store.read(art.sha256), issuer, art.sha256, filings)
         facts.extend(result.facts)
         rejected.update(result.rejected)
+
+    # ESEF: one esef_facts artifact yields one filing plus its facts; esef_package
+    # artifacts are stored (above) but never parsed for facts.
+    for art in (a for a in artifacts if a.kind == "esef_facts"):
+        try:
+            filing, esef_result = parse_esef_facts(store.read(art.sha256), issuer, art.sha256)
+        except EsefParseError as exc:
+            raise LoaderError(f"esef_facts {art.sha256[:12]}: {exc}") from exc
+        # No accepted_at conflict check: the accession embeds the facts sha, which covers it.
+        filings.setdefault(filing.accession, filing)
+        facts.extend(esef_result.facts)
+        rejected.update(esef_result.rejected)
+
+    filings_inserted = repo.insert_filings(list(filings.values()))
     facts_inserted = repo.insert_facts(facts)
 
     evidence = [
@@ -101,7 +119,8 @@ def load_issuer(repo: Repository, store: RawStoreLike, issuer: IssuerConfig) -> 
 def _default_store() -> RawStoreLike:
     try:
         module = importlib.import_module("aegis.data.raw_store")
-        store: RawStoreLike = module.RawStore()
+        factory = getattr(module, "default_store", None) or module.RawStore
+        store: RawStoreLike = factory()
     except (ImportError, AttributeError) as exc:
         raise LoaderError(f"aegis.data.raw_store.RawStore is unavailable: {exc}") from exc
     return store

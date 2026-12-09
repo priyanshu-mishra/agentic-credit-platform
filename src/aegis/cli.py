@@ -1,7 +1,8 @@
-"""``aegis`` command-line entry point: ingest, load, metrics, explain.
+"""``aegis`` command-line entry point: ingest, load, metrics, explain, coverage.
 
-Only ``ingest`` touches the network (SEC, allowlisted). The others read the local raw store
-and database. Output is plain text; decimals are printed unrounded.
+Only ``ingest sec`` touches the network (SEC, allowlisted). ``ingest esef`` reads an
+owner-supplied ESEF package (Arelle may resolve taxonomies). The others read the local raw
+stores and database. Output is plain text; decimals are printed unrounded.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ from datetime import UTC, datetime
 
 from aegis.config import Settings
 
-USAGE = "usage: aegis {ingest,load,metrics,explain} ..."
+USAGE = "usage: aegis {ingest {sec,esef},load,metrics,explain,coverage} ..."
 
 
 def _parse_as_of(raw: str) -> datetime:
@@ -111,7 +112,7 @@ def explain_main(argv: Sequence[str]) -> int:
                 f" accepted {f.available_at.isoformat()}"
             )
             print(f"      artifact sha256 {detail.artifact.sha256}  locator {f.locator}")
-            print(f"      {detail.filing_index_url}")
+            print(f"      {detail.source_url}")
     finally:
         repo.dispose()
     return 0
@@ -123,6 +124,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(USAGE)
         return 0 if args else 2
     command, rest = args[0], args[1:]
+    if command == "ingest" and rest[:1] == ["esef"]:
+        from aegis.data.esef_ingest import esef_ingest_main
+
+        return esef_ingest_main(rest[1:])
     if command == "ingest":
         from aegis.data.ingest import ingest_main
 
@@ -135,6 +140,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return metrics_main(rest)
     if command == "explain":
         return explain_main(rest)
+    if command == "coverage":
+        from aegis.analytics.coverage import coverage_main
+
+        return coverage_main(rest)
     print(USAGE, file=sys.stderr)
     return 2
 

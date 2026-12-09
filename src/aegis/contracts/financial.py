@@ -7,14 +7,19 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 AccountingStandard = Literal["us-gaap", "ifrs-full"]
-Frequency = Literal["quarterly", "semiannual"]
-ArtifactKind = Literal["sec_companyfacts", "sec_submissions"]
+Frequency = Literal["quarterly", "semiannual", "annual"]
+ArtifactKind = Literal["sec_companyfacts", "sec_submissions", "esef_package", "esef_facts"]
 LeaseBasis = Literal["finance_leases_only", "all_leases", "unverified"]
 
 _Frozen = ConfigDict(frozen=True, extra="forbid")
+
+
+def esef_accession(lei: str, fiscal_year: int, facts_sha256: str) -> str:
+    """Synthetic filing key for an ESEF annual report: ``esef:<LEI>:<FY>:<12 hex of facts sha>``."""
+    return f"esef:{lei}:{fiscal_year}:{facts_sha256[:12]}"
 
 
 def _aware(value: datetime) -> datetime:
@@ -28,8 +33,8 @@ class IssuerConfig(BaseModel):
 
     issuer_id: str = Field(pattern=r"^[A-Z][A-Z0-9]{1,9}$")
     name: str
-    cik: str = Field(pattern=r"^\d{10}$")
-    lei: str | None = None
+    cik: str | None = Field(default=None, pattern=r"^\d{10}$")
+    lei: str | None = Field(default=None, pattern=r"^[A-Z0-9]{18}[0-9]{2}$")
     country: str = Field(pattern=r"^[A-Z]{2}$")
     accounting_standard: AccountingStandard
     reporting_currency: str = Field(pattern=r"^[A-Z]{3}$")
@@ -37,6 +42,12 @@ class IssuerConfig(BaseModel):
     frequency: Frequency
     entity_scope: str = "consolidated"
     allowed_forms: tuple[str, ...]
+
+    @model_validator(mode="after")
+    def _has_identifier(self) -> IssuerConfig:
+        if self.cik is None and self.lei is None:
+            raise ValueError("issuer needs at least one of cik or lei")
+        return self
 
 
 class ArtifactRecord(BaseModel):
@@ -56,18 +67,22 @@ class ArtifactRecord(BaseModel):
 
     _aware_fetched = field_validator("fetched_at")(_aware)
 
-    @field_validator("uri")
-    @classmethod
-    def _https(cls, value: str) -> str:
-        if not re.match(r"^https://(data|www)\.sec\.gov/", value):
-            raise ValueError("artifact URI must be an allowlisted SEC https URL")
-        return value
+    @model_validator(mode="after")
+    def _uri_for_kind(self) -> ArtifactRecord:
+        if self.kind.startswith("sec_"):
+            if not re.match(r"^https://(data|www)\.sec\.gov/", self.uri):
+                raise ValueError("artifact URI must be an allowlisted SEC https URL")
+        elif not self.uri.startswith("https://"):
+            raise ValueError("ESEF artifact URI must be an https URL")
+        return self
 
 
 class FilingRecord(BaseModel):
     model_config = _Frozen
 
-    accession: str = Field(pattern=r"^\d{10}-\d{2}-\d{6}$")
+    accession: str = Field(
+        pattern=r"^(\d{10}-\d{2}-\d{6}|esef:[A-Z0-9]{18}[0-9]{2}:\d{4}:[0-9a-f]{12})$"
+    )
     issuer_id: str
     form: str
     accepted_at: datetime  # SEC acceptanceDateTime, UTC: determines availability

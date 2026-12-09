@@ -14,8 +14,9 @@ class EvidenceDetail(BaseModel):
     fact: FactRecord
     filing: FilingRecord
     artifact: ArtifactRecord
-    # https://www.sec.gov/Archives/edgar/data/<cik int>/<accession no dashes>/
-    filing_index_url: str
+    # SEC: https://www.sec.gov/Archives/edgar/data/<cik int>/<accession no dashes>/
+    # ESEF: the owner-declared official source URL of the esef_facts artifact.
+    source_url: str
 
 
 def filing_index_url(cik: str, accession: str) -> str:

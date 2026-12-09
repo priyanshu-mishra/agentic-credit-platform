@@ -98,7 +98,7 @@ class IssuerMetrics(BaseModel):
     issuer_id: str
     as_of: datetime
     currency: str
-    frequency: Literal["quarterly", "semiannual"]
+    frequency: Literal["quarterly", "semiannual", "annual"]
     lease_basis: Literal["finance_leases_only", "all_leases", "unverified"]
     formula_version: str
     periods: tuple[PeriodMetrics, ...]  # newest first, at most 8

@@ -451,5 +451,84 @@
       "ADR-003 (Postgres before Parquet) and ADR-004 (multi-jurisdiction scope): Status Accepted, owner confirmed 2026-12-08",
       "docs/CONTEXT.md, PRD.md (DATA-02), ROADMAP.md (M2) updated to the multi-jurisdiction scope"
     ]
+  },
+  {
+    "id": "M2A-01",
+    "priority": "M2A",
+    "requirement": "Multi-source contracts and migration",
+    "acceptance": "CIK or LEI, annual frequency, ESEF artifact kinds; existing data reloads unchanged",
+    "passed": true,
+    "evidence": [
+      "migration 0003_multi_source; tests/integration/test_multi_source.py (lei-only annual issuer, neither-id rejected by DB check, ESEF artifact/filing/evidence rows, downgrade refuses ESEF/annual rows)",
+      "dev DB 2026-12-08: second `aegis load` UPS +0/+0/+0/+0 parsed=26739, VOD +0/+0/+0/+0 parsed=7449; `alembic downgrade -1 && upgrade head` round trip clean"
+    ]
+  },
+  {
+    "id": "M2A-02",
+    "priority": "M2A",
+    "requirement": "SEC ingest of VZ, ATT, CMCSA, FDX",
+    "acceptance": "Submissions-name check fails closed on CIK mismatch; four issuers ingested",
+    "passed": false,
+    "evidence": [
+      "name check implemented and unit tested (tests/unit/test_ingest.py: match, suffix variants, formerNames, mismatch stores nothing, missing cik); real ingest pending owner run"
+    ]
+  },
+  {
+    "id": "M2A-03",
+    "priority": "M2A",
+    "requirement": "ESEF ingest fails closed",
+    "acceptance": "No publication time, LEI mismatch, dimensional facts, Arelle missing, re-extraction of a stored package all refused; raw packages never committed",
+    "passed": true,
+    "evidence": [
+      "tests/unit/test_esef_adapter.py (50 tests incl. Arelle end-to-end on a tiny synthetic package, data/raw-local gitignored via git check-ignore, re-ingest with another --published-at exits 2)",
+      "tests/unit/test_esef_normalize.py: LEI/form/header/period-after-publication refusals; arelle-release 2.48.1 Apache-2.0 optional extra"
+    ]
+  },
+  {
+    "id": "M2A-04",
+    "priority": "M2A",
+    "requirement": "Annual and May-year-end calendars",
+    "acceptance": "Synthetic plus real-data checks",
+    "passed": false,
+    "evidence": [
+      "synthetic: tests/unit/test_esef_normalize.py (annual FY periods, FedEx-style Q3 ending 2024-02-29 / 2025-02-28, as-of before/after declared ESEF publication); real-data checks pending FDX/DHL/DTE data"
+    ]
+  },
+  {
+    "id": "M2A-05",
+    "priority": "M2A",
+    "requirement": "Known answers for all issuers",
+    "acceptance": "Owner-reviewed fixtures for VZ, ATT, CMCSA, FDX, DHL, DTE",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "M2A-06",
+    "priority": "M2A",
+    "requirement": "Data coverage report",
+    "acceptance": "CLI and API with gaps and comparability flags",
+    "passed": true,
+    "evidence": [
+      "`aegis coverage` and GET /v1/coverage; tests/unit/test_coverage.py, tests/integration/test_coverage_api.py",
+      "dev DB 2026-12-09 `aegis coverage --as-of 2026-11-30T00:00:00Z`: UPS 8/8 complete periods, VOD 8 periods 6 complete, other 6 issuers flagged 'no periods available' (data not yet ingested), DHL/DTE flagged annual-only ESEF"
+    ]
+  },
+  {
+    "id": "M2A-07",
+    "priority": "M2A",
+    "requirement": "Load and compute timings",
+    "acceptance": "Measured for all issuers; Parquet decision recorded against ADR-003",
+    "passed": false,
+    "evidence": []
+  },
+  {
+    "id": "M2A-08",
+    "priority": "M2A",
+    "requirement": "Independent review",
+    "acceptance": "Findings fixed with regression tests",
+    "passed": false,
+    "evidence": [
+      "lead review 2026-12-09 fixed: ESEF re-extraction leak, annual staleness threshold, coverage source label (tests added); independent reviewer not yet run"
+    ]
   }
 ]
