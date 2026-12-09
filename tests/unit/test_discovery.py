@@ -200,8 +200,11 @@ def test_ingest_handles_sec_http_error_without_crashing() -> None:
 @dataclass
 class _FakeRepo:
     issuers: tuple[IssuerConfig, ...]
+    fail_with: Exception | None = None
 
     def list_issuers(self) -> tuple[IssuerConfig, ...]:
+        if self.fail_with is not None:
+            raise self.fail_with
         return self.issuers
 
 
@@ -261,3 +264,30 @@ def test_discovery_fastapi_routes() -> None:
         json={"ticker": "bad ticker!", "cik": "abc", "name": "X"},
     )
     assert invalid.status_code == 422
+
+
+def test_discovery_search_survives_unavailable_database() -> None:
+    app = FastAPI()
+    app.state.settings = _offline_settings(sec_user_agent=None)
+    app.state.repository = _FakeRepo(
+        issuers=(),
+        fail_with=RuntimeError("connection refused"),
+    )
+    app.include_router(discovery.router)
+    client = TestClient(app)
+
+    search_aapl = client.get("/v1/discovery/search", params={"q": "AAPL"})
+    assert search_aapl.status_code == 200
+    assert search_aapl.headers["Cache-Control"] == "no-store"
+    body = search_aapl.json()
+    assert body["source"] == "curated_public_index"
+    assert len(body["results"]) >= 1
+    assert body["results"][0]["ticker"] == "AAPL"
+    assert body["results"][0]["already_tracked"] is False
+
+    ingest_ups = client.post(
+        "/v1/discovery/ingest",
+        json={"ticker": "UPS", "cik": "0001090727", "name": "United Parcel Service, Inc."},
+    )
+    assert ingest_ups.status_code == 200
+    assert ingest_ups.json()["status"] == "already_tracked"

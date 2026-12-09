@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Annotated, Any, cast
 
 from fastapi import APIRouter, Query, Request, Response
@@ -17,6 +18,7 @@ from aegis.contracts.errors import ErrorResponse
 from aegis.data.mapping import load_issuers
 from aegis.data.sources.sec_directory import ingest_discovered_issuer, search_sec_directory
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/v1")
 
 _ERRORS: dict[int | str, dict[str, Any]] = {
@@ -33,17 +35,28 @@ def _get_settings(request: Request) -> Settings:
 
 def _get_tracked_ids(request: Request) -> set[str]:
     tracked: set[str] = set()
-    for issuer in load_issuers():
-        tracked.add(issuer.issuer_id.upper())
-        if issuer.cik is not None:
-            tracked.add(issuer.cik)
-    repo = getattr(request.app.state, "repository", None)
-    if repo is not None:
-        typed_repo = cast(KernelRepository, repo)
-        for issuer in typed_repo.list_issuers():
+    try:
+        for issuer in load_issuers():
             tracked.add(issuer.issuer_id.upper())
             if issuer.cik is not None:
                 tracked.add(issuer.cik)
+    except Exception as exc:
+        logger.warning("discovery tracked issuer config load failed (%s)", type(exc).__name__)
+    repo = getattr(request.app.state, "repository", None)
+    if repo is not None:
+        typed_repo = cast(KernelRepository, repo)
+        try:
+            db_issuers = typed_repo.list_issuers()
+        except Exception as exc:
+            logger.warning(
+                "discovery repository lookup failed (%s); falling back to configured issuers",
+                type(exc).__name__,
+            )
+        else:
+            for issuer in db_issuers:
+                tracked.add(issuer.issuer_id.upper())
+                if issuer.cik is not None:
+                    tracked.add(issuer.cik)
     return tracked
 
 
