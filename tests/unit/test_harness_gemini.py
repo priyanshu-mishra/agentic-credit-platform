@@ -160,3 +160,19 @@ def test_paces_calls_to_requests_per_minute() -> None:
     provider._pace()
     provider._pace()
     assert slept and 9.9 < slept[0] <= 10.0
+
+
+def test_quota_429_falls_back_to_next_model() -> None:
+    client = FakeClient([errors.APIError(429, {}), _raw([types.Part(text="fallback-ok")])])
+    provider = GeminiProvider(
+        KEY,
+        "gemini-4-hydrogen",
+        fallback_models=("gemini-3.5-flash-lite",),
+        client=client,
+        sleep=lambda _: None,
+        prices={},
+    )
+    resp = provider.complete(_req())
+    assert resp.text == "fallback-ok"
+    assert resp.model == "gemini-3.5-flash-lite"
+    assert [c["model"] for c in client.calls] == ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]

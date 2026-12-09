@@ -14,5 +14,9 @@ def build_provider(settings: Settings) -> ModelProvider:
     from aegis.harness.gemini import GeminiProvider  # lazy: keeps SDK import out of fixture mode
     from aegis.harness.recording import RecordingProvider
 
-    live = GeminiProvider(settings.gemini_api_key, settings.gemini_model)
+    live = GeminiProvider(
+        settings.gemini_api_key,
+        settings.gemini_model,
+        fallback_models=settings.gemini_fallback_models,
+    )
     return RecordingProvider(live, settings.model_fixture_path)

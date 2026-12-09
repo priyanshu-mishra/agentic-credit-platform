@@ -104,6 +104,10 @@ def to_config(request: ModelRequest) -> types.GenerateContentConfig:
     )
 
 
+def _is_quota_error(exc: Exception) -> bool:
+    return isinstance(exc, errors.APIError) and exc.code == 429
+
+
 class GeminiProvider:
     name = "gemini"
 
@@ -112,39 +116,42 @@ class GeminiProvider:
         api_key: SecretStr,
         model: str,
         *,
+        fallback_models: tuple[str, ...] = (),
         client: Any | None = None,
         sleep: Callable[[float], None] = time.sleep,
         prices: dict[str, dict[str, Any]] | None = None,
     ) -> None:
         self.model: str | None = model
         self._model_id = model
+        self._models: tuple[str, ...] = tuple(dict.fromkeys((model, *fallback_models)))
         self._client = client or genai.Client(
             api_key=api_key.get_secret_value(),
             http_options=types.HttpOptions(timeout=TIMEOUT_MS),
         )
         self._sleep = sleep
         self._prices = load_prices() if prices is None else prices
-        rpm = self._prices.get(model, {}).get("requests_per_minute")
-        self._interval = 60.0 / rpm if rpm else 0.0
-        self._next_slot = 0.0
+        self._next_slots: dict[str, float] = {}
         self._pace_lock = threading.Lock()
 
-    def _pace(self) -> None:
+    def _pace(self, model_id: str | None = None) -> None:
         """Space calls to the configured quota so parallel branches don't trip 429s.
 
         shortcut: per-process pacing only; a shared limiter is needed for multiple workers.
         """
-        if not self._interval:
+        target = model_id or self._model_id
+        rpm = self._prices.get(target, {}).get("requests_per_minute")
+        interval = 60.0 / rpm if rpm else 0.0
+        if not interval:
             return
         with self._pace_lock:
             now = time.monotonic()
-            slot = max(now, self._next_slot)
-            self._next_slot = slot + self._interval
+            slot = max(now, self._next_slots.get(target, 0.0))
+            self._next_slots[target] = slot + interval
         if slot > now:
             self._sleep(slot - now)
 
-    def _cost(self, usage: ModelUsage) -> Decimal | None:
-        price = self._prices.get(self.model or "", {})
+    def _cost(self, usage: ModelUsage, model_id: str | None = None) -> Decimal | None:
+        price = self._prices.get(model_id or self.model or "", {})
         inp, out = (
             price.get("input_usd_per_million_tokens"),
             price.get("output_usd_per_million_tokens"),
@@ -160,23 +167,33 @@ class GeminiProvider:
     def complete(self, request: ModelRequest) -> ModelResponse:
         contents, config = to_contents(request.messages), to_config(request)
         start = time.monotonic()
-        for attempt in range(MAX_ATTEMPTS):
-            self._pace()
-            try:
-                raw = self._client.models.generate_content(
-                    model=self._model_id, contents=contents, config=config
-                )
-                break
-            except Exception as exc:
-                if attempt == MAX_ATTEMPTS - 1 or not _retryable(exc):
-                    code = getattr(exc, "code", None)
-                    raise ProviderError(
-                        f"gemini call failed ({code or type(exc).__name__})"
-                    ) from exc
-                self._sleep(BASE_DELAY_S * 2**attempt * random.uniform(0.5, 1.5))  # noqa: S311
-        return self._parse(raw, int((time.monotonic() - start) * 1000))
+        last_exc: Exception | None = None
+        for idx, model_id in enumerate(self._models):
+            has_fallback = idx < len(self._models) - 1
+            for attempt in range(MAX_ATTEMPTS):
+                self._pace(model_id)
+                try:
+                    raw = self._client.models.generate_content(
+                        model=model_id, contents=contents, config=config
+                    )
+                    return self._parse(raw, int((time.monotonic() - start) * 1000), model_id)
+                except Exception as exc:
+                    last_exc = exc
+                    if _is_quota_error(exc) and has_fallback:
+                        break  # immediately fail over to the next model with available quota
+                    if attempt == MAX_ATTEMPTS - 1 or not _retryable(exc):
+                        if has_fallback and _retryable(exc):
+                            break
+                        code = getattr(exc, "code", None)
+                        raise ProviderError(
+                            f"gemini call failed ({code or type(exc).__name__})"
+                        ) from exc
+                    self._sleep(BASE_DELAY_S * 2**attempt * random.uniform(0.5, 1.5))  # noqa: S311
+        code = getattr(last_exc, "code", None)
+        raise ProviderError(f"gemini call failed ({code or type(last_exc).__name__})") from last_exc
 
-    def _parse(self, raw: Any, duration_ms: int) -> ModelResponse:
+    def _parse(self, raw: Any, duration_ms: int, model_id: str | None = None) -> ModelResponse:
+        used_model = model_id or self.model
         texts: list[str] = []
         calls: list[ToolCall] = []
         candidates = raw.candidates or []
@@ -204,12 +221,12 @@ class GeminiProvider:
             input_tokens=getattr(meta, "prompt_token_count", None),
             output_tokens=getattr(meta, "candidates_token_count", None),
         )
-        usage = usage.model_copy(update={"cost_usd": self._cost(usage)})
+        usage = usage.model_copy(update={"cost_usd": self._cost(usage, used_model)})
         return ModelResponse(
             text="".join(texts) or None,
             tool_calls=tuple(calls),
             usage=usage,
             provider=self.name,
-            model=self.model,
+            model=used_model,
             duration_ms=duration_ms,
         )

@@ -10,3 +10,14 @@ models:
     # 429 QuotaFailure (quotaId GenerateRequestsPerMinutePerProjectPerModel-FreeTier), 2026-12-09.
     # null = no client-side pacing.
     requests_per_minute: 5
+  gemini-3.5-flash-lite:
+    input_usd_per_million_tokens: null
+    output_usd_per_million_tokens: null
+    price_source_url: null
+    # High-throughput model for parallel multi-agent lanes.
+    requests_per_minute: 30
+  gemini-3.1-flash-lite:
+    input_usd_per_million_tokens: null
+    output_usd_per_million_tokens: null
+    price_source_url: null
+    requests_per_minute: 30
