@@ -1,0 +1,12 @@
+# Model prices for cost accounting. UNVERIFIED: prices are null and no source URL is recorded, so
+# cost_usd is reported as unknown (null) rather than guessed. Fill BOTH the prices and a
+# price_source_url from the provider's pricing page to enable cost.
+models:
+  gemini-4-hydrogen:
+    input_usd_per_million_tokens: null
+    output_usd_per_million_tokens: null
+    price_source_url: null
+    # Requests per minute the provider allows this project. 5 = free tier, from the API's own
+    # 429 QuotaFailure (quotaId GenerateRequestsPerMinutePerProjectPerModel-FreeTier), 2026-12-09.
+    # null = no client-side pacing.
+    requests_per_minute: 5

@@ -1,4 +1,4 @@
-"""``aegis`` command-line entry point: ingest, load, metrics, explain, coverage.
+"""``aegis`` command-line entry point: ingest, load, metrics, explain, coverage, worker.
 
 Only ``ingest sec`` touches the network (SEC, allowlisted). ``ingest esef`` reads an
 owner-supplied ESEF package (Arelle may resolve taxonomies). The others read the local raw
@@ -14,7 +14,7 @@ from datetime import UTC, datetime
 
 from aegis.config import Settings
 
-USAGE = "usage: aegis {ingest {sec,esef},load,metrics,explain,coverage} ..."
+USAGE = "usage: aegis {ingest {sec,esef},load,metrics,explain,coverage,worker} ..."
 
 
 def _parse_as_of(raw: str) -> datetime:
@@ -144,6 +144,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         from aegis.analytics.coverage import coverage_main
 
         return coverage_main(rest)
+    if command == "worker":
+        from aegis.runs.worker import worker_main
+
+        return worker_main(rest)
     print(USAGE, file=sys.stderr)
     return 2
 

@@ -16,6 +16,7 @@ from aegis.contracts.evidence import EvidenceDetail
 from aegis.contracts.financial import ArtifactRecord, FactRecord, IssuerConfig, SnapshotRecord
 from aegis.contracts.metrics import CalculationRecord
 from aegis.data.mapping import StandardMapping
+from aegis.runs.repository import RunRepository
 
 ComputeFn = Callable[
     [IssuerConfig, Sequence[FactRecord], Sequence[ArtifactRecord], datetime, StandardMapping],
@@ -55,6 +56,17 @@ def get_repository(request: Request) -> KernelRepository:
     repo = module.create_repository(request.app.state.settings)
     request.app.state.repository = repo
     return cast(KernelRepository, repo)
+
+
+def get_run_repository(request: Request) -> RunRepository:
+    """Injected run repository if set, else lazily create (and cache) one."""
+    existing: RunRepository | None = getattr(request.app.state, "run_repository", None)
+    if existing is None:
+        from aegis.runs.repository import create_run_repository  # lazy: no import-time DB
+
+        existing = create_run_repository(request.app.state.settings)
+        request.app.state.run_repository = existing
+    return existing
 
 
 def get_compute(request: Request) -> ComputeFn:

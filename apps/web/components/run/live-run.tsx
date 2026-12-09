@@ -1,0 +1,54 @@
+"use client";
+import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { AgentLanes } from "@/components/run/agent-lanes";
+import { ApprovalCard } from "@/components/run/approval-card";
+import { EventLog } from "@/components/run/event-log";
+import { EvidenceDrawer } from "@/components/run/evidence-drawer";
+import { PlanCard } from "@/components/run/plan-card";
+import { ReportView } from "@/components/run/report-view";
+import { RunHeader } from "@/components/run/run-header";
+import { TraceTimeline } from "@/components/run/trace-timeline";
+import { VerificationPanel } from "@/components/run/verification-panel";
+import { fetchParsed } from "@/lib/client";
+import { buildRunView } from "@/lib/run-view";
+import { parseRunRecord, TERMINAL, type RunDetail } from "@/lib/types";
+import { useRunEvents } from "@/lib/use-run-events";
+
+export function LiveRun({ initial }: { initial: RunDetail }) {
+  const { detail, events, conn, malformed, refreshError, refresh } = useRunEvents(initial.run.run_id, initial);
+  const view = useMemo(() => buildRunView(events), [events]);
+  const [openCalc, setOpenCalc] = useState<string | null>(null);
+  const [cancelMsg, setCancelMsg] = useState<string | null>(null);
+  const run = detail.run;
+  const status = view.terminal && TERMINAL.includes(view.terminal.status) ? view.terminal.status : run.status;
+  const revisionHash = run.current_revision_hash ?? detail.revision?.revision_hash ?? null;
+
+  async function cancel() {
+    const r = await fetchParsed(`/api/runs/${run.run_id}/cancel`, parseRunRecord, { method: "POST" });
+    setCancelMsg(r.ok ? "Cancel requested." : `Cancel refused (${r.status}): ${r.error.message}`);
+    await refresh();
+  }
+
+  return (
+    <div className="space-y-3">
+      <RunHeader run={run} status={status} view={view} conn={conn} malformed={malformed} refreshError={refreshError} />
+      {!TERMINAL.includes(status) && status !== "cancel_requested" ? (
+        <div className="flex items-center gap-2"><Button variant="danger" size="sm" onClick={() => void cancel()}>Cancel run</Button>{cancelMsg ? <span role="status" className="text-xs">{cancelMsg}</span> : null}</div>
+      ) : null}
+      {events.length === 0 && conn !== "closed" ? <p role="status" className="text-sm text-slate-600">Waiting for events...</p> : null}
+      <PlanCard plan={view.plan} view={view} />
+      <AgentLanes view={view} issuerIds={run.issuer_ids} />
+      <div className="grid gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <ReportView revision={detail.revision} onOpen={setOpenCalc} />
+        <div className="space-y-3">
+          <ApprovalCard runId={run.run_id} status={status} revisionHash={revisionHash} approvals={detail.approvals} onChanged={refresh} />
+          <VerificationPanel revision={detail.revision} view={view} />
+        </div>
+      </div>
+      <TraceTimeline view={view} />
+      <EventLog events={events} />
+      <EvidenceDrawer calculationId={openCalc} onClose={() => setOpenCalc(null)} />
+    </div>
+  );
+}

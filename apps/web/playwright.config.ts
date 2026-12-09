@@ -33,5 +33,22 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
     },
+    // Workbench component tests: stub API with SYNTHETIC recorded fixtures (tests/stub-api.mjs) behind the same build.
+    {
+      command: "node ./tests/stub-api.mjs",
+      cwd: __dirname,
+      url: "http://127.0.0.1:8100/healthz",
+      env: { STUB_PORT: "8100" },
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+    },
+    {
+      command: "node ./node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3002",
+      cwd: __dirname,
+      url: "http://127.0.0.1:3002",
+      env: { API_BASE_URL: "http://127.0.0.1:8100" },
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
   ],
 });

@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_DATABASE_URL = "postgresql+psycopg://aegis:aegis_dev@localhost:5432/aegis"
 
 Mode = Literal["fixture", "live"]
+DEFAULT_FIXTURE_PATH = Path(__file__).resolve().parents[2] / "data" / "model-fixtures" / "demo.json"
 
 
 class Settings(BaseSettings):
@@ -30,12 +32,18 @@ class Settings(BaseSettings):
     # Required by SEC fair-access policy for ingestion (M1+). Never commit a real value.
     sec_user_agent: str | None = None
 
-    @field_validator("mode")
-    @classmethod
-    def _fail_closed_on_live(cls, value: Mode) -> Mode:
-        if value == "live":
-            raise ValueError("live mode is not implemented in M0; use AEGIS_MODE=fixture")
-        return value
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str = "gemini-4-hydrogen"
+    model_fixture_path: Path = DEFAULT_FIXTURE_PATH
+
+    @model_validator(mode="after")
+    def _live_requires_key(self) -> Settings:
+        # Fail closed. The message never includes any value.
+        if self.mode == "live" and (
+            self.gemini_api_key is None or not self.gemini_api_key.get_secret_value()
+        ):
+            raise ValueError("live mode requires AEGIS_GEMINI_API_KEY")
+        return self
 
 
 @lru_cache(maxsize=1)

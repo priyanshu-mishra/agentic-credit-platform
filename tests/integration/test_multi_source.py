@@ -108,7 +108,7 @@ def test_migration_round_trip_on_empty_db(
     command.upgrade(cfg, "head")
     with repo.engine.connect() as conn:
         version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-        assert version == "0003_multi_source"
+        assert version == "0004_runs"
     repo.upsert_issuers([make_esef_issuer()])
     assert [i.issuer_id for i in repo.list_issuers()] == ["DHL"]
 
@@ -124,7 +124,7 @@ def test_downgrade_refuses_to_drop_annual_rows(
     assert [i.issuer_id for i in repo.list_issuers()] == ["DHL"]
     with repo.engine.connect() as conn:
         version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-    assert version == "0003_multi_source"
+    assert version == "0004_runs"
 
 
 def test_lei_only_annual_issuer_round_trips(repo: Repository) -> None:
