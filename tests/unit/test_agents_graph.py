@@ -11,7 +11,6 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import Any, Literal
 
-import pytest
 from langgraph.checkpoint.memory import MemorySaver
 
 from aegis.analytics.credit import evidence_id_for
@@ -22,7 +21,6 @@ from aegis.contracts.runs import ApprovalRecord, Budget, RunRecord
 from aegis.harness.budget import BudgetLedger
 from aegis.harness.providers import ModelRequest, ModelResponse, ModelUsage, ToolCall
 from aegis.orchestration.graph import execute
-from aegis.orchestration.verifier import numbers_in
 from aegis.tools.registry import build_registry
 from tests.unit.kernel_factory import QUARTERLY, full_quarterly_book
 
@@ -297,13 +295,33 @@ def test_budget_exhaustion_fails_run_visibly() -> None:
     assert services.revisions == []
 
 
-@pytest.mark.parametrize(
-    ("text", "values"),
-    [
-        ("Gross leverage was 2.50x in FY2025 Q4.", ["2.50"]),
-        ("FCF of USD 6,351m over 8 periods", ["6351000000"]),
-        ("3 issuers, FY2024 and H1 2025", []),
-    ],
-)
-def test_numbers_in_text(text: str, values: list[str]) -> None:
-    assert [str(v) for v, _, _ in numbers_in(text)] == values
+def test_finished_run_is_not_rerun_on_requeue() -> None:
+    model = ScriptedModel()
+    services, saver = FakeServices(model), MemorySaver()
+    execute(services, checkpointer=saver)  # type: ignore[arg-type]
+    services.decide("approve")
+    execute(services, checkpointer=saver)  # type: ignore[arg-type]
+    calls = len(model.tasks)
+    # e.g. lease lost after publish: the worker leases the run again
+    assert execute(services, checkpointer=saver) == ("published", None)  # type: ignore[arg-type]
+    assert len(model.tasks) == calls and services.published == [
+        services.revisions[-1].revision_hash
+    ]
+
+
+def test_assumption_with_figure_and_out_of_scope_calc_fail_verification() -> None:
+    from aegis.contracts.report import ComparisonClaim, Report
+    from aegis.orchestration.verifier import KernelView, verify
+
+    services = FakeServices(ScriptedModel())
+    execute(services, checkpointer=MemorySaver())  # type: ignore[arg-type]
+    report = services.revisions[-1].report
+    kernel = KernelView(services.repo, ISSUERS, AS_OF)
+    bad = report.model_copy(update={"assumptions": ("SYNQ leverage of 4.75x assumed stable",)})
+    assert not verify(bad, kernel, repair_cycle=0)[0].passed
+
+    narrowed = Report.model_validate(report.model_dump() | {"issuer_ids": ("SYNQ",)})
+    result, _ = verify(narrowed, KernelView(services.repo, ("SYNQ",), AS_OF), repair_cycle=0)
+    scope = [c for c in result.checks if not c.passed and "outside run scope" in c.detail]
+    assert not result.passed and scope
+    assert any(isinstance(c, ComparisonClaim) for c in report.claims)

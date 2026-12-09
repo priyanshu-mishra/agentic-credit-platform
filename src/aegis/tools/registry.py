@@ -24,6 +24,7 @@ class ToolContext:
     role: Role
     as_of: datetime  # fixed by the run; the model can never pass or override it
     deadline: float  # time.monotonic() value
+    issuer_ids: tuple[str, ...]  # scope: the only issuers this caller may touch
 
 
 class ToolResult(BaseModel):
@@ -119,6 +120,11 @@ class ToolRegistry:
                 f"{'.'.join(str(p) for p in e['loc'])}: {e['msg']}" for e in exc.errors()
             )
             return done("rejected", error=f"invalid arguments: {detail}")
+        issuer_id = getattr(args, "issuer_id", None)
+        if issuer_id is not None and issuer_id not in ctx.issuer_ids:
+            return done(
+                "rejected", error=f"issuer outside this task's scope {list(ctx.issuer_ids)}"
+            )
         try:
             out = spec.run(args, ctx)
         except ToolFailure as exc:

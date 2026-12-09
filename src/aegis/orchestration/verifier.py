@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
+from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 from functools import cached_property
@@ -97,6 +98,30 @@ class KernelView:
         return frozenset(c.calculation_id for c in result.calculations)
 
     @cached_property
+    def aliases(self) -> dict[str, str]:
+        """Lower-case names a writer uses for each run issuer: id and first name word.
+
+        Words shared by two issuers (e.g. "deutsche") are dropped as ambiguous.
+        """
+        seen: dict[str, set[str]] = {}
+        for issuer_id in self.issuer_ids:
+            issuer = self.issuer(issuer_id)
+            words = {issuer_id.lower()}
+            if issuer is not None:
+                words.add(re.split(r"[\s,.(]+", issuer.name.strip())[0].lower())
+            for word in words:
+                seen.setdefault(word, set()).add(issuer_id)
+        return {w: next(iter(ids)) for w, ids in seen.items() if len(ids) == 1 and len(w) > 1}
+
+    def latest_calculation_id(self, issuer_id: str, metric: str) -> str | None:
+        """Newest period with a value for this metric at as_of."""
+        result = self.result(issuer_id)
+        if result is None:
+            return None
+        valued = [c for c in result.calculations if c.metric == metric and c.output is not None]
+        return max(valued, key=lambda c: c.period_end).calculation_id if valued else None
+
+    @cached_property
     def coverage(self) -> CoverageReport:
         items = []
         for issuer_id in self.issuer_ids:
@@ -124,7 +149,7 @@ class KernelView:
 # ----------------------------------------------------------------------- numbers in text
 
 _NUMBER = re.compile(
-    r"(?<![\w.\-])(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?)\s*(x|bn|billion|mn|million|m)?\b"
+    r"(?<![\w.])(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?)\s*(x|bn|billion|mn|million|m)?\b"
 )
 _SCALE = {
     "bn": Decimal(10**9),
@@ -133,41 +158,133 @@ _SCALE = {
     "million": Decimal(10**6),
     "m": Decimal(10**6),
 }
+_ISO_DATE = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
+_YEAR = re.compile(r"(?<![A-Za-z\d])(19\d{2}|20\d{2})(?!\d)")
+_COUNT_NOUN = re.compile(
+    r"\s*(?:periods?|issuers?|quarters?|years?|months?|metrics?|claims?|calculations?)\b"
+)
+_CCY_BEFORE = re.compile(r"\b([A-Z]{3})\s*$")
+_FORBIDDEN = re.compile(
+    r"%|\bper\s?cent\b|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"twice|thrice|half|double|triple)\s+(?:times|x|turns|percent)\b",
+    re.IGNORECASE,
+)
 
 
-def numbers_in(text: str) -> list[tuple[Decimal, Decimal, str | None]]:
-    """(value, tolerance, suffix) for each number a reader would take as a figure.
+@dataclass(frozen=True)
+class Figure:
+    value: Decimal
+    tolerance: Decimal
+    suffix: str | None
+    decimals: int
+    start: int
+    currency: str | None  # ISO code written right before the figure, if any
+    text: str  # as written (after normalisation), for messages
 
-    Ignored: 4-digit years, bare integers below 13 (counts such as "8 periods"), digits glued to
-    letters (FY2026, Q3, H1, 9M).
+
+def _normalize(text: str) -> str:
+    text = (
+        text.replace("\N{MINUS SIGN}", "-").replace("\N{EN DASH}", " ").replace("\N{EM DASH}", " ")
+    )
+    text = _ISO_DATE.sub(" ", text)  # dates are checked for look-ahead separately
+    text = re.sub(r"\b([A-Z]{3})(?=-?\d)", r"\1 ", text)  # "USD9.9bn" -> "USD 9.9bn"
+    return re.sub(  # accounting negatives: "(2,100m)" -> "-2,100m"
+        r"\((\d[\d,]*(?:\.\d+)?)(\s*(?:x|bn|billion|mn|million|m)?)\)", r"-\1\2", text
+    )
+
+
+def numbers_in(text: str) -> list[Figure]:
+    """Every figure a reader would take as a number.
+
+    Ignored: 4-digit years (checked for look-ahead instead), ISO dates, small counts followed by a
+    count noun ("8 periods"), and digits glued to letters (FY2026, Q3, H1, 9M).
     """
-    found: list[tuple[Decimal, Decimal, str | None]] = []
+    text = _normalize(text)
+    found: list[Figure] = []
     for match in _NUMBER.finditer(text):
         raw, suffix = match.group(1), match.group(2)
         plain = raw.replace(",", "")
         decimals = len(plain.split(".")[1]) if "." in plain else 0
         value = Decimal(plain)
-        if suffix is None and decimals == 0 and (abs(value) < 13 or 1900 <= value <= 2100):
-            continue
+        if suffix is None and decimals == 0:
+            if 1900 <= value <= 2100:
+                continue
+            if abs(value) < 13 and _COUNT_NOUN.match(text, match.end()):
+                continue
         scale = _SCALE.get(suffix or "", Decimal(1))
-        tolerance = Decimal(5) * Decimal(10) ** (-decimals - 1) * scale
-        found.append((value * scale, tolerance, suffix))
+        ccy = _CCY_BEFORE.search(text[max(0, match.start() - 5) : match.start()])
+        found.append(
+            Figure(
+                value=value * scale,
+                tolerance=Decimal(5) * Decimal(10) ** (-decimals - 1) * scale,
+                suffix=suffix,
+                decimals=decimals,
+                start=match.start(),
+                currency=ccy.group(1) if ccy else None,
+                text=match.group(0).strip(),
+            )
+        )
     return found
 
 
-def _traced(text: str, outputs: list[tuple[Decimal, str]]) -> list[str]:
-    """Numbers in ``text`` that match no referenced output (ratio vs currency aware)."""
+def text_red_flags(text: str, as_of: datetime) -> list[str]:
+    """Look-ahead years/dates and forms the verifier cannot trace (percentages, number words)."""
+    flags = [f"forbidden form {m.group(0)!r}" for m in _FORBIDDEN.finditer(text)]
+    flags += [
+        f"date {m.group(0)} after as_of"
+        for m in _ISO_DATE.finditer(text)
+        if m.group(0) > as_of.date().isoformat()
+    ]
+    flags += [
+        f"year {m.group(1)} after as_of"
+        for m in _YEAR.finditer(_ISO_DATE.sub(" ", text))
+        if int(m.group(1)) > as_of.year
+    ]
+    return flags
+
+
+def _mentions(text: str, aliases: dict[str, str]) -> list[tuple[int, str]]:
+    """(position, issuer_id) of each issuer mention, in text order."""
+    found = [
+        (m.start(), issuer)
+        for alias, issuer in aliases.items()
+        for m in re.finditer(rf"(?<![\w&]){re.escape(alias)}(?![\w&])", text, re.IGNORECASE)
+    ]
+    return sorted(found)
+
+
+def _traced(
+    text: str, summaries: list[CalculationSummary], aliases: dict[str, str] | None = None
+) -> list[str]:
+    """Figures in ``text`` that match no cited output.
+
+    With several issuers cited, a figure only matches the calculation of the issuer named nearest
+    before it, so values cannot be swapped between issuers.
+    """
+    multi = len({s.issuer_id for s in summaries}) > 1
+    mentions = _mentions(_normalize(text), aliases or {}) if multi else []
     untraced: list[str] = []
-    for value, tolerance, suffix in numbers_in(text):
+    for fig in numbers_in(text):
+        label = fig.text
+        if fig.suffix == "x" and fig.decimals < 2:
+            untraced.append(f"{label} (ratios need two decimals)")
+            continue
+        pool = summaries
+        if multi:
+            before = [issuer for pos, issuer in mentions if pos < fig.start]
+            pool = [s for s in summaries if before and s.issuer_id == before[-1]]
         candidates = [
-            out
-            for out, unit in outputs
-            if (suffix == "x" and unit == "x")
-            or (suffix in _SCALE and unit != "x")
-            or suffix is None
+            s.output
+            for s in pool
+            if s.output is not None
+            and (
+                (fig.suffix == "x" and s.unit == "x")
+                or (fig.suffix in _SCALE and s.unit != "x" and fig.currency in (None, s.unit))
+                or fig.suffix is None
+            )
         ]
-        if not any(abs(value - out) <= tolerance for out in candidates):
-            untraced.append(f"{value.normalize()}{suffix or ''}")
+        if not any(abs(fig.value - out) <= fig.tolerance for out in candidates):
+            untraced.append(label)
     return untraced
 
 
@@ -239,7 +356,7 @@ def verify(
                 claim.issuer_id,
                 claim.metric,
                 claim.period_label,
-            )
+            ) and summary.issuer_id in report.issuer_ids
             check(
                 "calculation_matches_claim",
                 claim.claim_id,
@@ -247,8 +364,9 @@ def verify(
                 f"calc is {summary.issuer_id} {summary.metric} {summary.period_label}",
             )
             kernel_checks(summary, claim.claim_id)
-            outputs = [(summary.output, summary.unit)] if summary.output is not None else []
-            untraced = _traced(claim.statement, outputs)
+            untraced = _traced(claim.statement, [summary]) + text_red_flags(
+                claim.statement, report.as_of
+            )
             check(
                 "numbers_in_text_traced",
                 claim.claim_id,
@@ -264,13 +382,34 @@ def verify(
             check("calculation_exists", claim.claim_id, True, f"{len(summaries)} calculations")
             wrong = [s.calculation_id[:17] for s in summaries if s.metric != claim.metric]
             issuers = {s.issuer_id for s in summaries}
-            matches = not wrong and issuers == set(claim.issuer_ids)
+            outside = sorted(issuers - set(report.issuer_ids))
+            if claim.period_basis == "FY":
+                off_basis = [
+                    f"{s.issuer_id} {s.period_label}"
+                    for s in summaries
+                    if not re.fullmatch(r"FY\d{4}", s.period_label)
+                ]
+            else:  # latest / LTM: each issuer's newest valued period at as_of
+                off_basis = [
+                    f"{s.issuer_id} {s.period_label}"
+                    for s in summaries
+                    if kernel.latest_calculation_id(s.issuer_id, s.metric) != s.calculation_id
+                ]
+            matches = (
+                not wrong
+                and not outside
+                and not off_basis
+                and issuers == set(claim.issuer_ids)
+                and len(issuers) == len(summaries)
+            )
             check(
                 "calculation_matches_claim",
                 claim.claim_id,
                 matches,
-                f"metric {claim.metric}, issuers {sorted(issuers)}"
-                + (f"; wrong metric {wrong}" if wrong else ""),
+                f"metric {claim.metric}, issuers {sorted(issuers)}, basis {claim.period_basis}"
+                + (f"; wrong metric {wrong}" if wrong else "")
+                + (f"; outside run scope {outside}" if outside else "")
+                + (f"; not on {claim.period_basis} basis: {off_basis}" if off_basis else ""),
             )
             for summary in summaries:
                 kernel_checks(summary, claim.claim_id)
@@ -292,8 +431,9 @@ def verify(
                 if mixed_ccy
                 else f"units {sorted(units)}",
             )
-            outputs = [(s.output, s.unit) for s in summaries if s.output is not None]
-            untraced = _traced(claim.statement, outputs)
+            untraced = _traced(claim.statement, summaries, kernel.aliases) + text_red_flags(
+                claim.statement, report.as_of
+            )
             check(
                 "numbers_in_text_traced",
                 claim.claim_id,
@@ -303,17 +443,21 @@ def verify(
                 else f"figures not in the cited calculations: {untraced}",
             )
 
-    untraced_summary = _traced(
-        report.summary, [(s.output, s.unit) for s in calcs.values() if s.output is not None]
-    )
-    check(
-        "numbers_in_text_traced",
-        None,
-        not untraced_summary,
-        "summary figures traced"
-        if not untraced_summary
-        else f"summary figures not in any cited calculation: {untraced_summary}",
-    )
+    # Figures live in claim cards rendered from calculations; free text carries none.
+    for label, text in [("summary", report.summary)] + [
+        (f"assumption {i + 1}", t) for i, t in enumerate(report.assumptions)
+    ]:
+        problems = [f"figure {f.text}" for f in numbers_in(text)] + text_red_flags(
+            text, report.as_of
+        )
+        check(
+            "numbers_in_text_traced",
+            None,
+            not problems,
+            f"{label}: no figures"
+            if not problems
+            else f"{label} must not state figures: {problems}",
+        )
 
     needed = sorted(
         {

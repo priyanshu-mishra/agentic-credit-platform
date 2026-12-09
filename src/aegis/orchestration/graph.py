@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING, Annotated, Any, Literal, TypedDict
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, Send, interrupt
+from pydantic import ValidationError
 
 from aegis.agents import prompts
 from aegis.agents.runner import AgentError, run_agent
@@ -361,6 +362,8 @@ def execute(
     checkpointer: BaseCheckpointSaver[Any] | None = None,
 ) -> tuple[GraphOutcome, str | None]:
     """Start or resume the run's graph. Never raises for model/tool/budget failures."""
+    from aegis.runs.repository import PublicationRefused  # lazy: runs imports orchestration lazily
+
     manager: AbstractContextManager[BaseCheckpointSaver[Any]] = (
         nullcontext(checkpointer) if checkpointer is not None else _postgres_checkpointer()
     )
@@ -386,6 +389,8 @@ def execute(
                 )
             elif snapshot.next:
                 app.invoke(None, config)  # crashed mid-run: continue from the last checkpoint
+            elif snapshot.values.get("outcome"):
+                pass  # finished before a crash/requeue: report it, never re-run from START
             else:
                 services.emit(
                     "run.started",
@@ -406,6 +411,12 @@ def execute(
             return "failed", str(exc)
         except FixtureNotFoundError:
             return "failed", "no recorded model response for this request (fixture mode)"
+        except PublicationRefused as exc:
+            if services.cancelled():
+                return "cancelled", None
+            return "failed", f"publication refused: {exc}"
+        except ValidationError as exc:  # model output that slipped past the output schema
+            return "failed", f"invalid model output: {exc.error_count()} validation error(s)"
         final = app.get_state(config)
         if final.interrupts:
             return "waiting_approval", None

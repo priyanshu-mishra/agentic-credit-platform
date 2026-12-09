@@ -4,7 +4,7 @@ models never supply values, units, warnings or claim kinds; the system attaches 
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -47,7 +47,7 @@ class AnalystOutput(BaseModel):
 
     issuer_id: str = Field(pattern=ISSUER_ID)
     claims: list[AnalystClaimOut] = Field(min_length=1, max_length=12)
-    observations: list[str] = Field(default=[], max_length=6)
+    observations: list[Annotated[str, Field(max_length=300)]] = Field(default=[], max_length=6)
 
 
 class ComparisonClaimOut(BaseModel):
@@ -55,10 +55,10 @@ class ComparisonClaimOut(BaseModel):
 
     claim_id: str = Field(pattern=CLAIM_ID)
     metric: MetricName
-    issuer_ids: list[str] = Field(min_length=2)
+    issuer_ids: list[Annotated[str, Field(pattern=ISSUER_ID)]] = Field(min_length=2)
     period_basis: PeriodBasis
-    calculation_ids: list[str] = Field(min_length=2)
-    supporting_claim_ids: list[str] = []
+    calculation_ids: list[Annotated[str, Field(pattern=CALCULATION_ID)]] = Field(min_length=2)
+    supporting_claim_ids: list[Annotated[str, Field(pattern=CLAIM_ID)]] = []
     statement: str = Field(min_length=1, max_length=600)
 
 

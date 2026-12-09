@@ -13,12 +13,13 @@ from pydantic import BaseModel, ValidationError
 
 from aegis.agents.schemas import response_schema
 from aegis.harness.providers import Message, ModelRequest, ModelResponse
-from aegis.tools.registry import ToolContext
+from aegis.tools.registry import ToolContext, ToolResult
 
 if TYPE_CHECKING:
     from aegis.runs.services import RunServices
 
 MAX_TOOL_STEPS = 3
+MAX_CALLS_PER_STEP = 4
 
 
 class AgentError(RuntimeError):
@@ -80,6 +81,7 @@ def run_agent[T: BaseModel](
         role=role,  # type: ignore[arg-type]
         as_of=services.run.as_of,
         deadline=services.budget.deadline_monotonic(),
+        issuer_ids=(branch,) if branch else services.run.issuer_ids,
     )
     declarations = services.tools.declarations(ctx.role) if use_tools else ()
 
@@ -111,7 +113,16 @@ def run_agent[T: BaseModel](
                     "branch": branch,
                 },
             )
-            result = services.tools.invoke(call, ctx)
+            result = (
+                services.tools.invoke(call, ctx)
+                if index < MAX_CALLS_PER_STEP
+                else ToolResult(
+                    call_id=call.id,
+                    tool=call.name,
+                    status="rejected",
+                    error=f"at most {MAX_CALLS_PER_STEP} tool calls per turn",
+                )
+            )
             services.emit(
                 "tool.completed",
                 {

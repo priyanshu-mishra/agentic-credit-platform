@@ -21,6 +21,19 @@
       "output_tokens": 20
     }
   },
+  "2d58ccf2cb380b8f049529a807b42d90de87eff7a4bc861daea84ba94a78359d": {
+    "duration_ms": 1,
+    "fixture_id": "2d58ccf2cb380b8f049529a807b42d90de87eff7a4bc861daea84ba94a78359d",
+    "model": null,
+    "provider": "scripted",
+    "text": "{\"issuer_id\": \"CMCSA\", \"claims\": [{\"claim_id\": \"cmcsa-gross_leverage\", \"metric\": \"gross_leverage\", \"period_label\": \"Q3 FY2026\", \"calculation_id\": \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\", \"statement\": \"Gross leverage was 2.61x.\"}]}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 100,
+      "output_tokens": 20
+    }
+  },
   "5e76444053da43c90c7715f343e4f137bb20f36fedbc00606ad2d4bf54886b8c": {
     "duration_ms": 1,
     "fixture_id": "5e76444053da43c90c7715f343e4f137bb20f36fedbc00606ad2d4bf54886b8c",
@@ -43,6 +56,32 @@
       "output_tokens": 20
     }
   },
+  "9633d23b15db5025786d771ba471a228c13c0b2399ae7d2a6c93a368f81024af": {
+    "duration_ms": 1,
+    "fixture_id": "9633d23b15db5025786d771ba471a228c13c0b2399ae7d2a6c93a368f81024af",
+    "model": null,
+    "provider": "scripted",
+    "text": "{\"issuer_id\": \"VOD\", \"claims\": [{\"claim_id\": \"vod-gross_leverage\", \"metric\": \"gross_leverage\", \"period_label\": \"H1 FY2026\", \"calculation_id\": \"calc_8dc5ca3dc1f36e0a38b1638d901cce0ab9b5fbe3cd07a376240f00354b235b39\", \"statement\": \"Gross leverage was 4.72x.\"}]}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 100,
+      "output_tokens": 20
+    }
+  },
+  "9e1b66ec00af6f05204d1fc64fd4cf90c90c72ce79ceb001f9d5f5292ee8f008": {
+    "duration_ms": 1,
+    "fixture_id": "9e1b66ec00af6f05204d1fc64fd4cf90c90c72ce79ceb001f9d5f5292ee8f008",
+    "model": null,
+    "provider": "scripted",
+    "text": "{\"issuer_id\": \"UPS\", \"claims\": [{\"claim_id\": \"ups-gross_leverage\", \"metric\": \"gross_leverage\", \"period_label\": \"Q3 FY2026\", \"calculation_id\": \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\", \"statement\": \"Gross leverage was 2.50x.\"}]}",
+    "tool_calls": [],
+    "usage": {
+      "cost_usd": null,
+      "input_tokens": 100,
+      "output_tokens": 20
+    }
+  },
   "a225aed1a564e5e6cedbbe0aecd8925af2cf6e02b664c19cbf09f315a76dddb0": {
     "duration_ms": 1,
     "fixture_id": "a225aed1a564e5e6cedbbe0aecd8925af2cf6e02b664c19cbf09f315a76dddb0",
@@ -56,38 +95,12 @@
       "output_tokens": 20
     }
   },
-  "b167140b7954b877cc4e2cf36ea5fa96417543f3aa89d0ae44634363f984cc79": {
+  "a496e76e2eb2ec99dce0d04dcf76831442e1f4046838d55757b5f21e3ce1052f": {
     "duration_ms": 1,
-    "fixture_id": "b167140b7954b877cc4e2cf36ea5fa96417543f3aa89d0ae44634363f984cc79",
+    "fixture_id": "a496e76e2eb2ec99dce0d04dcf76831442e1f4046838d55757b5f21e3ce1052f",
     "model": null,
     "provider": "scripted",
-    "text": "{\"issuer_id\": \"VOD\", \"claims\": [{\"claim_id\": \"vod-gross_leverage\", \"metric\": \"gross_leverage\", \"period_label\": \"H1 FY2026\", \"calculation_id\": \"calc_8dc5ca3dc1f36e0a38b1638d901cce0ab9b5fbe3cd07a376240f00354b235b39\", \"statement\": \"Gross leverage was 4.72x.\"}]}",
-    "tool_calls": [],
-    "usage": {
-      "cost_usd": null,
-      "input_tokens": 100,
-      "output_tokens": 20
-    }
-  },
-  "b22ed8009cf8baa199802ce350720f151fb711fceaf3a9f7b7c0c99b17f43ebe": {
-    "duration_ms": 1,
-    "fixture_id": "b22ed8009cf8baa199802ce350720f151fb711fceaf3a9f7b7c0c99b17f43ebe",
-    "model": null,
-    "provider": "scripted",
-    "text": "{\"issuer_id\": \"UPS\", \"claims\": [{\"claim_id\": \"ups-gross_leverage\", \"metric\": \"gross_leverage\", \"period_label\": \"Q3 FY2026\", \"calculation_id\": \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\", \"statement\": \"Gross leverage was 2.50x.\"}]}",
-    "tool_calls": [],
-    "usage": {
-      "cost_usd": null,
-      "input_tokens": 100,
-      "output_tokens": 20
-    }
-  },
-  "c81e10fe773cbcf4db418cffd04d8fe6844d191be236185a8a1b51584cf99d24": {
-    "duration_ms": 1,
-    "fixture_id": "c81e10fe773cbcf4db418cffd04d8fe6844d191be236185a8a1b51584cf99d24",
-    "model": null,
-    "provider": "scripted",
-    "text": "{\"issuer_id\": \"CMCSA\", \"claims\": [{\"claim_id\": \"cmcsa-gross_leverage\", \"metric\": \"gross_leverage\", \"period_label\": \"Q3 FY2026\", \"calculation_id\": \"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\", \"statement\": \"Gross leverage was 2.61x.\"}]}",
+    "text": "{\"summary\": \"Gross leverage compared across the requested issuers.\", \"comparison_claims\": [{\"claim_id\": \"cmp-gross_leverage\", \"metric\": \"gross_leverage\", \"issuer_ids\": [\"CMCSA\", \"UPS\", \"VOD\"], \"period_basis\": \"latest\", \"calculation_ids\": [\"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\", \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\", \"calc_8dc5ca3dc1f36e0a38b1638d901cce0ab9b5fbe3cd07a376240f00354b235b39\"], \"supporting_claim_ids\": [\"cmcsa-gross_leverage\", \"ups-gross_leverage\", \"vod-gross_leverage\"], \"statement\": \"Gross leverage: CMCSA 2.61x, UPS 2.50x, VOD 4.72x.\"}], \"assumptions\": [\"Synthetic data.\"]}",
     "tool_calls": [],
     "usage": {
       "cost_usd": null,
@@ -111,19 +124,6 @@
         "signature": null
       }
     ],
-    "usage": {
-      "cost_usd": null,
-      "input_tokens": 100,
-      "output_tokens": 20
-    }
-  },
-  "ff97c6397559d398627d6465ec898ba659564196f8711482b968c2613c8da259": {
-    "duration_ms": 1,
-    "fixture_id": "ff97c6397559d398627d6465ec898ba659564196f8711482b968c2613c8da259",
-    "model": null,
-    "provider": "scripted",
-    "text": "{\"summary\": \"Gross leverage compared across the requested issuers.\", \"comparison_claims\": [{\"claim_id\": \"cmp-gross_leverage\", \"metric\": \"gross_leverage\", \"issuer_ids\": [\"CMCSA\", \"UPS\", \"VOD\"], \"period_basis\": \"latest\", \"calculation_ids\": [\"calc_efb79fc6280e251af2b8a4f9b422371996e68fa18bd3cc248c83a21da2a792b0\", \"calc_f9e5996ef4322a17c7534bb1a914f6a6bfcbbec7d8cedb2dd26270e77653f29e\", \"calc_8dc5ca3dc1f36e0a38b1638d901cce0ab9b5fbe3cd07a376240f00354b235b39\"], \"supporting_claim_ids\": [\"cmcsa-gross_leverage\", \"ups-gross_leverage\", \"vod-gross_leverage\"], \"statement\": \"Gross leverage: CMCSA 2.61x, UPS 2.50x, VOD 4.72x.\"}], \"assumptions\": [\"Synthetic data.\"]}",
-    "tool_calls": [],
     "usage": {
       "cost_usd": null,
       "input_tokens": 100,

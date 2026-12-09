@@ -36,7 +36,11 @@ SYNTHESIS = (
     "Each comparison claim covers one metric across at least two issuers, cites one calculation_id "
     "per issuer, and lists the analyst claim ids it builds on. Never compare currency amounts "
     "(fcf_ltm, liquidity_surplus) across different currencies; compare ratios instead. State "
-    "assumptions explicitly. Keep the summary factual and short."
+    "assumptions explicitly. Keep the summary factual and short. The summary and assumptions must "
+    "contain NO figures (no numbers at all): figures appear only in claims. In a comparison "
+    "statement, name the issuer (ticker or company name) immediately before each of its figures, "
+    "e.g. 'UPS at 2.50x vs Comcast at 2.61x'. Use period_basis 'latest' with each issuer's newest "
+    "period, or 'FY' with fiscal-year (FYyyyy) calculations only."
 )
 
 REPAIR = (

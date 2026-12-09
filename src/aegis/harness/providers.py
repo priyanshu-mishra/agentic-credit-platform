@@ -107,6 +107,8 @@ class FixtureModelProvider:
 
     @classmethod
     def from_file(cls, path: Path) -> FixtureModelProvider:
+        if not path.exists():  # nothing recorded yet: every request fails honestly as not found
+            return cls({})
         raw = json.loads(path.read_text(encoding="utf-8"))
         return cls({key: ModelResponse.model_validate(value) for key, value in raw.items()})
 

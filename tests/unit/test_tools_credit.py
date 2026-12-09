@@ -44,8 +44,15 @@ class FakeRepo:
         return None
 
 
-def _ctx(role: Role = "analyst", as_of: datetime | None = None, ttl: float = 60) -> ToolContext:
-    return ToolContext("run_x", role, as_of or ts("2026-03-31T00:00:00"), time.monotonic() + ttl)
+def _ctx(
+    role: Role = "analyst",
+    as_of: datetime | None = None,
+    ttl: float = 60,
+    scope: tuple[str, ...] = ("SYNQ",),
+) -> ToolContext:
+    return ToolContext(
+        "run_x", role, as_of or ts("2026-03-31T00:00:00"), time.monotonic() + ttl, scope
+    )
 
 
 def _call(name: str, **args: Any) -> ToolCall:
@@ -123,7 +130,10 @@ def test_policy_rejections_never_raise(repo: FakeRepo) -> None:
 
 def test_unknown_issuer_and_no_data_are_errors(repo: FakeRepo) -> None:
     reg = build_registry(repo)
-    assert reg.invoke(_call("get_credit_metrics", issuer_id="NOPE"), _ctx()).status == "error"
+    assert (
+        reg.invoke(_call("get_credit_metrics", issuer_id="NOPE"), _ctx(scope=("NOPE",))).status
+        == "error"
+    )
     early = _ctx(as_of=ts("2020-01-01T00:00:00"))
     assert reg.invoke(_call("get_credit_metrics", issuer_id="SYNQ"), early).status == "error"
 
@@ -139,3 +149,9 @@ def test_declarations_by_role_and_no_as_of(repo: FakeRepo) -> None:
     for d in reg.declarations("analyst"):
         assert set(d) == {"name", "description", "parameters"}
         assert "as_of" not in str(d["parameters"])
+
+
+def test_issuer_outside_scope_rejected(repo: FakeRepo) -> None:
+    res = build_registry(repo).invoke(_call("get_credit_metrics", issuer_id="AAPL"), _ctx())
+    assert res.status == "rejected" and res.error is not None and "scope" in res.error
+    assert repo.calcs == {}

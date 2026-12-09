@@ -1,534 +1,599 @@
 [
-  {
-    "id": "DATA-01",
-    "priority": "P0",
-    "requirement": "Ingest SEC filings and XBRL for five issuers",
-    "acceptance": "Immutable raw artifacts, accession IDs, source hashes; retry does not duplicate",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "DATA-02",
-    "priority": "P0",
-    "requirement": "Normalize eight quarters of financial facts",
-    "acceptance": "Audited fixtures reconcile annual/YTD values and missing data",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "DATA-03",
-    "priority": "P0",
-    "requirement": "Historical as-of queries",
-    "acceptance": "Future filing and revised macro vintage excluded in tests",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "DATA-04",
-    "priority": "P0",
-    "requirement": "Macro rates, curve and spreads",
-    "acceptance": "Units, dates, vintage and missing values retained",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "DATA-05",
-    "priority": "P0",
-    "requirement": "Synthetic portfolio and instrument master",
-    "acceptance": "20 bonds, explicit synthetic flags, consistent valuation date",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "DATA-06",
-    "priority": "P1",
-    "requirement": "Incremental filing changes",
-    "acceptance": "New accession triggers diff, no silent overwrite",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "FIN-01",
-    "priority": "P0",
-    "requirement": "Leverage, coverage, FCF and liquidity",
-    "acceptance": "Known-answer fixtures and invalid denominator handling",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "FIN-02",
-    "priority": "P0",
-    "requirement": "Bond price, accrued interest, duration, DV01",
-    "acceptance": "Independent cash-flow reference and QuantLib cross-check",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "FIN-03",
-    "priority": "P0",
-    "requirement": "Portfolio exposure and rate/spread scenarios",
-    "acceptance": "Position P&L sums to portfolio; zero shock gives zero P&L",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "FIN-04",
-    "priority": "P0",
-    "requirement": "Issuer refinancing and EBITDA stress",
-    "acceptance": "Assumptions versioned; only affected debt reprices",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "RAG-01",
-    "priority": "P0",
-    "requirement": "Section-aware filing search",
-    "acceptance": "Evidence passages with accession and stable anchors",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "RAG-02",
-    "priority": "P0",
-    "requirement": "Hybrid retrieval and reranking experiment",
-    "acceptance": "Held-out Recall@K and latency compared with lexical/dense",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "RUN-01",
-    "priority": "P0",
-    "requirement": "Single-agent typed tool baseline",
-    "acceptance": "Same data/tools as multi-agent variant",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "RUN-02",
-    "priority": "P0",
-    "requirement": "Stateful specialist workflow",
-    "acceptance": "Parallel research, join, bounded repair, terminal states",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "RUN-03",
-    "priority": "P0",
-    "requirement": "Durable execution and cancellation",
-    "acceptance": "Restart test, no duplicate publication, cancellation visible",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "RUN-04",
-    "priority": "P0",
-    "requirement": "Typed research output",
-    "acceptance": "Claim IDs, evidence IDs, assumptions, warnings, coverage",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "SAFE-01",
-    "priority": "P0",
-    "requirement": "Verification and publication gate",
-    "acceptance": "Unsupported material claim blocks publication",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "SAFE-02",
-    "priority": "P0",
-    "requirement": "Authenticated approval of exact report revision",
-    "acceptance": "Changed report invalidates approval; duplicate request safe",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "SAFE-03",
-    "priority": "P0",
-    "requirement": "Tool policy and isolation",
-    "acceptance": "Injection, cross-user access and invalid arguments denied",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "UI-01",
-    "priority": "P0",
-    "requirement": "Research workspace with streamed progress",
-    "acceptance": "Browser test disconnect/reconnect, no duplicate events",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "UI-02",
-    "priority": "P0",
-    "requirement": "Issuer and portfolio workspaces",
-    "acceptance": "Charts/tables backed by same calculation IDs as report",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "UI-03",
-    "priority": "P0",
-    "requirement": "Evidence and approval panels",
-    "acceptance": "Click claim to inspect original evidence and assumptions",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "UI-04",
-    "priority": "P0",
-    "requirement": "Trace and evaluation workspaces",
-    "acceptance": "Actual run spans and scored cases, not mock metrics",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "EVAL-01",
-    "priority": "P0",
-    "requirement": "Versioned evaluation corpus",
-    "acceptance": "50+ cases, independent expected results, frozen split",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "EVAL-02",
-    "priority": "P0",
-    "requirement": "Compare architectures and retrieval",
-    "acceptance": "Paired tasks, repeat trials, uncertainty and cost",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "EVAL-03",
-    "priority": "P0",
-    "requirement": "Regression and fault injection",
-    "acceptance": "CI fixtures, policy tests, opt-in live evaluations",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "API-01",
-    "priority": "P1",
-    "requirement": "MCP read-only financial tools",
-    "acceptance": "Schema compatibility and permission tests",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "UI-05",
-    "priority": "P1",
-    "requirement": "AG-UI adapter",
-    "acceptance": "Contract and reconnection tests, no second state authority",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "OPS-01",
-    "priority": "P0",
-    "requirement": "Reproducible deployment",
-    "acceptance": "Clean checkout, lockfiles, migrations, fixture demo",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "OPS-02",
-    "priority": "P0",
-    "requirement": "Public documentation",
-    "acceptance": "Demo, methodology, limitations, attribution, measured results",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "M0-01",
-    "priority": "M0",
-    "requirement": "Clean setup from fresh clone",
-    "acceptance": "uv sync --frozen, pnpm install --frozen-lockfile, compose db healthy, alembic upgrade head succeed; setup time measured, not claimed",
-    "passed": true,
-    "evidence": [
-      "2026-12-08 Colima (docker 29.10.1): docker-compose up -d --wait db -> healthy in 32s incl. first image pull; PostgreSQL 18.7, port 127.0.0.1:5432 only; init script created aegis_test",
-      "uv run alembic upgrade head -> 0001_baseline (head)",
-      "Clean-checkout copy: CI=true AEGIS_TEST_DATABASE_URL=...aegis_test scripts/check.sh --e2e -> rc=0, 25s (warm caches): uv sync --frozen, pnpm install --frozen-lockfile, all checks",
-      "Caveat: compose was run from the working tree, not from a git clone (no commits yet)"
-    ]
-  },
-  {
-    "id": "M0-02",
-    "priority": "M0",
-    "requirement": "API liveness",
-    "acceptance": "GET /healthz returns 200 with mode=fixture, version, synthetic_data=true; no DB access",
-    "passed": true,
-    "evidence": [
-      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
-      "pytest tests/unit/test_health.py::test_healthz_exact_body passed (exact JSON, mode=fixture, synthetic_data=true)",
-      "Playwright smoke starts real uvicorn and waits on GET /healthz; 3/3 browser tests passed"
-    ]
-  },
-  {
-    "id": "M0-03",
-    "priority": "M0",
-    "requirement": "API readiness fails closed",
-    "acceptance": "GET /readyz 200 when DB reachable and migrations at head; 503 typed error without credentials when DB down",
-    "passed": true,
-    "evidence": [
-      "pytest -m db: 2 passed (ready after upgrade; 503 'migrations not at head' after downgrade)",
-      "Live uvicorn: /readyz 200 {status:ready, database:ok, migrations:at_head}; db stopped -> 503 not_ready 'database unreachable' in <1s; alembic downgrade base -> 503 'migrations not at head'; upgrade -> 200",
-      "Server log contains no DB password (grep count 0)",
-      "tests/unit/test_readiness_bounds.py: silent loopback server -> 503 within budget"
-    ]
-  },
-  {
-    "id": "M0-04",
-    "priority": "M0",
-    "requirement": "UI shell shows mode",
-    "acceptance": "Next.js shell shows FIXTURE MODE and SYNTHETIC DATA text labels and live API status from server-side fetch",
-    "passed": true,
-    "evidence": [
-      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
-      "Playwright: 'shell loads with fixture and synthetic labels' passed (FIXTURE MODE, SYNTHETIC DATA, API: ok from live /healthz)",
-      "Playwright: 'shell shows unreachable state without faking status' passed (MODE UNKNOWN, SYNTHETIC DATA (UNVERIFIED))"
-    ]
-  },
-  {
-    "id": "M0-05",
-    "priority": "M0",
-    "requirement": "Static checks and unit tests",
-    "acceptance": "ruff, ruff format, mypy --strict, pytest, eslint, tsc, next build all pass",
-    "passed": true,
-    "evidence": [
-      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
-      "ruff check: All checks passed; ruff format --check clean; mypy strict src tests migrations: no issues in 32 files; pytest -m 'not db': 37 passed, 2 deselected",
-      "eslint (v9.39.5, no peer issues), tsc --noEmit, next build (16.5.1) clean"
-    ]
-  },
-  {
-    "id": "M0-06",
-    "priority": "M0",
-    "requirement": "Browser smoke test",
-    "acceptance": "Playwright smoke passes: labels visible, keyboard focus visible, no console errors, no non-localhost requests",
-    "passed": true,
-    "evidence": [
-      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
-      "Playwright 1.65.2 chromium: 3 passed (3.3s); asserts no non-localhost requests, no console errors, visible keyboard focus, single h1"
-    ]
-  },
-  {
-    "id": "M0-07",
-    "priority": "M0",
-    "requirement": "No network or model calls in tests",
-    "acceptance": "Socket guard blocks non-loopback connections; guard test proves an outbound connection is rejected; fixture provider only",
-    "passed": true,
-    "evidence": [
-      "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
-      "tests/unit/test_network_guard.py: connect, create_connection, getaddrinfo, gethostbyname and UDP sendto to non-loopback all raise NetworkBlockedError",
-      "Known limitation documented in tests/conftest.py: native libpq/uvloop bypass the Python guard; db tests are restricted to loopback *_test databases",
-      "No model SDK installed; FixtureModelProvider raises on unrecorded requests (test_task_fallback_is_off_by_default)"
-    ]
-  },
-  {
-    "id": "M0-08",
-    "priority": "M0",
-    "requirement": "CI green",
-    "acceptance": "GitHub Actions CI (python+db, web+e2e) passes on first push",
-    "passed": true,
-    "evidence": [
-      "GitHub Actions run 47956325045 on commit ab7aeba (priyanshu-mishra/agentic-credit-platform, private): conclusion success",
-      "python job 39s: ruff clean, mypy 32 files no issues, alembic upgrade head on pgvector pg18 service, pytest 39 passed (37 unit + 2 db)",
-      "web job 81s: lint, typecheck, build, Playwright 3 passed"
-    ]
-  },
-  {
-    "id": "M0-09",
-    "priority": "M0",
-    "requirement": "Decisions recorded",
-    "acceptance": "ADR-001, ADR-002 and dependency license inventory written and reviewed",
-    "passed": true,
-    "evidence": [
-      "docs/adr/ADR-001-modular-monolith.md and ADR-002-frontend-runtime-boundary.md: owner confirmed text in chat 2026-12-08; status set to Accepted",
-      "docs/LICENSES.md generated from installed package metadata; independent Opus review completed with findings fixed"
-    ]
-  },
-  {
-    "id": "M1-01",
-    "priority": "M1",
-    "requirement": "Allowlisted SEC ingest CLI",
-    "acceptance": "Host allowlist, User-Agent required (fail closed), rate limit, bounded retries; tested offline with a mock transport",
-    "passed": true,
-    "evidence": [
-      "tests/unit/test_sec_client.py (httpx MockTransport): host allowlist, missing/invalid User-Agent refused before any request, 429/5xx retries bounded at 3 with capped backoff, rate spacing; test_ingest.py: CLI exits 2 without AEGIS_SEC_USER_AGENT and never builds a client",
-      "2026-12-08 owner ran `uv run aegis ingest sec --issuer UPS VOD`: 7 artifacts created; manifest checked to contain no User-Agent/personal data"
-    ]
-  },
-  {
-    "id": "M1-02",
-    "priority": "M1",
-    "requirement": "Raw UPS and VOD artifacts stored",
-    "acceptance": "Content-addressed gzip artifacts plus manifest; sha256 of each file verified by test",
-    "passed": true,
-    "evidence": [
-      "data/raw/sec/*.json.gz (7 files, ~420 KB) + data/raw/manifest.json; sha256 is of the uncompressed bytes as served",
-      "tests/unit/test_known_answers.py::test_raw_artifacts_match_manifest_hashes -> RawStore.verify_all passes (hash and byte size)"
-    ]
-  },
-  {
-    "id": "M1-03",
-    "priority": "M1",
-    "requirement": "Normalization and period derivation reconcile",
-    "acceptance": "Derived quarters/halves sum exactly to FY; LTM identities hold; forms filtered; missing acceptance rejected",
-    "passed": true,
-    "evidence": [
-      "tests/unit/test_periods.py: derived quarters sum exactly to FY; LTM identity mid-year and at FY end; discrete-sum fallback; March year-end halves (H2 = FY - H1); 52/53-week tolerance",
-      "tests/unit/test_normalize.py: form allowlist (DEF 14A dropped), acceptance_unknown rejected, exact duplicates, Decimal exactness",
-      "Real data: UPS 26,739 facts / 0 rejected; VOD 7,449 facts / 601 rejected acceptance_unknown (one 2018 20-F absent from SEC submissions)"
-    ]
-  },
-  {
-    "id": "M1-04",
-    "priority": "M1",
-    "requirement": "As-of correctness",
-    "acceptance": "Facts accepted after the cutoff are excluded; restatements respect the cutoff; same-instant conflicts fail closed; real check: UPS Q3 2026 absent at 2026-10-01",
-    "passed": true,
-    "evidence": [
-      "tests/unit/test_periods.py + test_review_regressions.py: future filing excluded until acceptance (1 s granularity), restatement respects cutoff, same-instant conflicts fail closed and block tolerance fallback, LTM refuses mixed restated/unrestated bases",
-      "Real data: UPS at 2026-10-01 newest period is Q2 FY2026; Q3 FY2026 appears only after 10-Q acceptance 2026-11-04T21:53:44Z",
-      "Independent Opus review: 60 cutoffs 2012-2026 on real UPS+VOD, all-facts vs pre-filtered facts give identical outputs, calculation ids and snapshots; coverage-count leak found and fixed"
-    ]
-  },
-  {
-    "id": "M1-05",
-    "priority": "M1",
-    "requirement": "Credit metrics with null semantics",
-    "acceptance": "Gross/net leverage, LTM FCF, interest coverage, liquidity ratio/surplus; missing or invalid inputs give null plus a warning, never zero",
-    "passed": true,
-    "evidence": [
-      "tests/unit/test_credit_metrics.py: six metrics hand-checked; missing input -> null + missing_input (not zero); nonpositive EBITDA/interest -> null + nonpositive_denominator; negative capex -> unexpected_sign; proxy and lease-basis warnings",
-      "Owner decision 2026-12-08: reported EBITDA (no impairment add-back), labelled in formula text and coverage notes"
-    ]
-  },
-  {
-    "id": "M1-06",
-    "priority": "M1",
-    "requirement": "Known-answer tests for UPS and VOD",
-    "acceptance": "Expected inputs read from filing statements with locators; owner review recorded",
-    "passed": true,
-    "evidence": [
-      "tests/fixtures/known_answers/{UPS,VOD}.yaml + tests/unit/test_known_answers.py: UPS FY2025 & Q3 FY2026, VOD FY2025 & H1 FY2026 - 24 metrics and 32 inputs match values read from filed statements; found and fixed UPS D&A mapping bug",
-      "Owner reviewed fixtures against cited statement pages 2026-12-08 (reviewed_by set)",
-      "Caveat accepted by owner: VOD D&A is XBRL-tagged (not on statement face) and not independently cross-checked",
-      "CI run 48149145913 green with known-answer tests on committed raw data"
-    ]
-  },
-  {
-    "id": "M1-07",
-    "priority": "M1",
-    "requirement": "Evidence drilldown",
-    "acceptance": "API and CLI: metric -> calculation -> evidence -> filing -> artifact hash",
-    "passed": true,
-    "evidence": [
-      "tests/integration/test_metrics_drilldown.py (Postgres): API metric -> /v1/calculations -> /v1/evidence -> artifact sha256 in manifest; 34-digit value exact through NUMERIC + JSON",
-      "Real data: `aegis explain` on UPS Q3 FY2026 gross leverage lists 7 facts with accession, acceptance time, JSON pointer, artifact sha256 and EDGAR index URL"
-    ]
-  },
-  {
-    "id": "M1-08",
-    "priority": "M1",
-    "requirement": "Immutability and idempotent reload",
-    "acceptance": "UPDATE/DELETE rejected by triggers; reloading inserts nothing",
-    "passed": true,
-    "evidence": [
-      "tests/integration/test_immutability.py: UPDATE/DELETE raise on source_artifact, filing, financial_fact, evidence, calculation",
-      "tests/integration/test_loader_idempotent.py: second load inserts 0 rows; test_metrics_drilldown.py: repeated metric requests identical",
-      "Calculation id now hashes the full record (review finding 1); regression test proves differing records never share an id"
-    ]
-  },
-  {
-    "id": "M1-09",
-    "priority": "M1",
-    "requirement": "ADR-003/004 and doc updates",
-    "acceptance": "ADRs written and confirmed by owner; CONTEXT/PRD/ROADMAP reflect multi-jurisdiction scope",
-    "passed": true,
-    "evidence": [
-      "ADR-003 (Postgres before Parquet) and ADR-004 (multi-jurisdiction scope): Status Accepted, owner confirmed 2026-12-08",
-      "docs/CONTEXT.md, PRD.md (DATA-02), ROADMAP.md (M2) updated to the multi-jurisdiction scope"
-    ]
-  },
-  {
-    "id": "M2A-01",
-    "priority": "M2A",
-    "requirement": "Multi-source contracts and migration",
-    "acceptance": "CIK or LEI, annual frequency, ESEF artifact kinds; existing data reloads unchanged",
-    "passed": true,
-    "evidence": [
-      "migration 0003_multi_source; tests/integration/test_multi_source.py (lei-only annual issuer, neither-id rejected by DB check, ESEF artifact/filing/evidence rows, downgrade refuses ESEF/annual rows)",
-      "dev DB 2026-12-08: second `aegis load` UPS +0/+0/+0/+0 parsed=26739, VOD +0/+0/+0/+0 parsed=7449; `alembic downgrade -1 && upgrade head` round trip clean"
-    ]
-  },
-  {
-    "id": "M2A-02",
-    "priority": "M2A",
-    "requirement": "SEC ingest of VZ, ATT, CMCSA, FDX",
-    "acceptance": "Submissions-name check fails closed on CIK mismatch; four issuers ingested",
-    "passed": false,
-    "evidence": [
-      "name check implemented and unit tested (tests/unit/test_ingest.py: match, suffix variants, formerNames, mismatch stores nothing, missing cik); real ingest pending owner run"
-    ]
-  },
-  {
-    "id": "M2A-03",
-    "priority": "M2A",
-    "requirement": "ESEF ingest fails closed",
-    "acceptance": "No publication time, LEI mismatch, dimensional facts, Arelle missing, re-extraction of a stored package all refused; raw packages never committed",
-    "passed": true,
-    "evidence": [
-      "tests/unit/test_esef_adapter.py (50 tests incl. Arelle end-to-end on a tiny synthetic package, data/raw-local gitignored via git check-ignore, re-ingest with another --published-at exits 2)",
-      "tests/unit/test_esef_normalize.py: LEI/form/header/period-after-publication refusals; arelle-release 2.48.1 Apache-2.0 optional extra"
-    ]
-  },
-  {
-    "id": "M2A-04",
-    "priority": "M2A",
-    "requirement": "Annual and May-year-end calendars",
-    "acceptance": "Synthetic plus real-data checks",
-    "passed": false,
-    "evidence": [
-      "synthetic: tests/unit/test_esef_normalize.py (annual FY periods, FedEx-style Q3 ending 2024-02-29 / 2025-02-28, as-of before/after declared ESEF publication); real-data checks pending FDX/DHL/DTE data"
-    ]
-  },
-  {
-    "id": "M2A-05",
-    "priority": "M2A",
-    "requirement": "Known answers for all issuers",
-    "acceptance": "Owner-reviewed fixtures for VZ, ATT, CMCSA, FDX, DHL, DTE",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "M2A-06",
-    "priority": "M2A",
-    "requirement": "Data coverage report",
-    "acceptance": "CLI and API with gaps and comparability flags",
-    "passed": true,
-    "evidence": [
-      "`aegis coverage` and GET /v1/coverage; tests/unit/test_coverage.py, tests/integration/test_coverage_api.py",
-      "dev DB 2026-12-09 `aegis coverage --as-of 2026-11-30T00:00:00Z`: UPS 8/8 complete periods, VOD 8 periods 6 complete, other 6 issuers flagged 'no periods available' (data not yet ingested), DHL/DTE flagged annual-only ESEF"
-    ]
-  },
-  {
-    "id": "M2A-07",
-    "priority": "M2A",
-    "requirement": "Load and compute timings",
-    "acceptance": "Measured for all issuers; Parquet decision recorded against ADR-003",
-    "passed": false,
-    "evidence": []
-  },
-  {
-    "id": "M2A-08",
-    "priority": "M2A",
-    "requirement": "Independent review",
-    "acceptance": "Findings fixed with regression tests",
-    "passed": false,
-    "evidence": [
-      "lead review 2026-12-09 fixed: ESEF re-extraction leak, annual staleness threshold, coverage source label (tests added); independent reviewer not yet run"
-    ]
-  }
+ {
+  "id": "DATA-01",
+  "priority": "P0",
+  "requirement": "Ingest SEC filings and XBRL for five issuers",
+  "acceptance": "Immutable raw artifacts, accession IDs, source hashes; retry does not duplicate",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "DATA-02",
+  "priority": "P0",
+  "requirement": "Normalize eight quarters of financial facts",
+  "acceptance": "Audited fixtures reconcile annual/YTD values and missing data",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "DATA-03",
+  "priority": "P0",
+  "requirement": "Historical as-of queries",
+  "acceptance": "Future filing and revised macro vintage excluded in tests",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "DATA-04",
+  "priority": "P0",
+  "requirement": "Macro rates, curve and spreads",
+  "acceptance": "Units, dates, vintage and missing values retained",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "DATA-05",
+  "priority": "P0",
+  "requirement": "Synthetic portfolio and instrument master",
+  "acceptance": "20 bonds, explicit synthetic flags, consistent valuation date",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "DATA-06",
+  "priority": "P1",
+  "requirement": "Incremental filing changes",
+  "acceptance": "New accession triggers diff, no silent overwrite",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "FIN-01",
+  "priority": "P0",
+  "requirement": "Leverage, coverage, FCF and liquidity",
+  "acceptance": "Known-answer fixtures and invalid denominator handling",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "FIN-02",
+  "priority": "P0",
+  "requirement": "Bond price, accrued interest, duration, DV01",
+  "acceptance": "Independent cash-flow reference and QuantLib cross-check",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "FIN-03",
+  "priority": "P0",
+  "requirement": "Portfolio exposure and rate/spread scenarios",
+  "acceptance": "Position P&L sums to portfolio; zero shock gives zero P&L",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "FIN-04",
+  "priority": "P0",
+  "requirement": "Issuer refinancing and EBITDA stress",
+  "acceptance": "Assumptions versioned; only affected debt reprices",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "RAG-01",
+  "priority": "P0",
+  "requirement": "Section-aware filing search",
+  "acceptance": "Evidence passages with accession and stable anchors",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "RAG-02",
+  "priority": "P0",
+  "requirement": "Hybrid retrieval and reranking experiment",
+  "acceptance": "Held-out Recall@K and latency compared with lexical/dense",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "RUN-01",
+  "priority": "P0",
+  "requirement": "Single-agent typed tool baseline",
+  "acceptance": "Same data/tools as multi-agent variant",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "RUN-02",
+  "priority": "P0",
+  "requirement": "Stateful specialist workflow",
+  "acceptance": "Parallel research, join, bounded repair, terminal states",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "RUN-03",
+  "priority": "P0",
+  "requirement": "Durable execution and cancellation",
+  "acceptance": "Restart test, no duplicate publication, cancellation visible",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "RUN-04",
+  "priority": "P0",
+  "requirement": "Typed research output",
+  "acceptance": "Claim IDs, evidence IDs, assumptions, warnings, coverage",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "SAFE-01",
+  "priority": "P0",
+  "requirement": "Verification and publication gate",
+  "acceptance": "Unsupported material claim blocks publication",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "SAFE-02",
+  "priority": "P0",
+  "requirement": "Authenticated approval of exact report revision",
+  "acceptance": "Changed report invalidates approval; duplicate request safe",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "SAFE-03",
+  "priority": "P0",
+  "requirement": "Tool policy and isolation",
+  "acceptance": "Injection, cross-user access and invalid arguments denied",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "UI-01",
+  "priority": "P0",
+  "requirement": "Research workspace with streamed progress",
+  "acceptance": "Browser test disconnect/reconnect, no duplicate events",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "UI-02",
+  "priority": "P0",
+  "requirement": "Issuer and portfolio workspaces",
+  "acceptance": "Charts/tables backed by same calculation IDs as report",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "UI-03",
+  "priority": "P0",
+  "requirement": "Evidence and approval panels",
+  "acceptance": "Click claim to inspect original evidence and assumptions",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "UI-04",
+  "priority": "P0",
+  "requirement": "Trace and evaluation workspaces",
+  "acceptance": "Actual run spans and scored cases, not mock metrics",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "EVAL-01",
+  "priority": "P0",
+  "requirement": "Versioned evaluation corpus",
+  "acceptance": "50+ cases, independent expected results, frozen split",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "EVAL-02",
+  "priority": "P0",
+  "requirement": "Compare architectures and retrieval",
+  "acceptance": "Paired tasks, repeat trials, uncertainty and cost",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "EVAL-03",
+  "priority": "P0",
+  "requirement": "Regression and fault injection",
+  "acceptance": "CI fixtures, policy tests, opt-in live evaluations",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "API-01",
+  "priority": "P1",
+  "requirement": "MCP read-only financial tools",
+  "acceptance": "Schema compatibility and permission tests",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "UI-05",
+  "priority": "P1",
+  "requirement": "AG-UI adapter",
+  "acceptance": "Contract and reconnection tests, no second state authority",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "OPS-01",
+  "priority": "P0",
+  "requirement": "Reproducible deployment",
+  "acceptance": "Clean checkout, lockfiles, migrations, fixture demo",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "OPS-02",
+  "priority": "P0",
+  "requirement": "Public documentation",
+  "acceptance": "Demo, methodology, limitations, attribution, measured results",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "M0-01",
+  "priority": "M0",
+  "requirement": "Clean setup from fresh clone",
+  "acceptance": "uv sync --frozen, pnpm install --frozen-lockfile, compose db healthy, alembic upgrade head succeed; setup time measured, not claimed",
+  "passed": true,
+  "evidence": [
+   "2026-12-08 Colima (docker 29.10.1): docker-compose up -d --wait db -> healthy in 32s incl. first image pull; PostgreSQL 18.7, port 127.0.0.1:5432 only; init script created aegis_test",
+   "uv run alembic upgrade head -> 0001_baseline (head)",
+   "Clean-checkout copy: CI=true AEGIS_TEST_DATABASE_URL=...aegis_test scripts/check.sh --e2e -> rc=0, 25s (warm caches): uv sync --frozen, pnpm install --frozen-lockfile, all checks",
+   "Caveat: compose was run from the working tree, not from a git clone (no commits yet)"
+  ]
+ },
+ {
+  "id": "M0-02",
+  "priority": "M0",
+  "requirement": "API liveness",
+  "acceptance": "GET /healthz returns 200 with mode=fixture, version, synthetic_data=true; no DB access",
+  "passed": true,
+  "evidence": [
+   "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+   "pytest tests/unit/test_health.py::test_healthz_exact_body passed (exact JSON, mode=fixture, synthetic_data=true)",
+   "Playwright smoke starts real uvicorn and waits on GET /healthz; 3/3 browser tests passed"
+  ]
+ },
+ {
+  "id": "M0-03",
+  "priority": "M0",
+  "requirement": "API readiness fails closed",
+  "acceptance": "GET /readyz 200 when DB reachable and migrations at head; 503 typed error without credentials when DB down",
+  "passed": true,
+  "evidence": [
+   "pytest -m db: 2 passed (ready after upgrade; 503 'migrations not at head' after downgrade)",
+   "Live uvicorn: /readyz 200 {status:ready, database:ok, migrations:at_head}; db stopped -> 503 not_ready 'database unreachable' in <1s; alembic downgrade base -> 503 'migrations not at head'; upgrade -> 200",
+   "Server log contains no DB password (grep count 0)",
+   "tests/unit/test_readiness_bounds.py: silent loopback server -> 503 within budget"
+  ]
+ },
+ {
+  "id": "M0-04",
+  "priority": "M0",
+  "requirement": "UI shell shows mode",
+  "acceptance": "Next.js shell shows FIXTURE MODE and SYNTHETIC DATA text labels and live API status from server-side fetch",
+  "passed": true,
+  "evidence": [
+   "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+   "Playwright: 'shell loads with fixture and synthetic labels' passed (FIXTURE MODE, SYNTHETIC DATA, API: ok from live /healthz)",
+   "Playwright: 'shell shows unreachable state without faking status' passed (MODE UNKNOWN, SYNTHETIC DATA (UNVERIFIED))"
+  ]
+ },
+ {
+  "id": "M0-05",
+  "priority": "M0",
+  "requirement": "Static checks and unit tests",
+  "acceptance": "ruff, ruff format, mypy --strict, pytest, eslint, tsc, next build all pass",
+  "passed": true,
+  "evidence": [
+   "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+   "ruff check: All checks passed; ruff format --check clean; mypy strict src tests migrations: no issues in 32 files; pytest -m 'not db': 37 passed, 2 deselected",
+   "eslint (v9.39.5, no peer issues), tsc --noEmit, next build (16.5.1) clean"
+  ]
+ },
+ {
+  "id": "M0-06",
+  "priority": "M0",
+  "requirement": "Browser smoke test",
+  "acceptance": "Playwright smoke passes: labels visible, keyboard focus visible, no console errors, no non-localhost requests",
+  "passed": true,
+  "evidence": [
+   "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+   "Playwright 1.65.2 chromium: 3 passed (3.3s); asserts no non-localhost requests, no console errors, visible keyboard focus, single h1"
+  ]
+ },
+ {
+  "id": "M0-07",
+  "priority": "M0",
+  "requirement": "No network or model calls in tests",
+  "acceptance": "Socket guard blocks non-loopback connections; guard test proves an outbound connection is rejected; fixture provider only",
+  "passed": true,
+  "evidence": [
+   "2026-12-08 clean-checkout run (untracked files copied to scratch dir): CI=true scripts/check.sh --e2e, rc=0, 24s with warm uv/pnpm caches",
+   "tests/unit/test_network_guard.py: connect, create_connection, getaddrinfo, gethostbyname and UDP sendto to non-loopback all raise NetworkBlockedError",
+   "Known limitation documented in tests/conftest.py: native libpq/uvloop bypass the Python guard; db tests are restricted to loopback *_test databases",
+   "No model SDK installed; FixtureModelProvider raises on unrecorded requests (test_task_fallback_is_off_by_default)"
+  ]
+ },
+ {
+  "id": "M0-08",
+  "priority": "M0",
+  "requirement": "CI green",
+  "acceptance": "GitHub Actions CI (python+db, web+e2e) passes on first push",
+  "passed": true,
+  "evidence": [
+   "GitHub Actions run 47956325045 on commit ab7aeba (priyanshu-mishra/agentic-credit-platform, private): conclusion success",
+   "python job 39s: ruff clean, mypy 32 files no issues, alembic upgrade head on pgvector pg18 service, pytest 39 passed (37 unit + 2 db)",
+   "web job 81s: lint, typecheck, build, Playwright 3 passed"
+  ]
+ },
+ {
+  "id": "M0-09",
+  "priority": "M0",
+  "requirement": "Decisions recorded",
+  "acceptance": "ADR-001, ADR-002 and dependency license inventory written and reviewed",
+  "passed": true,
+  "evidence": [
+   "docs/adr/ADR-001-modular-monolith.md and ADR-002-frontend-runtime-boundary.md: owner confirmed text in chat 2026-12-08; status set to Accepted",
+   "docs/LICENSES.md generated from installed package metadata; independent Opus review completed with findings fixed"
+  ]
+ },
+ {
+  "id": "M1-01",
+  "priority": "M1",
+  "requirement": "Allowlisted SEC ingest CLI",
+  "acceptance": "Host allowlist, User-Agent required (fail closed), rate limit, bounded retries; tested offline with a mock transport",
+  "passed": true,
+  "evidence": [
+   "tests/unit/test_sec_client.py (httpx MockTransport): host allowlist, missing/invalid User-Agent refused before any request, 429/5xx retries bounded at 3 with capped backoff, rate spacing; test_ingest.py: CLI exits 2 without AEGIS_SEC_USER_AGENT and never builds a client",
+   "2026-12-08 owner ran `uv run aegis ingest sec --issuer UPS VOD`: 7 artifacts created; manifest checked to contain no User-Agent/personal data"
+  ]
+ },
+ {
+  "id": "M1-02",
+  "priority": "M1",
+  "requirement": "Raw UPS and VOD artifacts stored",
+  "acceptance": "Content-addressed gzip artifacts plus manifest; sha256 of each file verified by test",
+  "passed": true,
+  "evidence": [
+   "data/raw/sec/*.json.gz (7 files, ~420 KB) + data/raw/manifest.json; sha256 is of the uncompressed bytes as served",
+   "tests/unit/test_known_answers.py::test_raw_artifacts_match_manifest_hashes -> RawStore.verify_all passes (hash and byte size)"
+  ]
+ },
+ {
+  "id": "M1-03",
+  "priority": "M1",
+  "requirement": "Normalization and period derivation reconcile",
+  "acceptance": "Derived quarters/halves sum exactly to FY; LTM identities hold; forms filtered; missing acceptance rejected",
+  "passed": true,
+  "evidence": [
+   "tests/unit/test_periods.py: derived quarters sum exactly to FY; LTM identity mid-year and at FY end; discrete-sum fallback; March year-end halves (H2 = FY - H1); 52/53-week tolerance",
+   "tests/unit/test_normalize.py: form allowlist (DEF 14A dropped), acceptance_unknown rejected, exact duplicates, Decimal exactness",
+   "Real data: UPS 26,739 facts / 0 rejected; VOD 7,449 facts / 601 rejected acceptance_unknown (one 2018 20-F absent from SEC submissions)"
+  ]
+ },
+ {
+  "id": "M1-04",
+  "priority": "M1",
+  "requirement": "As-of correctness",
+  "acceptance": "Facts accepted after the cutoff are excluded; restatements respect the cutoff; same-instant conflicts fail closed; real check: UPS Q3 2026 absent at 2026-10-01",
+  "passed": true,
+  "evidence": [
+   "tests/unit/test_periods.py + test_review_regressions.py: future filing excluded until acceptance (1 s granularity), restatement respects cutoff, same-instant conflicts fail closed and block tolerance fallback, LTM refuses mixed restated/unrestated bases",
+   "Real data: UPS at 2026-10-01 newest period is Q2 FY2026; Q3 FY2026 appears only after 10-Q acceptance 2026-11-04T21:53:44Z",
+   "Independent Opus review: 60 cutoffs 2012-2026 on real UPS+VOD, all-facts vs pre-filtered facts give identical outputs, calculation ids and snapshots; coverage-count leak found and fixed"
+  ]
+ },
+ {
+  "id": "M1-05",
+  "priority": "M1",
+  "requirement": "Credit metrics with null semantics",
+  "acceptance": "Gross/net leverage, LTM FCF, interest coverage, liquidity ratio/surplus; missing or invalid inputs give null plus a warning, never zero",
+  "passed": true,
+  "evidence": [
+   "tests/unit/test_credit_metrics.py: six metrics hand-checked; missing input -> null + missing_input (not zero); nonpositive EBITDA/interest -> null + nonpositive_denominator; negative capex -> unexpected_sign; proxy and lease-basis warnings",
+   "Owner decision 2026-12-08: reported EBITDA (no impairment add-back), labelled in formula text and coverage notes"
+  ]
+ },
+ {
+  "id": "M1-06",
+  "priority": "M1",
+  "requirement": "Known-answer tests for UPS and VOD",
+  "acceptance": "Expected inputs read from filing statements with locators; owner review recorded",
+  "passed": true,
+  "evidence": [
+   "tests/fixtures/known_answers/{UPS,VOD}.yaml + tests/unit/test_known_answers.py: UPS FY2025 & Q3 FY2026, VOD FY2025 & H1 FY2026 - 24 metrics and 32 inputs match values read from filed statements; found and fixed UPS D&A mapping bug",
+   "Owner reviewed fixtures against cited statement pages 2026-12-08 (reviewed_by set)",
+   "Caveat accepted by owner: VOD D&A is XBRL-tagged (not on statement face) and not independently cross-checked",
+   "CI run 48149145913 green with known-answer tests on committed raw data"
+  ]
+ },
+ {
+  "id": "M1-07",
+  "priority": "M1",
+  "requirement": "Evidence drilldown",
+  "acceptance": "API and CLI: metric -> calculation -> evidence -> filing -> artifact hash",
+  "passed": true,
+  "evidence": [
+   "tests/integration/test_metrics_drilldown.py (Postgres): API metric -> /v1/calculations -> /v1/evidence -> artifact sha256 in manifest; 34-digit value exact through NUMERIC + JSON",
+   "Real data: `aegis explain` on UPS Q3 FY2026 gross leverage lists 7 facts with accession, acceptance time, JSON pointer, artifact sha256 and EDGAR index URL"
+  ]
+ },
+ {
+  "id": "M1-08",
+  "priority": "M1",
+  "requirement": "Immutability and idempotent reload",
+  "acceptance": "UPDATE/DELETE rejected by triggers; reloading inserts nothing",
+  "passed": true,
+  "evidence": [
+   "tests/integration/test_immutability.py: UPDATE/DELETE raise on source_artifact, filing, financial_fact, evidence, calculation",
+   "tests/integration/test_loader_idempotent.py: second load inserts 0 rows; test_metrics_drilldown.py: repeated metric requests identical",
+   "Calculation id now hashes the full record (review finding 1); regression test proves differing records never share an id"
+  ]
+ },
+ {
+  "id": "M1-09",
+  "priority": "M1",
+  "requirement": "ADR-003/004 and doc updates",
+  "acceptance": "ADRs written and confirmed by owner; CONTEXT/PRD/ROADMAP reflect multi-jurisdiction scope",
+  "passed": true,
+  "evidence": [
+   "ADR-003 (Postgres before Parquet) and ADR-004 (multi-jurisdiction scope): Status Accepted, owner confirmed 2026-12-08",
+   "docs/CONTEXT.md, PRD.md (DATA-02), ROADMAP.md (M2) updated to the multi-jurisdiction scope"
+  ]
+ },
+ {
+  "id": "M2A-01",
+  "priority": "M2A",
+  "requirement": "Multi-source contracts and migration",
+  "acceptance": "CIK or LEI, annual frequency, ESEF artifact kinds; existing data reloads unchanged",
+  "passed": true,
+  "evidence": [
+   "migration 0003_multi_source; tests/integration/test_multi_source.py (lei-only annual issuer, neither-id rejected by DB check, ESEF artifact/filing/evidence rows, downgrade refuses ESEF/annual rows)",
+   "dev DB 2026-12-08: second `aegis load` UPS +0/+0/+0/+0 parsed=26739, VOD +0/+0/+0/+0 parsed=7449; `alembic downgrade -1 && upgrade head` round trip clean"
+  ]
+ },
+ {
+  "id": "M2A-02",
+  "priority": "M2A",
+  "requirement": "SEC ingest of VZ, ATT, CMCSA, FDX",
+  "acceptance": "Submissions-name check fails closed on CIK mismatch; four issuers ingested",
+  "passed": false,
+  "evidence": [
+   "name check implemented and unit tested (tests/unit/test_ingest.py: match, suffix variants, formerNames, mismatch stores nothing, missing cik); real ingest pending owner run"
+  ]
+ },
+ {
+  "id": "M2A-03",
+  "priority": "M2A",
+  "requirement": "ESEF ingest fails closed",
+  "acceptance": "No publication time, LEI mismatch, dimensional facts, Arelle missing, re-extraction of a stored package all refused; raw packages never committed",
+  "passed": true,
+  "evidence": [
+   "tests/unit/test_esef_adapter.py (50 tests incl. Arelle end-to-end on a tiny synthetic package, data/raw-local gitignored via git check-ignore, re-ingest with another --published-at exits 2)",
+   "tests/unit/test_esef_normalize.py: LEI/form/header/period-after-publication refusals; arelle-release 2.48.1 Apache-2.0 optional extra"
+  ]
+ },
+ {
+  "id": "M2A-04",
+  "priority": "M2A",
+  "requirement": "Annual and May-year-end calendars",
+  "acceptance": "Synthetic plus real-data checks",
+  "passed": false,
+  "evidence": [
+   "synthetic: tests/unit/test_esef_normalize.py (annual FY periods, FedEx-style Q3 ending 2024-02-29 / 2025-02-28, as-of before/after declared ESEF publication); real-data checks pending FDX/DHL/DTE data"
+  ]
+ },
+ {
+  "id": "M2A-05",
+  "priority": "M2A",
+  "requirement": "Known answers for all issuers",
+  "acceptance": "Owner-reviewed fixtures for VZ, ATT, CMCSA, FDX, DHL, DTE",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "M2A-06",
+  "priority": "M2A",
+  "requirement": "Data coverage report",
+  "acceptance": "CLI and API with gaps and comparability flags",
+  "passed": true,
+  "evidence": [
+   "`aegis coverage` and GET /v1/coverage; tests/unit/test_coverage.py, tests/integration/test_coverage_api.py",
+   "dev DB 2026-12-09 `aegis coverage --as-of 2026-11-30T00:00:00Z`: UPS 8/8 complete periods, VOD 8 periods 6 complete, other 6 issuers flagged 'no periods available' (data not yet ingested), DHL/DTE flagged annual-only ESEF"
+  ]
+ },
+ {
+  "id": "M2A-07",
+  "priority": "M2A",
+  "requirement": "Load and compute timings",
+  "acceptance": "Measured for all issuers; Parquet decision recorded against ADR-003",
+  "passed": false,
+  "evidence": []
+ },
+ {
+  "id": "M2A-08",
+  "priority": "M2A",
+  "requirement": "Independent review",
+  "acceptance": "Findings fixed with regression tests",
+  "passed": false,
+  "evidence": [
+   "lead review 2026-12-09 fixed: ESEF re-extraction leak, annual staleness threshold, coverage source label (tests added); independent reviewer not yet run"
+  ]
+ },
+ {
+  "id": "DEMO-01",
+  "priority": "DEMO",
+  "requirement": "Typed tools behind a policy gate",
+  "acceptance": "Schema rejection, role allowlist, issuer scope, budget exhaustion, no as_of override, missing fixture fail closed",
+  "passed": true,
+  "evidence": [
+   "tests/unit/test_tools_credit.py (each policy rejection never raises; as_of injected from context; issuer outside task scope rejected and nothing persisted), tests/unit/test_harness_core.py (budget by calls/tokens/deadline, concurrent reserve, missing fixture), tests/unit/test_agents_graph.py::test_budget_exhaustion_fails_run_visibly; 2026-12-09 pytest 327 passed"
+  ]
+ },
+ {
+  "id": "DEMO-02",
+  "priority": "DEMO",
+  "requirement": "Multi-agent graph",
+  "acceptance": "Parallel analysts, synthesis, deterministic verifier, bounded repair, terminal states",
+  "passed": true,
+  "evidence": [
+   "tests/unit/test_agents_graph.py: parallel analyst branches (tool.completed per issuer), untraced figure fails verification and is repaired in cycle 1, approve publishes, reject never publishes, finished run not re-run on requeue",
+   "tests/unit/test_verifier.py: issuer-swapped figures, figures without issuer mention, currency mismatch, ratio precision, percentages/number words, look-ahead years/dates; summary/assumption figures and out-of-scope calculations fail",
+   "live gemini-4-hydrogen run 2026-12-09 (UPS/VOD/CMCSA, as_of 2026-11-30): plan, 3 parallel analysts, synthesis, verification passed first cycle; 8 model calls, 43,156 tokens (not recorded: see DEMO-05)"
+  ]
+ },
+ {
+  "id": "DEMO-03",
+  "priority": "DEMO",
+  "requirement": "Durable run",
+  "acceptance": "Worker restart resumes from the checkpoint, cancel visible, no duplicate publication, stale approval 409",
+  "passed": false,
+  "evidence": [
+   "tests/integration/test_runs_*.py: lease + SKIP LOCKED, expired lease requeue, stale-epoch LeaseLost, stale approval 409, idempotent approval replay, publish gate refusals, never-duplicated publication, cancel transitions; full-stack Playwright resumes the Postgres-checkpointed graph after approval",
+   "not yet evidenced: kill -9 of a real worker mid-run followed by resume from the PostgresSaver checkpoint"
+  ]
+ },
+ {
+  "id": "DEMO-04",
+  "priority": "DEMO",
+  "requirement": "Workbench",
+  "acceptance": "Streamed progress with reconnect without duplicates; claim to evidence drawer; approve/reject exact revision; trace from real events",
+  "passed": true,
+  "evidence": [
+   "apps/web Playwright 2026-12-09: 13 passed incl. workbench.spec.ts (SSE reconnect with Last-Event-ID and a duplicated event yields no duplicate rows, evidence drawer keyboard open/Escape/focus return, stale-revision 409 message, unknown event type) and demo.spec.ts with E2E_FULL_STACK=1 against real API + worker (fixture mode, scripted model): run to waiting approval, evidence drawer, approve, PUBLISHED"
+  ]
+ },
+ {
+  "id": "DEMO-05",
+  "priority": "DEMO",
+  "requirement": "Live recording and offline replay",
+  "acceptance": "A live Gemini run is recorded and fixture replay reproduces it offline",
+  "passed": false,
+  "evidence": [
+   "record/replay mechanism verified: 7 live gemini-4-hydrogen calls recorded and replayed offline call-for-call (run stopped at call 8 on the free-tier daily quota of 20 requests/model); scripted stand-in fixture data/model-fixtures/scripted-demo.json (provider 'scripted', not an LLM) replays end to end",
+   "pending: complete live recording after quota reset or billing"
+  ]
+ },
+ {
+  "id": "DEMO-06",
+  "priority": "DEMO",
+  "requirement": "Independent review findings fixed",
+  "acceptance": "Review findings fixed with tests",
+  "passed": false,
+  "evidence": [
+   "2026-12-09 independent Opus review: 4 must-fix (unverified assumptions, issuer/currency-swappable figures, number-parser gaps, out-of-run issuer scope) and should-fix 5/7/8 plus 9/12/13 fixed with tests (tests/unit/test_verifier.py, test_agents_graph.py, test_tools_credit.py)",
+   "open: comparison direction/ordering not verified (statements labelled for UI via docs/handoff/gemini-log.md), budget deadline/failed calls not restart-safe, per-claim lease-basis disclosure, cross-process recording/pacing locks"
+  ]
+ }
 ]

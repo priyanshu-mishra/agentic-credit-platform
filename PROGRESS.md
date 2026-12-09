@@ -149,3 +149,53 @@ M2A-01, M2A-03, M2A-06 true with evidence. M2A-02, 04, 05, 07, 08 false (owner i
 
 ### Next task
 Owner priority change 2026-12-09: working demo first. Visual workbench, multi-agent peer credit comparison (Gemini `gemini-4-hydrogen` live mode, fixture replay offline), harness (budgets, verification, approval, trace). M2a known answers and timings resume after the owner's data steps.
+
+## 2026-12-09: Demo slice, multi-agent peer credit comparison (working offline; live recording pending)
+
+### Changes
+- **Contracts:** `contracts/runs.py` (run lifecycle, budget, approvals, `EventEnvelope`) and `contracts/report.py` (claims, verification, immutable report revisions).
+- **Harness:**
+  - `GeminiProvider` (google-genai 3.8.0): function calling, JSON-schema output, thought signatures round-tripped, 3 retries on 429/5xx/timeouts, `ProviderError` without credentials, calls paced to `requests_per_minute` from `configs/models.yaml` (free tier: 5).
+  - `RecordingProvider` and `FixtureModelProvider`, keyed by sha256 of the whole request.
+  - `BudgetLedger`: 24 calls, 150k tokens, 300 s by default.
+  - Live mode only with `AEGIS_GEMINI_API_KEY`.
+- **Tools:** typed registry with a policy gate: role allowlist, `extra="forbid"`, `as_of` injected, issuer scope, deadline, at most 4 calls per turn. `get_credit_metrics` persists calculations so evidence drilldown works.
+- **Graph** (LangGraph 1.3.0 + PostgresSaver): plan → analysts per issuer in parallel (`Send`) → synthesis → deterministic verifier → repair (≤ 2 cycles) → approval `interrupt()` → publish or reject.
+  - The verifier checks:
+    - calculation exists and matches issuer, metric, period and run scope;
+    - recompute at `as_of` reproduces the id;
+    - evidence available at `as_of`;
+    - every figure is attributed to the issuer named before it and matches that issuer's calculation, with currency and precision checked;
+    - no figures in summary or assumptions;
+    - no percentages, number words, or years/dates after `as_of`;
+    - comparison period basis;
+    - material warnings and comparability notes.
+- **Runtime:**
+  - Migration `0004_runs`: append-only `run_event`, `report_revision`, `approval`, `publication`.
+  - Leased worker (`aegis worker`) with heartbeat and fencing epoch.
+  - SSE events with `Last-Event-ID`.
+  - Idempotent create and approve; the publication gate runs in one transaction.
+  - The published state is derived from the publication table.
+- **Web:** workbench baseline (Sonnet): research composer, live run view (plan, parallel analyst lanes, report, evidence drawer, verification, approval, trace), issuer pages with ECharts. The owner then moved UI ownership to Gemini (`docs/handoff/GEMINI_UI.md`, worktree `../Aegis-ui`, branch `ui-workbench`). Claude no longer edits `apps/web`.
+- **Fixtures:** `data/model-fixtures/scripted-demo.json` is a deterministic **scripted stand-in (provider `scripted`, not an LLM)** for the offline demo.
+
+### Commands and results (actual, 2026-12-09)
+- `uv run ruff check . && ruff format --check . && mypy src tests migrations`: clean (102 source files).
+- `AEGIS_TEST_DATABASE_URL=…aegis_test uv run pytest -q`: **327 passed**.
+- `E2E_FULL_STACK=1 pnpm exec playwright test` (real API and worker, fixture mode, scripted model): **13 passed**, including `demo.spec.ts`: composer, waiting approval, evidence drawer, approve, PUBLISHED.
+- Model id verified with `models.get`: `models/gemini-4-hydrogen` (1,048,576 input / 65,536 output tokens).
+- Live run (UPS, VOD, CMCSA, as_of 2026-11-30): verification passed on the first cycle with 48 claims; **8 model calls, 43,156 tokens, ~145 s** with pacing. Not kept as a fixture: later runs hit the free-tier quota of **20 requests/model/day**.
+- Record/replay proof: 7 live calls recorded, then replayed offline call for call.
+- Independent Opus review: the must-fix and should-fix items are fixed with tests, except the open items under DEMO-06.
+
+### Blockers and next task
+- **DEMO-05:** record a full live run after the quota resets, or after billing is enabled. Run `AEGIS_MODE=live` with the API and worker, start a run in the UI, and approve it. The recording goes to `data/model-fixtures/demo.json`; then replay in fixture mode.
+- **DEMO-03:** kill -9 a worker mid-run and verify the resume from the PostgresSaver checkpoint.
+- `/healthz` `synthetic_data` is hard-coded `true`; report it per loaded issuer.
+- Open review items:
+  - comparison direction is not verified;
+  - the budget deadline and failed calls are not restart-safe;
+  - lease-basis disclosure per claim;
+  - recording and pacing locks are per process only.
+- Integration: once the owner merges `ui-workbench`, rerun the full-stack Playwright demo.
+- M2a remainder: VZ and FDX mappings (0/8), known answers for the new issuers, ADR-003 timings, PR #2.
