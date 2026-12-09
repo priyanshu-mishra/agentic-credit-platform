@@ -35,23 +35,23 @@ export function Sheet({
         if (e.target === e.currentTarget) onClose();
       }}
       className={cn(
-        "fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xl overflow-y-auto border-l border-[#23272E] bg-[#111317] p-0 text-[#E6E8EB] shadow-2xl",
+        "fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xl overflow-y-auto border-l border-[#222228] bg-[#101013] p-0 text-[#F4F4F5] shadow-2xl",
         className,
       )}
     >
-      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#23272E] bg-[#111317]/95 px-4 py-3 backdrop-blur-md">
-        <h2 id={titleId} className="text-sm font-semibold tracking-tight text-[#E6E8EB]">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#222228] bg-[#101013] px-4 py-3">
+        <h2 id={titleId} className="text-[13px] font-medium text-[#F4F4F5]">
           {title}
         </h2>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-md border border-[#2D333D] bg-[#16191E] px-2.5 py-1 text-xs font-medium text-[#E6E8EB] transition-colors hover:border-[#3E4652] hover:bg-[#1C2027]"
+          className="rounded border border-[#27272F] bg-[#16161B] px-2.5 py-1 text-xs font-medium text-[#F4F4F5] transition-[transform,background-color,border-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#32323C] hover:bg-[#1C1C22] active:scale-[0.97]"
         >
           Close
         </button>
       </div>
-      <div className="p-4 text-sm text-[#E6E8EB]">{children}</div>
+      <div className="p-4 text-sm text-[#F4F4F5]">{children}</div>
     </dialog>
   );
 }

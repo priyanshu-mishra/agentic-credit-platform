@@ -36,7 +36,7 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
 
   const awaitingApproval = status === "waiting_approval";
   const secondaryDimClass = awaitingApproval
-    ? "opacity-75 transition-opacity duration-200 hover:opacity-100"
+    ? "opacity-80 transition-opacity duration-200 hover:opacity-100"
     : "transition-opacity duration-200";
 
   async function cancel() {
@@ -65,7 +65,7 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
             Cancel run
           </Button>
           {cancelMsg ? (
-            <span role="status" className="text-xs text-[#8B929C]">
+            <span role="status" className="text-xs text-[#A1A1AA]">
               {cancelMsg}
             </span>
           ) : null}
@@ -73,7 +73,7 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
       ) : null}
 
       {events.length === 0 && conn !== "closed" ? (
-        <p role="status" className="text-sm text-[#8B929C]">
+        <p role="status" className="text-sm text-[#A1A1AA]">
           Waiting for events...
         </p>
       ) : null}
@@ -87,21 +87,13 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
       <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <ReportView revision={detail.revision} onOpen={setOpenCalc} />
         <div className="space-y-4">
-          <div
-            className={
-              awaitingApproval
-                ? "rounded-md ring-1 ring-amber-400/40 shadow-[0_0_32px_-8px_rgba(245,158,11,0.22)] transition-all duration-200"
-                : "transition-all duration-200"
-            }
-          >
-            <ApprovalCard
-              runId={run.run_id}
-              status={status}
-              revisionHash={revisionHash}
-              approvals={detail.approvals}
-              onChanged={refresh}
-            />
-          </div>
+          <ApprovalCard
+            runId={run.run_id}
+            status={status}
+            revisionHash={revisionHash}
+            approvals={detail.approvals}
+            onChanged={refresh}
+          />
           <VerificationPanel revision={detail.revision} view={view} />
         </div>
       </div>

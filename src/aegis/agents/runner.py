@@ -148,6 +148,17 @@ def run_agent[T: BaseModel](
         if round_ok:
             break  # data gathered: go straight to the structured answer (saves a model call)
 
+    if messages[-1].role == "model":
+        messages.append(
+            Message(
+                role="user",
+                text=(
+                    "Return the final structured JSON output now using only the "
+                    "gathered tool results."
+                ),
+            )
+        )
+
     schema = response_schema(output)
     final = _call_model(
         services,

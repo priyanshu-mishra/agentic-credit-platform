@@ -5,42 +5,48 @@ import { fmtMs } from "@/lib/format";
 
 const STATE_STYLES: Record<
   GraphNodeState,
-  { border: string; pulseColor: "teal" | "amber" | "red" | "muted"; pulseActive: boolean; label: string; labelColor: string }
+  {
+    border: string;
+    pulseColor: "teal" | "amber" | "red" | "muted";
+    pulseActive: boolean;
+    label: string;
+    labelColor: string;
+  }
 > = {
   done: {
-    border: "border-[#2DD4BF]/40 bg-[#2DD4BF]/[0.06]",
+    border: "border-[#34D399]/30 bg-[#101013]",
     pulseColor: "teal",
     pulseActive: false,
     label: "done",
-    labelColor: "text-[#2DD4BF]",
+    labelColor: "text-[#34D399]",
   },
   running: {
-    border: "border-[#2DD4BF] bg-[#2DD4BF]/12 shadow-[0_0_16px_-4px_rgba(45,212,191,0.35)]",
+    border: "border-[#D4D4D8]/60 bg-[#16161B]",
     pulseColor: "teal",
     pulseActive: true,
     label: "running",
-    labelColor: "text-[#2DD4BF]",
+    labelColor: "text-[#F4F4F5]",
   },
   waiting: {
-    border: "border-[#F59E0B]/70 bg-[#F59E0B]/10 shadow-[0_0_16px_-4px_rgba(245,158,11,0.3)]",
+    border: "border-[#FBBF24]/50 bg-[#16161B]",
     pulseColor: "amber",
     pulseActive: true,
     label: "waiting",
-    labelColor: "text-[#F59E0B]",
+    labelColor: "text-[#FBBF24]",
   },
   failed: {
-    border: "border-[#F87171]/60 bg-[#F87171]/10",
+    border: "border-[#F87171]/45 bg-[#F87171]/[0.06]",
     pulseColor: "red",
     pulseActive: false,
     label: "failed",
     labelColor: "text-[#F87171]",
   },
   idle: {
-    border: "border-[#23272E] bg-[#0A0B0D]/90",
+    border: "border-[#222228] bg-[#09090B]",
     pulseColor: "muted",
     pulseActive: false,
     label: "idle",
-    labelColor: "text-[#8B929C]",
+    labelColor: "text-[#71717A]",
   },
 };
 
@@ -56,7 +62,7 @@ function NodeChip({ node, compact = false }: { node: GraphNode; compact?: boolea
     >
       <div className="flex min-w-0 items-center gap-1.5">
         <StatusPulse color={st.pulseColor} active={st.pulseActive} />
-        <span className="truncate font-mono text-[11px] font-medium text-[#E6E8EB]">
+        <span className="truncate font-mono text-[11px] font-medium text-[#F4F4F5]">
           {node.label}
         </span>
       </div>
@@ -69,18 +75,15 @@ function NodeChip({ node, compact = false }: { node: GraphNode; compact?: boolea
 
 function Connector({ active }: { active: boolean }) {
   return (
-    <div
-      aria-hidden="true"
-      className="flex shrink-0 items-center px-0.5"
-    >
+    <div aria-hidden="true" className="flex shrink-0 items-center px-0.5">
       <div
         className={`h-px w-4 transition-colors duration-200 ${
-          active ? "bg-[#2DD4BF]/70" : "bg-[#23272E]"
+          active ? "bg-[#A1A1AA]" : "bg-[#222228]"
         }`}
       />
       <svg
         viewBox="0 0 6 8"
-        className={`h-2 w-1.5 -ml-px ${active ? "text-[#2DD4BF]/70" : "text-[#23272E]"}`}
+        className={`-ml-px h-2 w-1.5 ${active ? "text-[#A1A1AA]" : "text-[#222228]"}`}
         fill="currentColor"
       >
         <path d="M0 0L6 4L0 8V0Z" />
@@ -108,17 +111,15 @@ export function AgentGraph2D({ topology }: { topology: AgentGraphTopology }) {
     <div
       aria-label="Multi-agent pipeline graph"
       data-testid="agent-graph-2d"
-      className="overflow-x-auto rounded border border-[#23272E] bg-[#0A0B0D]/80 px-3 py-2.5"
+      className="overflow-x-auto rounded-md border border-[#222228] bg-[#09090B] px-3 py-2.5"
     >
       <div className="flex min-w-max items-center gap-1">
         {plan ? <NodeChip node={plan} /> : null}
 
         <Connector active={planToAnalystActive} />
 
-        <div className="flex flex-col gap-1 rounded border border-[#23272E]/80 bg-[#111317]/70 p-1.5">
-          <span className="px-1 font-mono text-[9px] uppercase tracking-wider text-[#8B929C]">
-            Parallel analysts
-          </span>
+        <div className="flex flex-col gap-1 rounded border border-[#222228] bg-[#101013] p-1.5">
+          <span className="px-1 text-[11px] font-medium text-[#71717A]">Parallel analysts</span>
           {analysts.map((a) => (
             <NodeChip key={a.id} node={a} compact />
           ))}
@@ -134,13 +135,10 @@ export function AgentGraph2D({ topology }: { topology: AgentGraphTopology }) {
           {verify ? <NodeChip node={verify} /> : null}
           {repair ? (
             <div className="flex flex-col items-center gap-0.5">
-              <span
-                aria-hidden="true"
-                className="font-mono text-[10px] leading-none text-[#8B929C]"
-              >
+              <span aria-hidden="true" className="font-mono text-[10px] leading-none text-[#71717A]">
                 ⇅
               </span>
-              <div className="w-full rounded border border-dashed border-[#23272E] p-0.5">
+              <div className="w-full rounded border border-dashed border-[#222228] p-0.5">
                 <NodeChip node={repair} compact />
               </div>
             </div>
