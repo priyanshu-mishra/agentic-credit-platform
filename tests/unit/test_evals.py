@@ -45,17 +45,17 @@ def test_benchmark_store_preseeded_and_thread_safe() -> None:
 
     for item in initial:
         assert item.issuer_ids == ("UPS", "VOD", "CMCSA")
+        assert item.simulated is True
+        assert item.disclaimer is not None and "PLACEHOLDER SIMULATION" in item.disclaimer
+        assert item.multi_agent.mode == "fixture"
+        assert item.single_agent.mode == "fixture"
         assert item.multi_agent.variant == "multi_agent_parallel"
         assert item.single_agent.variant == "single_agent_baseline"
-        assert item.multi_agent.passed is True
-        assert item.multi_agent.hard_failures == 0
-        assert item.single_agent.passed is False
-        assert item.single_agent.hard_failures > 0
         assert item.latency_delta_ms == item.multi_agent.wall_ms - item.single_agent.wall_ms
         assert item.token_delta == item.multi_agent.total_tokens - item.single_agent.total_tokens
         assert item.verdict
 
-    assert store.get_result("bench_hist_live_001") is not None
+    assert store.get_result("bench_placeholder_001") is not None
     assert store.get_result("bench_missing") is None
 
     # Concurrent inserts do not drop records.
@@ -158,7 +158,9 @@ def test_evals_router_endpoints() -> None:
     assert res_list.headers.get("cache-control") == "no-store"
     initial = res_list.json()
     assert len(initial) == 2
-    assert initial[0]["benchmark_id"] == "bench_hist_live_001"
+    assert initial[0]["benchmark_id"] == "bench_placeholder_001"
+    assert initial[0]["simulated"] is True
+    assert initial[0]["multi_agent"]["mode"] == "fixture"
 
     payload = {
         "issuer_ids": ["UPS", "VOD", "DHL"],
@@ -186,6 +188,9 @@ def test_evals_router_endpoints() -> None:
     assert len(after) == 3
     assert after[0]["benchmark_id"] == created["benchmark_id"]
 
-    # Invalid payload returns 422.
+    # Invalid payload or unknown issuer returns 422.
     res_bad = client.post("/v1/evals/benchmarks", json={"issuer_ids": []})
     assert res_bad.status_code == 422
+
+    res_unknown = client.post("/v1/evals/benchmarks", json={"issuer_ids": ["UNKNOWN_CO"]})
+    assert res_unknown.status_code == 422

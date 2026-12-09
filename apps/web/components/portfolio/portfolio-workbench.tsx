@@ -381,6 +381,52 @@ export function PortfolioWorkbench({
         </div>
       </section>
 
+      {/* Currency-Separated Totals (Never silently merge USD and EUR without FX) */}
+      {portfolio?.by_currency && portfolio.by_currency.length > 0 ? (
+        <section
+          aria-label="Totals by reporting currency"
+          data-testid="portfolio-currency-breakdown"
+          className="rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#0A0C10] px-4 py-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
+            <span className="font-readout text-[10px] uppercase tracking-[0.14em] text-[#A8A69F]">
+              Totals by Currency (No FX Conversion Applied)
+            </span>
+            {portfolio.currency_note ? (
+              <span className="font-readout text-[10px] text-[#FFB020]">
+                {portfolio.currency_note}
+              </span>
+            ) : null}
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {portfolio.by_currency.map((ccy) => (
+              <div
+                key={ccy.currency}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[rgba(237,234,227,0.12)] bg-[#050608] px-3 py-2 font-readout text-xs"
+              >
+                <span className="font-semibold text-[#EDEAE3]">
+                  {ccy.currency}{" "}
+                  <span className="font-normal text-[#8C8A84]">
+                    ({ccy.position_count} bonds)
+                  </span>
+                </span>
+                <div className="flex flex-wrap items-center gap-3 tabular-nums">
+                  <span className="text-[#A8A69F]">
+                    MV {formatMoney(ccy.market_value, { currency: ccy.currency })}
+                  </span>
+                  <span className="text-[#8C8A84]">
+                    DV01 {formatMoney(ccy.dv01, { currency: ccy.currency })}
+                  </span>
+                  <span className={cn("font-medium", pnlColorClass(ccy.pnl))}>
+                    P&amp;L {formatMoney(ccy.pnl, { signed: true, currency: ccy.currency })}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {/* Scenario Control Strip */}
       <section
         aria-label="Stress scenario controls"
@@ -729,16 +775,16 @@ export function PortfolioWorkbench({
                         {formatFixed(pos.stressed_price_pct, 2)}
                       </td>
                       <td className="py-2.5 pr-3 text-right text-[#EDEAE3]">
-                        {formatMoney(pos.market_value)}
+                        {formatMoney(pos.market_value, { currency: pos.currency })}
                       </td>
                       <td className="py-2.5 pr-3 text-right text-[#A8A69F]">
                         {formatFixed(pos.modified_duration, 2)}
                       </td>
                       <td className="py-2.5 pr-3 text-right text-[#A8A69F]">
-                        {formatMoney(pos.dv01)}
+                        {formatMoney(pos.dv01, { currency: pos.currency })}
                       </td>
                       <td className={cn("py-2.5 text-right font-medium", pnlColorClass(pos.pnl))}>
-                        {formatMoney(pos.pnl, { signed: true })}
+                        {formatMoney(pos.pnl, { signed: true, currency: pos.currency })}
                       </td>
                     </tr>
                   );

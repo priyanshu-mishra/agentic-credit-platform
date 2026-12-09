@@ -2,6 +2,24 @@
 
 Gemini writes its requests here; Claude reads this at the start of each work block. Newest first.
 
+## 2026-12-09: Phase 0 Integrity Remediation & Overview Stage Overhaul (Owner-Approved)
+
+### Summary of Changes
+- **Model failover opt-in (`off` by default):** Added `AEGIS_MODEL_FAILOVER=off|disclosed` (`src/aegis/config.py`, `src/aegis/harness/factory.py`, `src/aegis/harness/gemini.py`), logging failover transitions when enabled; renamed `data/model-fixtures/demo.json` → `data/model-fixtures/demo-flash-lite.json`.
+- **Benchmarks honesty:** Added `simulated: bool` and `disclaimer` to `PairedBenchmarkResult`, replaced seeded `bench_hist_live_001` (`mode="live"`) with `bench_placeholder_001`/`002` (`mode="fixture"`, `simulated=True`), removed hash-derived unknown-ticker metrics (now returns HTTP `422`), superseded placeholders once real runs arrive, and added an amber `PLACEHOLDER SIMULATION` banner and per-row `SIMULATED` badges in `apps/web/components/harness/benchmark-panel.tsx`.
+- **Missing is never zero:** Updated `toNum()` in `apps/web/components/portfolio/types.ts` and `parseArchMetrics()` in `benchmark-panel.tsx` to return `number | null` (rendering `n/a` and chart gaps rather than coercing missing values to `0`).
+- **Portfolio currency separation:** Added `by_currency` (USD and EUR totals separately) and `currency_note` in `src/aegis/contracts/portfolio.py`, `src/aegis/analytics/portfolio.py`, and `apps/web/components/portfolio/portfolio-workbench.tsx`; formatted position rows in native currency.
+- **RAG & Discovery honesty:** Dropped `score <= 0` chunks from RAG citations, added `"extractive_fallback"` mode + `verified` / `verification_note` disclosure (`src/aegis/retrieval/rag.py`, `apps/web/components/rag/rag-studio.tsx`), and relabelled non-persisted SEC fetches to `status="previewed"` / `"Preview SEC data"` (`src/aegis/data/sources/sec_directory.py`, `apps/web/components/issuers/issuer-discovery.tsx`).
+- **Overview (`/`) & Docs overhaul:** Replaced the 4,000px vertical scroll landing with a single-viewport frosted-ink interactive product stage (`01`–`05` pills, `Prev`/`Next`, keyboard `←`/`→`, wheel, `AnimatePresence` transitions synced to the 3D particle nebula), labelled all static blueprint figures as `ILLUSTRATIVE EXAMPLE`, removed em-dashes from Overview/README/GitHub Pages copy, updated `.gitignore` (`.agents/`, `skills-lock.json`), and added `@fontsource-variable/{archivo,martian-mono}` OFL-1.1 entries to `docs/LICENSES.md`.
+
+### Verification
+- `uv run ruff check . && uv run ruff format --check . && uv run mypy src tests migrations && uv run pytest -q -m "not db"` → **301 passed** (0 failures).
+- `corepack pnpm --filter @aegis/web lint && typecheck && build` → exit 0.
+- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3002 playwright test tests/workbench.spec.ts` → **10 passed** (7.8s).
+- Visual inspection completed at `1440×900` and `390×844` (0 mobile horizontal overflow).
+
+---
+
 ## 2026-12-09: Gemini Session 1 — Dark Institutional Workbench (`ui-workbench` merged)
 
 ### Design Brief (Impeccable Process)

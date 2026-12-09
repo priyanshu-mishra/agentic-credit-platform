@@ -198,22 +198,8 @@ class _LiveEvalPayload(BaseModel):
 def _profile_for(issuer_id: str) -> _IssuerKernelProfile:
     if issuer_id in _KNOWN_PROFILES:
         return _KNOWN_PROFILES[issuer_id]
-    digest = hashlib.sha256(issuer_id.encode("utf-8")).digest()
-    leverage = Decimal(180 + (digest[0] % 220)) / Decimal(100)
-    coverage = Decimal(320 + (digest[1] % 600)) / Decimal(100)
-    fcf = Decimal(150 + (digest[2] % 900)) / Decimal(100)
-    return _IssuerKernelProfile(
-        issuer_id=issuer_id,
-        name=f"{issuer_id} Holdings",
-        accounting_standard="us-gaap",
-        currency="USD",
-        net_debt_to_ebitda=leverage,
-        interest_coverage=coverage,
-        fcf_ltm_bn=fcf,
-        period_label="2026-Q3-LTM",
-        filing_available_at=datetime(2026, 10, 30, 12, 0, tzinfo=UTC),
-        material_warnings=("lease_basis_unverified",),
-    )
+    known = ", ".join(sorted(_KNOWN_PROFILES))
+    raise ValueError(f"Unknown benchmark issuer {issuer_id!r} (supported: {known})")
 
 
 def _deterministic_id(prefix: str, *parts: str) -> str:
@@ -463,7 +449,9 @@ def _try_live_eval_call(
         provider = GeminiProvider(
             api_key=settings.gemini_api_key,
             model=settings.gemini_model,
-            fallback_models=settings.gemini_fallback_models,
+            fallback_models=(
+                settings.gemini_fallback_models if settings.model_failover == "disclosed" else ()
+            ),
         )
         request = ModelRequest(
             task=task,
@@ -532,11 +520,17 @@ def _build_verdict(
     return f"{quality_note} {latency_note} {usage_note}"
 
 
+_PLACEHOLDER_DISCLAIMER = (
+    "PLACEHOLDER SIMULATION: illustrative benchmark baseline kept until live paired "
+    "graph runs are recorded. Do not cite as measured model performance."
+)
+
+
 def _seed_historical_benchmarks() -> tuple[PairedBenchmarkResult, ...]:
-    live_multi = VariantMetrics(
+    sim_multi = VariantMetrics(
         variant="multi_agent_parallel",
-        mode="live",
-        model="gemini-3.5-flash-lite",
+        mode="fixture",
+        model=None,
         wall_ms=3420,
         model_calls=4,
         total_tokens=9840,
@@ -547,10 +541,10 @@ def _seed_historical_benchmarks() -> tuple[PairedBenchmarkResult, ...]:
         repair_cycles=1,
         passed=True,
     )
-    live_single = VariantMetrics(
+    sim_single = VariantMetrics(
         variant="single_agent_baseline",
-        mode="live",
-        model="gemini-3.5-flash-lite",
+        mode="fixture",
+        model=None,
         wall_ms=4180,
         model_calls=1,
         total_tokens=5620,
@@ -561,8 +555,8 @@ def _seed_historical_benchmarks() -> tuple[PairedBenchmarkResult, ...]:
         repair_cycles=0,
         passed=False,
     )
-    live_latency_delta = live_multi.wall_ms - live_single.wall_ms
-    live_token_delta = live_multi.total_tokens - live_single.total_tokens
+    sim_latency_delta = sim_multi.wall_ms - sim_single.wall_ms
+    sim_token_delta = sim_multi.total_tokens - sim_single.total_tokens
 
     fix_multi = VariantMetrics(
         variant="multi_agent_parallel",
@@ -597,21 +591,23 @@ def _seed_historical_benchmarks() -> tuple[PairedBenchmarkResult, ...]:
 
     return (
         PairedBenchmarkResult(
-            benchmark_id="bench_hist_live_001",
+            benchmark_id="bench_placeholder_001",
             created_at=datetime(2026, 12, 9, 4, 45, 0, tzinfo=UTC),
             issuer_ids=("UPS", "VOD", "CMCSA"),
             as_of="2026-11-30T00:00:00Z",
             question=(
                 "Compare leverage, interest coverage, and free cash flow across the peer group."
             ),
-            multi_agent=live_multi,
-            single_agent=live_single,
-            latency_delta_ms=live_latency_delta,
-            token_delta=live_token_delta,
-            verdict=_build_verdict(live_multi, live_single, live_latency_delta, live_token_delta),
+            multi_agent=sim_multi,
+            single_agent=sim_single,
+            latency_delta_ms=sim_latency_delta,
+            token_delta=sim_token_delta,
+            verdict=_build_verdict(sim_multi, sim_single, sim_latency_delta, sim_token_delta),
+            simulated=True,
+            disclaimer=_PLACEHOLDER_DISCLAIMER,
         ),
         PairedBenchmarkResult(
-            benchmark_id="bench_hist_fix_002",
+            benchmark_id="bench_placeholder_002",
             created_at=datetime(2026, 12, 9, 4, 30, 0, tzinfo=UTC),
             issuer_ids=("UPS", "VOD", "CMCSA"),
             as_of="2026-11-30T00:00:00Z",
@@ -624,6 +620,8 @@ def _seed_historical_benchmarks() -> tuple[PairedBenchmarkResult, ...]:
             latency_delta_ms=fix_latency_delta,
             token_delta=fix_token_delta,
             verdict=_build_verdict(fix_multi, fix_single, fix_latency_delta, fix_token_delta),
+            simulated=True,
+            disclaimer=_PLACEHOLDER_DISCLAIMER,
         ),
     )
 
@@ -643,6 +641,12 @@ class BenchmarkStore:
 
     def add_result(self, result: PairedBenchmarkResult) -> PairedBenchmarkResult:
         with self._lock:
+            if not result.simulated:
+                self._results = [
+                    item
+                    for item in self._results
+                    if not (item.simulated and item.benchmark_id.startswith("bench_placeholder_"))
+                ]
             self._results.insert(0, result)
             return result
 
@@ -806,5 +810,7 @@ def run_paired_benchmark(
         latency_delta_ms=latency_delta_ms,
         token_delta=token_delta,
         verdict=verdict,
+        simulated=True,
+        disclaimer=_PLACEHOLDER_DISCLAIMER,
     )
     return store.add_result(result)

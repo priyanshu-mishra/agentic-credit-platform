@@ -99,10 +99,12 @@ class RagQueryResponse(BaseModel):
 
     query_id: str
     workflow: str
-    mode: Literal["live", "fixture"]
+    mode: Literal["live", "fixture", "extractive_fallback"]
     model: str | None
     answer: str
     key_risks: tuple[str, ...]
     citations: tuple[RagCitation, ...]
     steps: tuple[RagAgentStep, ...]
     total_duration_ms: int = Field(ge=0)
+    verified: bool = False
+    verification_note: str = ""

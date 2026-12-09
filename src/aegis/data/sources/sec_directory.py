@@ -570,11 +570,12 @@ def ingest_discovered_issuer(
         issuer_id=ticker,
         cik=cik,
         name=resolved_name,
-        status="ingested",
+        status="previewed",
         filings_loaded=filings_loaded,
         facts_loaded=facts_loaded,
         message=(
-            f"Fetched {filings_loaded} SEC filings and {facts_loaded} XBRL facts "
-            f"for {ticker} (CIK {cik})."
+            f"Previewed {filings_loaded} SEC filings and {facts_loaded} XBRL facts "
+            f"for {ticker} (CIK {cik}). Not persisted to PostgreSQL; run "
+            "'aegis ingest sec' and 'aegis load' to store."
         ),
     )

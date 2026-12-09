@@ -37,6 +37,9 @@ def test_zero_shock_invariant() -> None:
     assert base.total_stressed_market_value == base.total_market_value
     assert len(base.positions) == 12
     assert len(base.by_issuer) == 6
+    assert {c.currency for c in base.by_currency} == {"USD", "EUR"}
+    assert base.currency_note is not None and "FX" in base.currency_note
+    assert sum((c.position_count for c in base.by_currency), 0) == len(base.positions)
 
     expected_issuers = {"UPS", "VOD", "CMCSA", "VZ", "FDX", "ATT"}
     assert {s.issuer_id for s in base.by_issuer} == expected_issuers

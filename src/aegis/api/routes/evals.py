@@ -5,7 +5,9 @@ from __future__ import annotations
 from typing import Annotated, Any, cast
 
 from fastapi import APIRouter, Depends, Request, Response
+from fastapi.responses import JSONResponse
 
+from aegis.api.deps import invalid_request
 from aegis.config import Settings, get_settings
 from aegis.contracts.errors import ErrorResponse
 from aegis.contracts.evals import BenchmarkRunRequest, PairedBenchmarkResult
@@ -52,11 +54,15 @@ def list_benchmarks(response: Response, store: Store) -> list[PairedBenchmarkRes
     responses=_ERRORS,
 )
 def create_benchmark(
+    request: Request,
     body: BenchmarkRunRequest,
     response: Response,
     store: Store,
     settings: AppSettings,
-) -> PairedBenchmarkResult:
+) -> PairedBenchmarkResult | JSONResponse:
     """Execute a new paired benchmark trial and persist it in the benchmark store."""
     response.headers["Cache-Control"] = "no-store"
-    return run_paired_benchmark(store, body, settings)
+    try:
+        return run_paired_benchmark(store, body, settings)
+    except ValueError as exc:
+        return invalid_request(request, str(exc))

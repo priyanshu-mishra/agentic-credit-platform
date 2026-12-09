@@ -19,6 +19,8 @@ from decimal import ROUND_HALF_UP, Decimal, localcontext
 
 from aegis.contracts.portfolio import (
     BondPosition,
+    CurrencyCode,
+    CurrencyTotals,
     IssuerExposureSummary,
     PortfolioRiskResponse,
     PositionStressResult,
@@ -343,6 +345,33 @@ def evaluate_portfolio(shock: ScenarioShock | None = None) -> PortfolioRiskRespo
             )
         issuer_summaries.sort(key=lambda s: (-s.market_value, s.issuer_id))
 
+        by_ccy_map: dict[CurrencyCode, list[PositionStressResult]] = defaultdict(list)
+        for result in position_results:
+            ccy: CurrencyCode = "EUR" if result.currency == "EUR" else "USD"
+            by_ccy_map[ccy].append(result)
+
+        currency_totals: list[CurrencyTotals] = []
+        for ccy_code in sorted(by_ccy_map):
+            c_items = by_ccy_map[ccy_code]
+            c_face = sum((p.face_value for p in c_items), _Q2 * _ZERO)
+            c_mv = sum((p.market_value for p in c_items), _Q2 * _ZERO)
+            c_smv = sum((p.stressed_market_value for p in c_items), _Q2 * _ZERO)
+            c_dv01 = sum((p.dv01 for p in c_items), _Q2 * _ZERO)
+            c_pnl = sum((p.pnl for p in c_items), _Q2 * _ZERO)
+            c_pnl_pct = _Q4 * _ZERO if c_pnl == _ZERO else _q4((c_pnl / c_mv) * _HUNDRED)
+            currency_totals.append(
+                CurrencyTotals(
+                    currency=ccy_code,
+                    position_count=len(c_items),
+                    face_value=c_face,
+                    market_value=c_mv,
+                    stressed_market_value=c_smv,
+                    dv01=c_dv01,
+                    pnl=c_pnl,
+                    pnl_pct=c_pnl_pct,
+                )
+            )
+
     return PortfolioRiskResponse(
         portfolio_id=SYNTHETIC_PORTFOLIO_ID,
         name=SYNTHETIC_PORTFOLIO_NAME,
@@ -356,6 +385,7 @@ def evaluate_portfolio(shock: ScenarioShock | None = None) -> PortfolioRiskRespo
         weighted_modified_duration=weighted_modified_duration,
         total_pnl=total_pnl,
         total_pnl_pct=total_pnl_pct,
+        by_currency=tuple(currency_totals),
         positions=position_results,
         by_issuer=tuple(issuer_summaries),
     )

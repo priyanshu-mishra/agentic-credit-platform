@@ -26,6 +26,8 @@ blob-report/
 
 # Local tooling / OS
 .DS_Store
+.agents/
+skills-lock.json
 .remember/
 graphify-out/
 .idea/

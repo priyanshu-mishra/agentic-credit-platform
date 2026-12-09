@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aegis v0.1.0 — Deterministic Credit Research &amp; Multi-Agent Workbench</title>
+    <title>Aegis v0.1.0 | Deterministic Credit Research &amp; Multi-Agent Workbench</title>
     <meta
       name="description"
       content="Aegis pairs a filing-backed Python Decimal credit kernel with LangGraph multi-agent orchestration, 9-check deterministic verification, custom Document RAG, and portfolio stress repricing."
@@ -104,7 +104,7 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">03 / Honest Engineering Scope</div>
-            <h2>What works today in v0.1.0 — and what does not yet</h2>
+            <h2>What works today in v0.1.0, and what is still in progress</h2>
           </div>
         </div>
         <div class="status-grid">
@@ -113,9 +113,9 @@
             <ul class="status-list">
               <li><strong>Deterministic Credit Kernel (M1):</strong> 8-period SEC/ESEF metrics for <code>UPS</code>, <code>VOD</code>, and <code>CMCSA</code> with exact <code>as-of</code> cutoffs and SEC filing drill-down.</li>
               <li><strong>Durable Multi-Agent Runtime (M4/M5):</strong> LangGraph parallel analyst fan-out, PostgresSaver checkpoints, leased worker, SSE <code>Last-Event-ID</code> reconnect, and 9-check verifier + bounded repair.</li>
-              <li><strong>Resilient Gemini Harness:</strong> Per-model RPM pacing + automatic HTTP 429 quota failover across <code>gemini-3.5-flash-lite</code>, <code>gemini-3.1-flash-lite</code>, and <code>gemini-4-hydrogen</code> + offline fixture replay.</li>
-              <li><strong>Portfolio Risk &amp; Stress Engine:</strong> Deterministic Python <code>Decimal</code> DV01, modified duration, and full-revaluation rate/spread shocks with exact zero-shock and additivity invariants.</li>
-              <li><strong>Custom Document RAG &amp; Paired Benchmarks:</strong> 3-agent document Q&amp;A / covenant risk studio (<code>/rag</code>), Single-Agent vs Multi-Agent paired benchmarks (<code>/harness</code>), and live SEC EDGAR directory search (<code>/issuers</code>).</li>
+              <li><strong>Gemini Harness with Opt-In Failover:</strong> Per-model RPM pacing, opt-in disclosed HTTP 429 failover (<code>AEGIS_MODEL_FAILOVER=off</code> by default), and offline fixture replay.</li>
+              <li><strong>Portfolio Risk &amp; Stress Engine:</strong> Deterministic Python <code>Decimal</code> DV01, modified duration, and full-revaluation rate/spread shocks with currency-separated USD and EUR totals.</li>
+              <li><strong>Document RAG, Benchmarks &amp; SEC Preview:</strong> 3-agent document Q&amp;A and covenant studio (<code>/rag</code>), placeholder-flagged paired benchmarks (<code>/harness</code>), and live SEC EDGAR directory search with preview fetch (<code>/issuers</code>).</li>
             </ul>
           </div>
           <div class="frame">
@@ -169,14 +169,14 @@ docker compose up -d --wait db
 uv sync --frozen && uv run alembic upgrade head
 corepack pnpm install --frozen-lockfile
 
-# Terminal 1 — FastAPI backend (use AEGIS_MODE=fixture for zero-key offline replay)
+# Terminal 1: FastAPI backend (use AEGIS_MODE=fixture for zero-key offline replay)
 AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite \
   uv run uvicorn aegis.api.app:create_app --factory --host 127.0.0.1 --port 8000
 
-# Terminal 2 — Durable LangGraph multi-agent worker
+# Terminal 2: Durable LangGraph multi-agent worker
 AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite uv run aegis worker
 
-# Terminal 3 — Next.js institutional workbench (http://127.0.0.1:3000)
+# Terminal 3: Next.js institutional workbench (http://127.0.0.1:3000)
 corepack pnpm --filter @aegis/web dev</pre>
         </div>
       </section>

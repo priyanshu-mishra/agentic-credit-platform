@@ -80,6 +80,19 @@ class IssuerExposureSummary(BaseModel):
     weight_pct: Decimal
 
 
+class CurrencyTotals(BaseModel):
+    model_config = _Frozen
+
+    currency: CurrencyCode
+    position_count: int
+    face_value: Decimal
+    market_value: Decimal
+    stressed_market_value: Decimal
+    dv01: Decimal
+    pnl: Decimal
+    pnl_pct: Decimal
+
+
 class PortfolioRiskResponse(BaseModel):
     model_config = _Frozen
 
@@ -95,5 +108,10 @@ class PortfolioRiskResponse(BaseModel):
     weighted_modified_duration: Decimal
     total_pnl: Decimal
     total_pnl_pct: Decimal
+    currency_note: str = (
+        "Mixed USD and EUR nominal totals without FX conversion. "
+        "Use by_currency for exact single-currency totals."
+    )
+    by_currency: tuple[CurrencyTotals, ...] = ()
     positions: tuple[PositionStressResult, ...]
     by_issuer: tuple[IssuerExposureSummary, ...]

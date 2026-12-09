@@ -14,7 +14,7 @@
 [![ECharts](https://img.shields.io/badge/ECharts-Analytics-0A0B0D?style=for-the-badge&logo=apacheecharts&logoColor=2DD4BF)](https://echarts.apache.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0A0B0D?style=for-the-badge&logoColor=E6E8EB)](LICENSE)
 
-**Point-in-time institutional credit research, orchestrated live — where LLMs never invent a single financial number.**
+**Point-in-time institutional credit research, orchestrated live, where LLMs never invent a single financial number.**
 
 [**Live Documentation Site ↗**](https://priyanshu-mishra.github.io/agentic-credit-platform/)
 
@@ -37,10 +37,10 @@
 ## Visual Platform Tour
 
 ### 1. Overview & 5-Chapter Interactive Architecture (`/`)
-An interactive Three.js 3D particle nebula and custom SVG architecture blueprints walk through the Aegis stack—from raw XBRL ingestion to deterministic verification and publication—with `Pause motion` controls and static SVG fallbacks for `prefers-reduced-motion`.
+An interactive Three.js 3D particle nebula and custom SVG architecture blueprints walk through the Aegis stack in 5 single-viewport chapters, from raw XBRL ingestion to deterministic verification and publication, with `Pause motion` controls and static SVG fallbacks for `prefers-reduced-motion`.
 
 <p align="center">
-  <img src="docs/assets/aegis-overview.png" alt="Aegis Overview — 5-Chapter 3D Particle Nebula and Custom SVG Blueprints" width="100%" />
+  <img src="docs/assets/aegis-overview.png" alt="Aegis Overview: 5-Chapter 3D Particle Nebula and Custom SVG Blueprints" width="100%" />
   <br />
   <em>5-Chapter 3D Particle Nebula, custom architectural blueprints, and live workbench navigation.</em>
 </p>
@@ -51,7 +51,7 @@ An interactive Three.js 3D particle nebula and custom SVG architecture blueprint
 Track every LangGraph node in real time over append-only Server-Sent Events (`Last-Event-ID` resumable). Pan, zoom, and click any node to inspect tool calls, model failover telemetry, and raw SSE frames (`Cmd+Shift+D`), compare issuers side-by-side in the **Portfolio Manager Horizontal Peer Matrix**, drill down into filing evidence, and approve or reject exact `rev_<sha256>` revisions.
 
 <p align="center">
-  <img src="docs/assets/aegis-live-run.png" alt="Aegis Live Run — Interactive LangGraph DAG, Node Inspector, and PM Peer Matrix" width="100%" />
+  <img src="docs/assets/aegis-live-run.png" alt="Aegis Live Run: Interactive LangGraph DAG, Node Inspector, and PM Peer Matrix" width="100%" />
   <br />
   <em>Interactive LangGraph execution topology, per-node inspector, and Portfolio Manager peer comparison matrix.</em>
 </p>
@@ -148,13 +148,13 @@ flowchart TB
 ### How the Subsystems Fit Together
 1. **Deterministic Financial Kernel (`src/aegis/data`, `src/aegis/analytics`):** Every raw SEC/ESEF filing is archived verbatim. Facts are filtered strictly by filing acceptance/publication timestamp `≤ as_of` (zero temporal leakage). Missing inputs remain `null` (`n/a`) and are never coerced to zero. Every computed ratio is stored with a deterministic SHA-256 `calculation_id` linking back to exact XBRL facts.
 2. **LangGraph Parallel Specialists (`src/aegis/orchestration`, `src/aegis/agents`):** A leased worker (`aegis worker`) executes the checkpointed `PostgresSaver` graph. The Planner fans out parallel per-issuer analyst lanes via LangGraph `Send`. Tool calls pass through a strict policy gate (role allowlist, `extra="forbid"`, injected `as_of`, issuer scope enforcement, max 4 calls/turn).
-3. **Resilient Gemini Harness (`src/aegis/harness`):** Supports `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, and `gemini-4-hydrogen` via `google-genai` with per-model RPM pacing (`configs/models.yaml`), thought-signature round-tripping, strict JSON-schema outputs, automatic `429 RESOURCE_EXHAUSTED` failover across `AEGIS_GEMINI_FALLBACK_MODELS`, and canonical SHA-256 request recording/replay for offline fixture runs.
+3. **Gemini Harness (`src/aegis/harness`):** Supports `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, and `gemini-4-hydrogen` via `google-genai` with per-model RPM pacing (`configs/models.yaml`), thought-signature round-tripping, strict JSON-schema outputs, opt-in disclosed `429 RESOURCE_EXHAUSTED` failover (`AEGIS_MODEL_FAILOVER=off` by default, set `disclosed` to enable `AEGIS_GEMINI_FALLBACK_MODELS`), and canonical SHA-256 request recording/replay for offline fixture runs.
 4. **9-Check Deterministic Verifier & Repair:** Before any draft reaches human review, Python deterministically verifies every claim: calculation existence & issuer/metric/period scope, exact recomputation at `as_of`, evidence timestamp availability, issuer-to-figure attribution with currency & precision checks, zero ungrounded figures in summary/assumptions, zero post-`as_of` dates or number words, comparison period basis, and mandatory comparability disclosures. Hard failures trigger up to 2 bounded repair cycles.
-5. **Document RAG & Portfolio Stress Studios (`src/aegis/rag`, `src/aegis/portfolio`):** Run alongside the core credit kernel via FastAPI—providing deterministic bond-level rate/spread shock analytics in Python `Decimal` and a 3-agent document RAG workflow with chunk citations.
+5. **Document RAG & Portfolio Stress Studios (`src/aegis/retrieval/rag.py`, `src/aegis/analytics/portfolio.py`):** Run alongside the core credit kernel via FastAPI, providing deterministic bond-level rate/spread shock analytics in Python `Decimal` (with USD and EUR totals kept separate) and a 3-agent document RAG workflow with positive-score chunk citations and explicit verification disclosures.
 
 ---
 
-## `v0.1.0` Status Matrix — Honest Scope
+## `v0.1.0` Status Matrix (Honest Scope)
 
 Aegis is actively engineered with explicit acceptance criteria and transparent reporting of what is verified versus what remains in progress.
 
@@ -162,15 +162,15 @@ Aegis is actively engineered with explicit acceptance criteria and transparent r
 
 | Capability | Verification & Notes |
 | --- | --- |
-| **SEC / ESEF Credit Kernel** | `UPS`, `VOD`, and `CMCSA` have complete **8/8 period** point-in-time coverage; **301 unit tests** + **10/10 Playwright E2E** tests passing (`327` total pytest cases when PostgreSQL integration tests are enabled). |
+| **SEC / ESEF Credit Kernel** | `UPS`, `VOD`, and `CMCSA` have complete **8/8 period** point-in-time coverage; **301 unit tests** + **10/10 Playwright E2E** tests passing (`360` total pytest cases including PostgreSQL integration tests). |
 | **Durable LangGraph Runs & SSE** | Checkpointed `PostgresSaver` multi-agent state machine, leased worker with heartbeat/fencing, and resumable append-only SSE (`Last-Event-ID` + sequence deduplication). |
-| **Gemini Multi-Model 429 Failover** | Automatic quota/rate-limit failover across `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, and `gemini-4-hydrogen`, recording the exact answering model on every span. |
+| **Gemini Harness & Opt-In Failover** | Per-model RPM pacing and opt-in disclosed `429` failover (`AEGIS_MODEL_FAILOVER=off` by default); every span records the exact answering model. |
 | **9-Check Deterministic Verifier + Repair** | Recomputes every ratio at `as_of`, validates evidence cutoffs & attribution, enforces comparability disclosures, and runs ≤ 2 bounded repair cycles on hard failures. |
 | **Exact-Revision Approval Gate** | `POST /v1/runs/{id}/approvals` requires `Idempotency-Key` and exact `rev_<sha256>`; stale revisions fail closed with `409 Conflict`. |
-| **Portfolio Risk & Stress Engine (`/portfolio`)** | Deterministic Python `Decimal` DV01, Modified Duration, CS01, and parallel rate/spread shock P&L across 12 credit positions. |
-| **Custom Document RAG (`/rag`)** | 3-agent Retrieval → Risk Extraction → Citation-Grounded Synthesis studio with document upload, deletion, and chunk-level provenance. |
-| **Paired Architecture Benchmarks (`/harness`)** | Side-by-side Single-Agent vs. Multi-Agent evaluation trials comparing latency, token usage, verification status, and claim counts. |
-| **Live SEC EDGAR Discovery (`/issuers`)** | Live ticker/CIK search against SEC EDGAR and one-click deterministic ingestion into the local issuer universe. |
+| **Portfolio Risk & Stress Engine (`/portfolio`)** | Deterministic Python `Decimal` DV01, Modified Duration, and parallel rate/spread shock P&L across 12 synthetic credit positions with USD and EUR currency totals separated. |
+| **Custom Document RAG (`/rag`)** | 3-agent Retrieval → Risk Extraction → Citation-Grounded Synthesis studio with positive-score chunk filtering, honest `extractive_fallback` status, and unverified live-prose disclosure. |
+| **Paired Architecture Benchmarks (`/harness`)** | Benchmark UI and comparison telemetry currently backed by explicitly flagged **`PLACEHOLDER SIMULATION`** trials (`simulated=true`) until live paired graph runs are wired in Phase 1. |
+| **SEC EDGAR Directory & Preview (`/issuers`)** | Live ticker/CIK search against SEC EDGAR plus on-demand SEC submissions/companyfacts fetch preview (`status="previewed"`; database persistence planned for Phase 1). |
 | **Global Developer Mode (`Cmd+Shift+D`)** | Toggles raw SSE frames, `calculation_id` / `revision_hash` metadata, and model telemetry overlays across the workbench. |
 
 ### Known Limitations & Not Yet Built (Current Scope)
@@ -240,33 +240,33 @@ corepack pnpm install --frozen-lockfile
 By default, `AEGIS_MODE=fixture` replays recorded deterministic runs with zero external network calls or LLM credentials:
 
 ```bash
-# Terminal 1 — FastAPI backend (http://127.0.0.1:8000)
+# Terminal 1: FastAPI backend (http://127.0.0.1:8000)
 uv run uvicorn aegis.api.app:create_app --factory --host 127.0.0.1 --port 8000
 
-# Terminal 2 — Durable LangGraph worker
+# Terminal 2: Durable LangGraph worker
 uv run aegis worker
 
-# Terminal 3 — Next.js 16 institutional workbench (http://127.0.0.1:3000)
+# Terminal 3: Next.js 16 institutional workbench (http://127.0.0.1:3000)
 corepack pnpm --filter @aegis/web dev
 ```
 
 ### 3. Run in Live Gemini Mode (Multi-Agent)
-Set `AEGIS_GEMINI_API_KEY` in `.env` (and optional `AEGIS_GEMINI_FALLBACK_MODELS` for automatic 429 failover), then launch with `AEGIS_MODE=live`:
+Set `AEGIS_GEMINI_API_KEY` in `.env` (failover is off by default; set `AEGIS_MODEL_FAILOVER=disclosed` to opt into `AEGIS_GEMINI_FALLBACK_MODELS`), then launch with `AEGIS_MODE=live`:
 
 ```bash
-# Terminal 1 — FastAPI backend (live mode)
+# Terminal 1: FastAPI backend (live mode)
 AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite \
   uv run uvicorn aegis.api.app:create_app --factory --host 127.0.0.1 --port 8000
 
-# Terminal 2 — Durable LangGraph worker (live mode + automatic fixture recording)
+# Terminal 2: Durable LangGraph worker (live mode + automatic fixture recording)
 AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite \
   uv run aegis worker
 
-# Terminal 3 — Next.js 16 workbench (http://127.0.0.1:3000)
+# Terminal 3: Next.js 16 workbench (http://127.0.0.1:3000)
 corepack pnpm --filter @aegis/web dev
 ```
 
-> Every live Gemini call is recorded to `data/model-fixtures/demo.json` (keyed by canonical request SHA-256) so recorded runs can be replayed deterministically in fixture mode.
+> Recorded flash-lite fixtures live in `data/model-fixtures/demo-flash-lite.json` (keyed by canonical request SHA-256) so recorded runs can be replayed deterministically in fixture mode.
 
 ---
 

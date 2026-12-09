@@ -38,13 +38,15 @@ export type RagCitation = {
 export type RagQueryResponse = {
   query_id: string;
   workflow: string;
-  mode: "live" | "fixture";
+  mode: "live" | "fixture" | "extractive_fallback";
   model: string | null;
   answer: string;
   key_risks: string[];
   citations: RagCitation[];
   steps: RagAgentStep[];
   total_duration_ms: number;
+  verified?: boolean;
+  verification_note?: string | null;
 };
 
 const SOURCE_TYPES: ReadonlyArray<{ value: RagSourceType; label: string }> = [
@@ -701,16 +703,42 @@ export function RagStudio({
                 <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#EDEAE3]">
                   3-Agent Pipeline Trace
                 </h3>
-                <Badge variant={result.mode === "live" ? "warning" : "default"}>
+                <Badge
+                  variant={
+                    result.mode === "live"
+                      ? "warning"
+                      : result.mode === "extractive_fallback"
+                        ? "indigo"
+                        : "default"
+                  }
+                >
                   {result.mode === "live"
                     ? `LIVE ${result.model ?? ""}`.trim()
-                    : "FIXTURE MODE"}
+                    : result.mode === "extractive_fallback"
+                      ? "EXTRACTIVE FALLBACK"
+                      : "FIXTURE MODE"}
                 </Badge>
+                {result.verified === false ? (
+                  <Badge variant="warning">UNVERIFIED PROSE</Badge>
+                ) : null}
               </div>
               <span className="font-readout font-mono text-[11px] tabular-nums text-[#8C8A84]">
                 {result.query_id} · {fmtMs(result.total_duration_ms)}
               </span>
             </div>
+
+            {result.verification_note ? (
+              <div
+                role="status"
+                className={
+                  result.verified === false
+                    ? "rounded-[2px] border border-[#FFB020]/35 bg-[#FFB020]/10 px-3 py-2 text-xs text-[#FFD17A]"
+                    : "rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] px-3 py-2 text-xs text-[#A8A69F]"
+                }
+              >
+                {result.verification_note}
+              </div>
+            ) : null}
 
             {/* 3-Agent Pipeline Trace Strip */}
             <div

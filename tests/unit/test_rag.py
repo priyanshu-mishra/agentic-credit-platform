@@ -170,11 +170,14 @@ def test_rag_workflow_live_mode_falls_back_gracefully_on_provider_error(
         ),
         settings,
     )
-    assert response.mode == "live"
+    assert response.mode == "extractive_fallback"
     assert response.model is None
+    assert response.verified is True
+    assert "Live model unavailable" in response.verification_note
     assert response.steps[-1].agent == "Grounded Synthesizer Agent"
     assert response.steps[-1].status == "fallback"
     assert response.citations
+    assert all(c.score > 0 for c in response.citations)
     assert "dummy-key-for-test" not in response.answer
 
 
