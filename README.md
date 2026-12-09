@@ -78,11 +78,15 @@ Eight-period credit trajectory charts (ECharts: Gross/Net Leverage, Interest Cov
   <img src="docs/assets/aegis-issuer-metrics.png" alt="UPS 8-Period Credit Metrics and ECharts Trajectory" width="100%" />
 </p>
 
-### 3. Fail-Closed Human Approval Queue (`/approvals`) & Live Run View (`/research/[runId]`)
-Review verified draft revisions, inspect claim counts and check outcomes, and sign off or reject exact SHA-256 `revision_hash` artifacts directly from the queue or inside the live run workspace.
+### 3. Interactive LangGraph Topology & Custom Document RAG Studio (`/research/[runId]`, `/rag`)
+Pan, zoom, and click any node in the live multi-agent DAG to inspect tool calls, model telemetry, and raw SSE payloads (in **Developer Mode**, `Cmd+Shift+D`), compare issuers side-by-side in the **Portfolio Manager Horizontal Peer Matrix**, or upload custom credit memos & covenants in `/rag` for 3-agent retrieval, risk extraction, and citation-grounded synthesis.
 
 <p align="center">
-  <img src="docs/assets/aegis-approvals.png" alt="Aegis Fail-Closed Human Approval Queue" width="100%" />
+  <img src="docs/assets/aegis-live-run.png" alt="Interactive LangGraph-style Multi-Agent DAG Canvas and Node Inspector" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/aegis-rag.png" alt="Aegis Custom Document RAG and 3-Agent Synthesis Studio" width="100%" />
 </p>
 
 ---

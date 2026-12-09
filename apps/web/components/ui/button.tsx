@@ -1,25 +1,26 @@
-// Adapted from shadcn/ui (MIT) Button.
+// Adapted from shadcn/ui (MIT) Button — Apex Ink & Warm Bone styling.
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 rounded border px-3 py-1.5 text-[13px] font-medium transition-[transform,background-color,border-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100",
+  "inline-flex items-center justify-center gap-1.5 rounded-[2px] border font-semibold leading-none tracking-[-0.01em] transition-[transform,background-color,border-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100",
   {
     variants: {
       variant: {
         primary:
-          "border-[#FAFAFA] bg-[#FAFAFA] text-[#09090B] hover:border-[#E4E4E7] hover:bg-[#E4E4E7]",
+          "border-[#EDEAE3] bg-[#EDEAE3] text-[#050608] hover:border-[#F7F5F0] hover:bg-[#F7F5F0]",
         outline:
-          "border-[#27272F] bg-[#16161B] text-[#F4F4F5] hover:border-[#32323C] hover:bg-[#1C1C22]",
+          "border-[rgba(237,234,227,0.28)] bg-[#0A0C10] text-[#EDEAE3] hover:border-[#EDEAE3] hover:bg-[#141A24]",
         danger:
-          "border-[#F87171]/35 bg-[#F87171]/10 text-[#F87171] hover:border-[#F87171]/55 hover:bg-[#F87171]/15",
+          "border-[#FF5A45]/40 bg-[#FF5A45]/10 text-[#FF5A45] hover:border-[#FF5A45]/65 hover:bg-[#FF5A45]/15",
         ghost:
-          "border-transparent bg-transparent text-[#A1A1AA] hover:bg-[#16161B] hover:text-[#F4F4F5]",
+          "border-transparent bg-transparent text-[#A8A69F] hover:bg-[#0A0C10] hover:text-[#EDEAE3]",
       },
       size: {
-        default: "",
-        sm: "px-2.5 py-1 text-xs",
+        default: "h-[34px] px-4 text-[13.5px]",
+        sm: "h-7 px-2.5 text-xs",
+        lg: "h-[46px] px-6 text-[13.5px]",
       },
     },
     defaultVariants: { variant: "outline", size: "default" },

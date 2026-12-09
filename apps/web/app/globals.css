@@ -1,41 +1,102 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/martian-mono";
+
+@theme inline {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #09090B;
-  --bg-ink: #09090B;
-  --surface-1: #101013;
-  --surface-2: #16161B;
-  --hairline: #222228;
-  --hairline-strong: #32323C;
-  --text-primary: #F4F4F5;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
-  --semantic-emerald: #34D399;
-  --semantic-amber: #FBBF24;
-  --semantic-crimson: #F87171;
+
+  /* Apex Ink & Warm Bone palette */
+  --ink: #050608;
+  --ink-2: #0A0C10;
+  --haze: #141A24;
+  --bone: #EDEAE3;
+  --bone-2: #A8A69F;
+  --bone-3: #8C8A84;
+  --rule: rgba(237, 234, 227, 0.13);
+  --rule-2: rgba(237, 234, 227, 0.28);
+
+  /* Data-only semantic accents */
+  --data-mint: #45E0BC;
+  --data-vermilion: #FF5A45;
+  --data-blue: #6C9CFF;
+  --data-amber: #FFB020;
+
+  /* Typography */
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  /* Emil Kowalski easing curves */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Backward-compatible semantic aliases */
+  --bg-canvas: var(--ink);
+  --bg-ink: var(--ink);
+  --surface-1: var(--ink-2);
+  --surface-2: var(--haze);
+  --hairline: var(--rule);
+  --hairline-strong: var(--rule-2);
+  --text-primary: var(--bone);
+  --text-secondary: var(--bone-2);
+  --text-muted: var(--bone-3);
+  --semantic-emerald: var(--data-mint);
+  --semantic-amber: var(--data-amber);
+  --semantic-crimson: var(--data-vermilion);
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  background-color: var(--ink);
+  color: var(--bone);
   text-rendering: optimizeLegibility;
 }
 
 :focus-visible {
-  outline: 2px solid var(--text-primary);
+  outline: 2px solid #EDEAE3;
   outline-offset: 2px;
 }
 
 dialog::backdrop {
-  background: rgba(9, 9, 11, 0.76);
+  background: rgba(5, 6, 8, 0.8);
   backdrop-filter: blur(2px);
+}
+
+.font-display {
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 122;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  font-weight: 560;
+}
+
+.font-readout {
+  font-family: var(--font-mono);
+  font-variation-settings: "wdth" 87.5;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+.aegis-hairline-strip {
+  border-top: 1px solid var(--rule-2);
+  padding: 14px 0;
+}
+
+.aegis-grain {
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
 }
 
 .tabular-nums {
@@ -44,8 +105,8 @@ dialog::backdrop {
 
 .aegis-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(244, 244, 245, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 244, 245, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, rgba(237, 234, 227, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 234, 227, 0.03) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -77,9 +138,9 @@ dialog::backdrop {
   .aegis-skeleton-shimmer {
     background-image: linear-gradient(
       90deg,
-      #16161B 0%,
-      #222228 50%,
-      #16161B 100%
+      #0A0C10 0%,
+      #141A24 50%,
+      #0A0C10 100%
     );
     background-size: 200% 100%;
     animation: aegis-shimmer 1.8s ease-in-out infinite;
