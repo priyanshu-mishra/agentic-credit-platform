@@ -23,3 +23,75 @@ issuers:
     frequency: semiannual
     entity_scope: consolidated
     allowed_forms: [20-F, 20-F/A, 6-K, 6-K/A]
+  # US additions (M2A). CIKs are checked at ingest against the SEC submissions `name`
+  # (M2A-02), not trusted from memory; `name` is the official SEC entity name.
+  - issuer_id: VZ
+    name: VERIZON COMMUNICATIONS INC
+    cik: "0000732712"
+    lei: null # not verified; do not guess
+    country: US
+    accounting_standard: us-gaap
+    reporting_currency: USD
+    fiscal_year_end: "12-31"
+    frequency: quarterly
+    entity_scope: consolidated
+    allowed_forms: [10-K, 10-K/A, 10-Q, 10-Q/A]
+  - issuer_id: ATT
+    name: AT&T INC.
+    cik: "0000732717"
+    lei: null # not verified; do not guess
+    country: US
+    accounting_standard: us-gaap
+    reporting_currency: USD
+    fiscal_year_end: "12-31"
+    frequency: quarterly
+    entity_scope: consolidated
+    allowed_forms: [10-K, 10-K/A, 10-Q, 10-Q/A]
+  - issuer_id: CMCSA
+    name: COMCAST CORP
+    cik: "0001166691"
+    lei: null # not verified; do not guess
+    country: US
+    accounting_standard: us-gaap
+    reporting_currency: USD
+    fiscal_year_end: "12-31"
+    frequency: quarterly
+    entity_scope: consolidated
+    allowed_forms: [10-K, 10-K/A, 10-Q, 10-Q/A]
+  - issuer_id: FDX
+    name: FedEx Corp
+    cik: "0001048911"
+    lei: null # not verified; do not guess
+    country: US
+    accounting_standard: us-gaap
+    reporting_currency: USD
+    fiscal_year_end: "05-31"
+    frequency: quarterly
+    entity_scope: consolidated
+    allowed_forms: [10-K, 10-K/A, 10-Q, 10-Q/A]
+  # Germany (ADR-004): ESEF annual financial reports, owner-supplied and stored locally only
+  # (data/raw-local, gitignored). LEIs verified against GLEIF api.gleif.org on 2026-12-08
+  # (entity status ACTIVE, registration ISSUED) and re-checked at ingest against every ESEF
+  # context entity identifier. ESEF is annual-only: no interim tagged data.
+  - issuer_id: DHL
+    name: Deutsche Post AG (DHL Group)
+    cik: null
+    lei: "529900HP2OVEEQFJ9602"
+    country: DE
+    accounting_standard: ifrs-full
+    reporting_currency: EUR
+    fiscal_year_end: "12-31"
+    frequency: annual
+    entity_scope: consolidated
+    allowed_forms: [ESEF-AFR]
+  - issuer_id: DTE
+    name: Deutsche Telekom AG
+    cik: null
+    lei: "549300V9QSIG4WX4GJ96"
+    country: DE
+    accounting_standard: ifrs-full
+    reporting_currency: EUR
+    fiscal_year_end: "12-31"
+    frequency: annual
+    entity_scope: consolidated
+    allowed_forms: [ESEF-AFR]

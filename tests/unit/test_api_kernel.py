@@ -162,7 +162,7 @@ DETAIL = EvidenceDetail(
         artifact_sha256=SHA,
     ),
     artifact=ARTIFACT,
-    filing_index_url="https://www.sec.gov/Archives/edgar/data/1090727/000109072726000010/",
+    source_url="https://www.sec.gov/Archives/edgar/data/1090727/000109072726000010/",
 )
 
 

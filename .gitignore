@@ -30,3 +30,6 @@ blob-report/
 graphify-out/
 .idea/
 .vscode/
+
+# Owner-local raw artifacts (ESEF packages are not redistributed)
+data/raw-local/

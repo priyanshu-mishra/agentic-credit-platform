@@ -119,3 +119,30 @@ Also: capex sign convention enforced; duplicate facts chosen deterministically.
 
 ### Next task
 Owner merges PR #1. Then plan M2 in plan mode: DHL Group and Deutsche Telekom (source decision: ESEF annual vs manual known answers), more US issuers toward the five-plus universe, Parquet only if measured need (ADR-003).
+
+## 2026-12-09: M2a issuer universe (in progress; code complete, owner data steps pending)
+
+### Changes
+- Universe in `configs/issuers.yaml`: UPS, VOD plus VZ, ATT (id `T` is too short for the id pattern), CMCSA, FDX (FYE 05-31) via SEC; DHL (Deutsche Post AG, LEI 529900HP2OVEEQFJ9602) and DTE (LEI 549300V9QSIG4WX4GJ96) via ESEF. LEIs checked against GLEIF on 2026-12-08.
+- Contracts and migration `0003_multi_source`: CIK or LEI, `annual` frequency, `esef_package`/`esef_facts` artifacts, `esef:<LEI>:<FY>:<sha12>` accessions, evidence `filing_index_url` renamed `source_url`.
+- SEC ingest checks the submissions entity name (incl. formerNames) before storing anything.
+- ESEF: `aegis ingest esef` (Arelle 2.48.1, Apache-2.0, optional `esef` extra) → gitignored `data/raw-local`. Non-dimensional ifrs-full facts only. Owner-declared, timezone-aware publication time. LEI verified against every context. A second, different extraction of a stored package is refused.
+- `periods.py`: annual frequency, with unknown frequencies failing closed. `normalize.parse_esef_facts`. Synthetic ESEF fixture in `tests/fixtures/esef/synthetic`.
+- `aegis coverage` / `GET /v1/coverage`: per-issuer periods, nulls, warnings, gaps, comparability flags.
+- Work split: Sonnet A (ESEF adapter), B (contracts/migration/loader/name check), C (coverage + US configs); lead (periods, ESEF parser, fixture, CLI, review fixes).
+
+### Commands and results (actual)
+- ruff, ruff format, mypy strict (79 files) clean. `pytest` with `aegis_test`: **257 passed**.
+- Dev DB: migrated to 0003, reload of UPS/VOD inserts +0 rows, downgrade/upgrade round trip clean.
+- `aegis coverage --as-of 2026-11-30T00:00:00Z`: UPS 8/8 complete periods, VOD 8 periods (6 complete). The 6 new issuers show "no periods available" until their data is ingested.
+- Lead review fixed 3 findings with tests: ESEF re-extraction with another publication time could leak data early; annual issuers were always flagged stale (now 400 days for annual); coverage labelled ESEF issuers with no data as `sec`.
+
+### Acceptance status
+M2A-01, M2A-03, M2A-06 true with evidence. M2A-02, 04, 05, 07, 08 false (owner ingests, known answers, timings, independent review). P0 items unchanged.
+
+### Blockers / owner steps
+1. `uv run aegis ingest sec --issuer VZ ATT CMCSA FDX`
+2. Download DHL and DTE ESEF packages (FY2024, FY2025), then `uv sync --extra esef` and `uv run aegis ingest esef --issuer DHL --file <zip> --published-at <ISO tz> --source-url <https url>`.
+
+### Next task
+Owner priority change 2026-12-09: working demo first. Visual workbench, multi-agent peer credit comparison (Gemini `gemini-4-hydrogen` live mode, fixture replay offline), harness (budgets, verification, approval, trace). M2a known answers and timings resume after the owner's data steps.

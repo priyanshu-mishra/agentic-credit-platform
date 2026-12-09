@@ -16,7 +16,7 @@ from typing import Any
 import pytest
 from alembic import command
 from pydantic import SecretStr
-from sqlalchemy import text
+from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
 from aegis.config import Settings
@@ -41,12 +41,24 @@ def require_test_database() -> str:
     return TEST_DB
 
 
+def truncate_kernel_tables(url: str) -> None:
+    """Downgrades refuse to drop ESEF/annual rows, so empty the kernel tables first."""
+    engine = create_engine(url)
+    try:
+        with engine.begin() as conn:
+            if conn.execute(text("SELECT to_regclass('issuer')")).scalar_one() is not None:
+                conn.execute(text("TRUNCATE issuer CASCADE"))
+    finally:
+        engine.dispose()
+
+
 @pytest.fixture(scope="module")
 def migrated_db() -> Iterator[str]:
     url = require_test_database()
     mp = pytest.MonkeyPatch()
     mp.setenv("AEGIS_DATABASE_URL", url)
     try:
+        truncate_kernel_tables(url)
         command.downgrade(alembic_config(), "base")
         command.upgrade(alembic_config(), "head")
         yield url

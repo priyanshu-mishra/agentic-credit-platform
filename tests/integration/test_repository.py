@@ -82,10 +82,8 @@ def test_get_evidence_joined_detail(repo: Repository) -> None:
     assert detail.filing.accession == ACC_Q2
     assert detail.filing.accepted_at == fact.available_at
     assert detail.artifact.sha256 == fact.artifact_sha256
-    assert detail.filing_index_url == filing_index_url("0000000001", ACC_Q2)
-    assert detail.filing_index_url == (
-        "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/"
-    )
+    assert detail.source_url == filing_index_url("0000000001", ACC_Q2)
+    assert detail.source_url == ("https://www.sec.gov/Archives/edgar/data/1/000000000126000002/")
     assert repo.get_evidence("evd_missing") is None
 
 

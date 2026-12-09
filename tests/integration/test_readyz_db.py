@@ -18,6 +18,7 @@ from sqlalchemy.engine import make_url
 from aegis.api.app import create_app
 from aegis.config import Settings
 from aegis.data.db import alembic_config
+from tests.integration.conftest import truncate_kernel_tables
 
 TEST_DB = os.environ.get("AEGIS_TEST_DATABASE_URL", "")
 
@@ -60,6 +61,7 @@ def test_readyz_ready_after_migrations(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_readyz_not_ready_when_migrations_behind(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("AEGIS_DATABASE_URL", TEST_DB)
+    truncate_kernel_tables(TEST_DB)  # downgrades refuse to drop ESEF/annual rows
     command.downgrade(alembic_config(), "base")
     try:
         app = create_app(Settings(database_url=SecretStr(TEST_DB)))

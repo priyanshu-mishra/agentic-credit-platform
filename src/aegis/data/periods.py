@@ -101,6 +101,21 @@ def select_as_of(facts: Iterable[FactRecord], cutoff: datetime) -> AsOfView:
 # ----------------------------------------------------------------------- calendar
 
 
+_STEP_MONTHS = {"quarterly": 3, "semiannual": 6, "annual": 12}
+
+
+def _step_months(frequency: str) -> int:
+    """Months per native period. Unknown frequencies fail closed rather than default."""
+    try:
+        return _STEP_MONTHS[frequency]
+    except KeyError:
+        raise ValueError(f"unsupported reporting frequency: {frequency!r}") from None
+
+
+def _per_year(frequency: str) -> int:
+    return 12 // _step_months(frequency)
+
+
 def _month_end(year: int, month: int) -> date:
     return date(year, month, calendar.monthrange(year, month)[1])
 
@@ -115,7 +130,7 @@ class FiscalPeriod:
     """A nominal fiscal quarter or half. ``fiscal_year`` = calendar year the FY ends in."""
 
     fiscal_year: int
-    index: int  # quarter 1-4 or half 1-2
+    index: int  # quarter 1-4, half 1-2, or 1 for annual reporters
     frequency: str
     start: date
     end: date
@@ -128,16 +143,16 @@ class FiscalPeriod:
 
     @property
     def label(self) -> str:
-        prefix = "Q" if self.frequency == "quarterly" else "H"
         if self.is_fy_end:
             return f"FY{self.fiscal_year}"
+        prefix = "Q" if self.frequency == "quarterly" else "H"
         return f"{prefix}{self.index} FY{self.fiscal_year}"
 
     @property
     def ytd_label(self) -> str:
         if self.is_fy_end:
             return f"FY{self.fiscal_year}"
-        months = (self.index * 3) if self.frequency == "quarterly" else (self.index * 6)
+        months = self.index * _step_months(self.frequency)
         return f"{months}M FY{self.fiscal_year}"
 
 
@@ -148,7 +163,7 @@ def fiscal_period(issuer: IssuerConfig, fiscal_year: int, index: int) -> FiscalP
     if not (fy_end.day == day or (month == 2 and day in (28, 29))):
         raise ValueError(f"{issuer.issuer_id}: fiscal_year_end must be a month end")
     fy_start = _add_months(fy_end, -12) + timedelta(days=1)
-    step = 3 if issuer.frequency == "quarterly" else 6
+    step = _step_months(issuer.frequency)
     per_year = 12 // step
     if not 1 <= index <= per_year:
         raise ValueError(f"period index {index} out of range")
@@ -168,7 +183,7 @@ def fiscal_period(issuer: IssuerConfig, fiscal_year: int, index: int) -> FiscalP
 def previous_period(issuer: IssuerConfig, period: FiscalPeriod) -> FiscalPeriod:
     if period.index > 1:
         return fiscal_period(issuer, period.fiscal_year, period.index - 1)
-    per_year = 4 if issuer.frequency == "quarterly" else 2
+    per_year = _per_year(issuer.frequency)
     return fiscal_period(issuer, period.fiscal_year - 1, per_year)
 
 
@@ -178,7 +193,7 @@ def same_period_prior_year(issuer: IssuerConfig, period: FiscalPeriod) -> Fiscal
 
 def periods_ending_on_or_before(issuer: IssuerConfig, last: date, count: int) -> list[FiscalPeriod]:
     """Nominal periods, newest first, whose end is on or before ``last``."""
-    per_year = 4 if issuer.frequency == "quarterly" else 2
+    per_year = _per_year(issuer.frequency)
     fy = last.year + 1
     period = fiscal_period(issuer, fy, per_year)
     while period.end > last:
@@ -339,7 +354,7 @@ class Resolver:
         else:
             current = self._ytd(concept, period)
             prior_period = same_period_prior_year(self.issuer, period)
-            per_year = 4 if self.issuer.frequency == "quarterly" else 2
+            per_year = _per_year(self.issuer.frequency)
             prior_fy_end = fiscal_period(self.issuer, prior_period.fiscal_year, per_year)
             prior_ytd = self._ytd(concept, prior_period)
             prior_fy = self._ytd(concept, prior_fy_end)
@@ -357,7 +372,7 @@ class Resolver:
                     ),
                 )
         # Fallback: sum of discrete periods over the trailing year.
-        per_year = 4 if self.issuer.frequency == "quarterly" else 2
+        per_year = _per_year(self.issuer.frequency)
         parts: list[Value] = []
         cursor = period
         for _ in range(per_year):

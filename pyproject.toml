@@ -17,6 +17,10 @@ dependencies = [
     "pyyaml>=6.0,<7",
 ]
 
+[project.optional-dependencies]
+# Owner-run ESEF ingest only (Apache-2.0). Not needed by CI or runtime: `uv sync --extra esef`.
+esef = ["arelle-release>=2.48,<3"]
+
 [dependency-groups]
 dev = [
     "pytest>=9.2,<10",
