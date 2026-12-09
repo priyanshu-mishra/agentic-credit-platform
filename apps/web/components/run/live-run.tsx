@@ -20,6 +20,15 @@ import { parseRunRecord, TERMINAL, type RunDetail } from "@/lib/types";
 import { useRunEvents } from "@/lib/use-run-events";
 
 type GraphViewMode = "split" | "2d" | "3d";
+type WorkspaceView = "all" | "pm_summary" | "orchestration" | "verification" | "trace";
+
+const WORKSPACE_TABS: ReadonlyArray<{ id: WorkspaceView; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "pm_summary", label: "PM summary" },
+  { id: "orchestration", label: "Orchestration" },
+  { id: "verification", label: "Verification" },
+  { id: "trace", label: "Trace & logs" },
+];
 
 export function LiveRun({ initial }: { initial: RunDetail }) {
   const { devMode } = useDevMode();
@@ -31,6 +40,7 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
   const [openCalc, setOpenCalc] = useState<string | null>(null);
   const [cancelMsg, setCancelMsg] = useState<string | null>(null);
   const [graphMode, setGraphMode] = useState<GraphViewMode>("split");
+  const [workspaceView, setWorkspaceView] = useState<WorkspaceView>("all");
   const [showRawDetail, setShowRawDetail] = useState(false);
 
   const run = detail.run;
@@ -47,6 +57,13 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
   const secondaryDimClass = awaitingApproval
     ? "opacity-80 transition-opacity duration-200 hover:opacity-100"
     : "transition-opacity duration-200";
+
+  const showDevInspector =
+    workspaceView === "trace" || (workspaceView === "all" && devMode);
+  const showOrchestration = workspaceView === "all" || workspaceView === "orchestration";
+  const showReportBlock = workspaceView === "all" || workspaceView === "pm_summary";
+  const showVerificationOnly = workspaceView === "verification";
+  const showTraceBlock = workspaceView === "all" || workspaceView === "trace";
 
   async function cancel() {
     const r = await fetchParsed(`/api/runs/${run.run_id}/cancel`, parseRunRecord, {
@@ -68,8 +85,49 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
         topology={topology}
       />
 
+      {/* Hairline Workspace View Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-y border-[rgba(237,234,227,0.13)] py-2">
+        <div
+          role="tablist"
+          aria-label="Workspace view"
+          data-testid="workspace-view-switcher"
+          className="flex max-w-full items-center gap-1 overflow-x-auto rounded-[2px] border border-[rgba(237,234,227,0.14)] bg-[#050608] p-0.5"
+        >
+          {WORKSPACE_TABS.map((tab) => {
+            const active = workspaceView === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setWorkspaceView(tab.id)}
+                className={`whitespace-nowrap rounded-[2px] px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDEAE3] ${
+                  active
+                    ? "bg-[#EDEAE3] font-semibold text-[#050608]"
+                    : "text-[#A8A69F] hover:text-[#EDEAE3]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-[#8C8A84] sm:inline">
+          {workspaceView === "all"
+            ? "Full workbench"
+            : workspaceView === "pm_summary"
+              ? "Memo · Peer matrix · Sign-off"
+              : workspaceView === "orchestration"
+                ? "Graph · Plan · Parallel lanes"
+                : workspaceView === "verification"
+                  ? "9-check verifier · Revision gate"
+                  : "Timeline · Event stream · JSON"}
+        </span>
+      </div>
+
       {/* Developer Mode Inspector Bar */}
-      {devMode ? (
+      {showDevInspector ? (
         <section
           aria-label="Developer inspector"
           data-testid="dev-inspector-bar"
@@ -100,55 +158,6 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
         </section>
       ) : null}
 
-      {/* Interactive LangGraph Canvas + 2D / 3D Network Toggle */}
-      <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A8A69F]">
-            Multi-Agent Topology
-          </span>
-          <div
-            role="group"
-            aria-label="Topology view mode"
-            className="inline-flex rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] p-0.5"
-          >
-            {(
-              [
-                { id: "split", label: "2D + 3D" },
-                { id: "2d", label: "2D Interactive" },
-                { id: "3d", label: "3D Network" },
-              ] as const
-            ).map((opt) => {
-              const active = graphMode === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setGraphMode(opt.id)}
-                  aria-pressed={active}
-                  className={`rounded-[2px] px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                    active
-                      ? "bg-[#EDEAE3] font-medium text-[#050608]"
-                      : "text-[#A8A69F] hover:text-[#EDEAE3]"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {graphMode === "2d" || graphMode === "split" ? (
-          <LangGraphCanvas topology={topology} view={view} events={events} status={status} />
-        ) : null}
-
-        {graphMode === "3d" || graphMode === "split" ? (
-          <div className="rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#050608] p-1">
-            <ConstellationDynamic topology={topology} height={graphMode === "3d" ? 260 : 170} />
-          </div>
-        ) : null}
-      </div>
-
       {!TERMINAL.includes(status) && status !== "cancel_requested" ? (
         <div className="flex items-center gap-2">
           <Button variant="danger" size="sm" onClick={() => void cancel()}>
@@ -168,15 +177,86 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
         </p>
       ) : null}
 
-      <PlanCard plan={view.plan} view={view} />
+      {/* Orchestration: Interactive LangGraph Canvas + 2D / 3D Network + Plan + Parallel Lanes */}
+      {showOrchestration ? (
+        <>
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A8A69F]">
+                Multi-Agent Topology
+              </span>
+              <div
+                role="group"
+                aria-label="Topology view mode"
+                className="inline-flex rounded-[2px] border border-[rgba(237,234,227,0.16)] bg-[#050608] p-0.5"
+              >
+                {(
+                  [
+                    { id: "split", label: "2D + 3D" },
+                    { id: "2d", label: "2D Interactive" },
+                    { id: "3d", label: "3D Network" },
+                  ] as const
+                ).map((opt) => {
+                  const active = graphMode === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setGraphMode(opt.id)}
+                      aria-pressed={active}
+                      className={`rounded-[2px] px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                        active
+                          ? "bg-[#EDEAE3] font-medium text-[#050608]"
+                          : "text-[#A8A69F] hover:text-[#EDEAE3]"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-      <div className={secondaryDimClass}>
-        <AgentLanes view={view} issuerIds={run.issuer_ids} />
-      </div>
+            {graphMode === "2d" || graphMode === "split" ? (
+              <LangGraphCanvas topology={topology} view={view} events={events} status={status} />
+            ) : null}
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <ReportView revision={detail.revision} onOpen={setOpenCalc} />
-        <div className="space-y-4">
+            {graphMode === "3d" || graphMode === "split" ? (
+              <div className="rounded-[2px] border border-[rgba(237,234,227,0.13)] bg-[#050608] p-1">
+                <ConstellationDynamic topology={topology} height={graphMode === "3d" ? 260 : 170} />
+              </div>
+            ) : null}
+          </div>
+
+          <PlanCard plan={view.plan} view={view} />
+
+          <div className={workspaceView === "all" ? secondaryDimClass : undefined}>
+            <AgentLanes view={view} issuerIds={run.issuer_ids} />
+          </div>
+        </>
+      ) : null}
+
+      {/* PM Summary: Report + Peer Matrix + Approval Card + Verification Panel */}
+      {showReportBlock ? (
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <ReportView revision={detail.revision} onOpen={setOpenCalc} />
+          <div className="space-y-4">
+            <ApprovalCard
+              runId={run.run_id}
+              status={status}
+              revisionHash={revisionHash}
+              approvals={detail.approvals}
+              onChanged={refresh}
+            />
+            <VerificationPanel revision={detail.revision} view={view} />
+          </div>
+        </div>
+      ) : null}
+
+      {/* Verification-Focused Slice */}
+      {showVerificationOnly ? (
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <VerificationPanel revision={detail.revision} view={view} />
           <ApprovalCard
             runId={run.run_id}
             status={status}
@@ -184,14 +264,16 @@ export function LiveRun({ initial }: { initial: RunDetail }) {
             approvals={detail.approvals}
             onChanged={refresh}
           />
-          <VerificationPanel revision={detail.revision} view={view} />
         </div>
-      </div>
+      ) : null}
 
-      <div className={`space-y-4 ${secondaryDimClass}`}>
-        <TraceTimeline view={view} />
-        <EventLog events={events} />
-      </div>
+      {/* Trace & Logs */}
+      {showTraceBlock ? (
+        <div className={`space-y-4 ${workspaceView === "all" ? secondaryDimClass : ""}`}>
+          <TraceTimeline view={view} />
+          <EventLog events={events} />
+        </div>
+      ) : null}
 
       <EvidenceDrawer calculationId={openCalc} onClose={() => setOpenCalc(null)} />
     </div>

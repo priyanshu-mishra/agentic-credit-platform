@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IssuerDiscovery } from "@/components/issuers/issuer-discovery";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
@@ -77,6 +78,8 @@ export default async function IssuersPage() {
           )}
         </CardContent>
       </Card>
+
+      <IssuerDiscovery trackedTickers={r.ok ? r.data.map((i) => i.issuer_id) : []} />
     </div>
   );
 }
