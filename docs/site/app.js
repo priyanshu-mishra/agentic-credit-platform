@@ -788,32 +788,206 @@
   });
 
   // ---------------------------------------------------------------------------
-  // 3. Interactive Platform Tour Tabs
+  // 3. Unified Full-App Router & Live Workbench Integration
   // ---------------------------------------------------------------------------
-  const tourImg = document.getElementById("tour-img");
-  const tourTitle = document.getElementById("tour-title");
-  const tourDesc = document.getElementById("tour-desc");
-  const tourUrl = document.getElementById("tour-url");
+  const WORKBENCH_VIEWS = new Set([
+    "research",
+    "harness",
+    "rag",
+    "portfolio",
+    "approvals",
+    "traces",
+    "issuers",
+  ]);
 
-  document.querySelectorAll("#tour-tabs .pill-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#tour-tabs .pill-tab").forEach((b) => {
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.setAttribute("aria-selected", "true");
-      const title = btn.dataset.title || "";
-      if (tourImg) {
-        tourImg.src = "./" + (btn.dataset.img || "assets/aegis-overview.png");
-        tourImg.alt = "Aegis " + title + " Screenshot";
+  const overviewView = document.getElementById("overview-view");
+  const workbenchView = document.getElementById("workbench-view");
+  const workbenchMount = document.getElementById("workbench-mount");
+  const appNavLinks = Array.from(document.querySelectorAll("#app-nav .app-nav-link"));
+
+  let currentView = "overview";
+  let workbenchInitialized = false;
+
+  function ensureWorkbenchInit() {
+    if (workbenchInitialized) return true;
+    if (
+      workbenchMount &&
+      window.AegisWorkbench &&
+      typeof window.AegisWorkbench.init === "function"
+    ) {
+      window.AegisWorkbench.init(workbenchMount, navigateToView);
+      workbenchInitialized = true;
+      return true;
+    }
+    return false;
+  }
+
+  function syncNavActive(view) {
+    appNavLinks.forEach((link) => {
+      const isMatch = link.dataset.nav === view;
+      if (isMatch) {
+        link.setAttribute("aria-current", "page");
+        link.classList.add("is-active");
+        if (typeof link.scrollIntoView === "function" && window.innerWidth <= 960) {
+          link.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      } else {
+        link.removeAttribute("aria-current");
+        link.classList.remove("is-active");
       }
-      if (tourTitle) tourTitle.textContent = title;
-      if (tourDesc) tourDesc.textContent = btn.dataset.desc || "";
-      if (tourUrl) tourUrl.textContent = "localhost:3000 · " + title;
+    });
+  }
+
+  function resolveViewFromHash() {
+    const raw = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
+    if (WORKBENCH_VIEWS.has(raw)) return raw;
+    return "overview";
+  }
+
+  function navigateToView(targetView, opts) {
+    const options = opts || {};
+    const normalized = WORKBENCH_VIEWS.has(targetView) ? targetView : "overview";
+    const isWorkbench = normalized !== "overview";
+    currentView = normalized;
+
+    if (options.updateHash !== false) {
+      const desiredHash = "#" + normalized;
+      if (window.location.hash !== desiredHash) {
+        try {
+          window.history.pushState(null, "", desiredHash);
+        } catch (_err) {
+          window.location.hash = desiredHash;
+        }
+      }
+    }
+
+    if (overviewView) overviewView.hidden = isWorkbench;
+    if (workbenchView) workbenchView.hidden = !isWorkbench;
+    document.body.classList.toggle("in-workbench", isWorkbench);
+    syncNavActive(normalized);
+
+    if (isWorkbench) {
+      const ready = ensureWorkbenchInit();
+      if (ready && typeof window.AegisWorkbench.renderView === "function") {
+        window.AegisWorkbench.renderView(normalized);
+      } else if (workbenchMount) {
+        workbenchMount.innerHTML = `
+          <div class="wb-shell">
+            <div class="wb-card">
+              <div class="wb-card-title">Loading Aegis Workbench...</div>
+              <p class="wb-subtitle">
+                Initializing interactive workspace module for <code>#${normalized}</code>.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+      if (options.scrollTop !== false) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    } else if (options.scrollTop !== false) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }
+
+  // Bind all navigation links & workspace launcher cards
+  document.addEventListener("click", (e) => {
+    const trigger = e.target && e.target.closest ? e.target.closest("[data-nav]") : null;
+    if (!trigger) return;
+    const target = trigger.getAttribute("data-nav");
+    if (!target) return;
+    e.preventDefault();
+    navigateToView(target);
+  });
+
+  window.addEventListener("hashchange", () => {
+    const next = resolveViewFromHash();
+    if (next !== currentView) {
+      navigateToView(next, { updateHash: false });
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    const next = resolveViewFromHash();
+    if (next !== currentView) {
+      navigateToView(next, { updateHash: false });
+    }
+  });
+
+  // Initialize workbench engine and render initial route
+  ensureWorkbenchInit();
+  const initialView = resolveViewFromHash();
+  navigateToView(initialView, { updateHash: false, scrollTop: false });
+
+  // ---------------------------------------------------------------------------
+  // 4. Optional Run Locally & API Reference Modal
+  // ---------------------------------------------------------------------------
+  const localModal = document.getElementById("local-setup-modal");
+  const closeLocalModalBtn = document.getElementById("close-local-modal");
+  const setupTabPanel = document.getElementById("local-tab-setup");
+  const apiTabPanel = document.getElementById("local-tab-api");
+  let lastModalTrigger = null;
+
+  function openLocalModal(initialTab) {
+    if (!localModal) return;
+    lastModalTrigger = document.activeElement;
+    localModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (initialTab) setModalTab(initialTab);
+    if (closeLocalModalBtn) closeLocalModalBtn.focus();
+  }
+
+  function closeLocalModal() {
+    if (!localModal || localModal.hidden) return;
+    localModal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+      lastModalTrigger.focus();
+    }
+  }
+
+  function setModalTab(tabName) {
+    const isApi = tabName === "api";
+    if (setupTabPanel) setupTabPanel.hidden = isApi;
+    if (apiTabPanel) apiTabPanel.hidden = !isApi;
+    document.querySelectorAll("#local-modal-tabs .pill-tab").forEach((btn) => {
+      btn.setAttribute("aria-selected", String(btn.dataset.modalTab === (isApi ? "api" : "setup")));
+    });
+  }
+
+  const topbarLocalBtn = document.getElementById("open-local-modal");
+  if (topbarLocalBtn) {
+    topbarLocalBtn.addEventListener("click", () => openLocalModal("setup"));
+  }
+
+  document.querySelectorAll("[data-open-local-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => openLocalModal("setup"));
+  });
+
+  if (closeLocalModalBtn) {
+    closeLocalModalBtn.addEventListener("click", closeLocalModal);
+  }
+
+  if (localModal) {
+    localModal.addEventListener("click", (e) => {
+      if (e.target === localModal) closeLocalModal();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && localModal && !localModal.hidden) {
+      closeLocalModal();
+    }
+  });
+
+  document.querySelectorAll("#local-modal-tabs .pill-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setModalTab(btn.dataset.modalTab || "setup");
     });
   });
 
   // ---------------------------------------------------------------------------
-  // 4. Filterable REST & SSE API Reference
+  // 5. Filterable REST & SSE API Reference (inside Local Setup Modal)
   // ---------------------------------------------------------------------------
   const APIS = [
     ["GET", "/healthz", "kernel", "Liveness probe reporting runtime mode (live/fixture) and synthetic status."],
@@ -867,7 +1041,7 @@
   });
 
   // ---------------------------------------------------------------------------
-  // 5. Copy Quickstart Commands Button
+  // 6. Copy Quickstart Commands Button
   // ---------------------------------------------------------------------------
   document.querySelectorAll(".copy-btn").forEach((btn) => {
     btn.addEventListener("click", () => {

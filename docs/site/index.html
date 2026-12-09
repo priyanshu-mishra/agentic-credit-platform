@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aegis v0.1.0 | Multi-Agent Credit Research &amp; Deterministic Financial Kernel</title>
+    <title>Aegis v0.1.0 | Live Multi-Agent Credit Research Workbench</title>
     <meta
       name="description"
-      content="One question. Parallel AI analysts. Zero invented math. Aegis pairs orchestrated Gemini analysts with deterministic Python Decimal financial arithmetic, a 9-check verifier, and a SHA-256 human approval gate."
+      content="One question. Parallel AI analysts. Zero invented math. Use the live Aegis credit research workbench directly in your browser with real SEC/ESEF snapshots, deterministic math, 3-agent RAG, and portfolio stress testing."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,9 +36,10 @@
     <canvas id="nebula-canvas" aria-hidden="true"></canvas>
     <div class="ambient-veil" aria-hidden="true"></div>
 
+    <!-- UNIFIED FULL-APP STICKY NAVIGATION BAR -->
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="#top" aria-label="Aegis home">
+        <a class="brand" href="#overview" data-nav="overview" aria-label="Aegis Overview">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 3L4 20h4.2l1.6-3.6h4.4L15.8 20H20L12 3z" />
@@ -49,13 +50,15 @@
           <span class="pill-version">v0.1.0</span>
         </a>
 
-        <nav class="nav-links" aria-label="Primary sections">
-          <a href="#overview">Overview</a>
-          <a href="#how-it-works">How It Works</a>
-          <a href="#workspaces">Workspaces</a>
-          <a href="#status">Status</a>
-          <a href="#api">API</a>
-          <a href="#quickstart">Quickstart</a>
+        <nav class="app-nav" id="app-nav" aria-label="Aegis workspaces">
+          <a href="#overview" class="app-nav-link" data-nav="overview" aria-current="page">Overview</a>
+          <a href="#research" class="app-nav-link" data-nav="research">Research</a>
+          <a href="#harness" class="app-nav-link" data-nav="harness">Harness</a>
+          <a href="#rag" class="app-nav-link" data-nav="rag">Document RAG</a>
+          <a href="#portfolio" class="app-nav-link" data-nav="portfolio">Portfolio</a>
+          <a href="#approvals" class="app-nav-link" data-nav="approvals">Approvals</a>
+          <a href="#traces" class="app-nav-link" data-nav="traces">Traces</a>
+          <a href="#issuers" class="app-nav-link" data-nav="issuers">Issuers</a>
         </nav>
 
         <div class="topbar-actions">
@@ -68,509 +71,556 @@
           >
             Light mode
           </button>
+          <button
+            id="open-local-modal"
+            type="button"
+            class="local-btn"
+            aria-haspopup="dialog"
+            aria-controls="local-setup-modal"
+          >
+            Run Locally
+          </button>
           <a
             class="btn-repo"
             href="https://github.com/priyanshu-mishra/agentic-credit-platform"
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub Repo <span aria-hidden="true">&#8599;</span>
+            GitHub <span aria-hidden="true">&#8599;</span>
           </a>
         </div>
       </div>
     </header>
 
     <main id="top" class="page-shell">
-      <!-- SECTION 1: CENTRAL HERO -->
-      <section class="hero" data-nebula-stage="0">
-        <div class="hero-inner">
-          <div class="hero-top-row">
-            <div class="eyebrow-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              AEGIS v0.1.0 &middot; MULTI-AGENT CREDIT INTELLIGENCE
+      <!-- ================================================================ -->
+      <!-- VIEW 1: FLAGSHIP EDITORIAL OVERVIEW (#overview)                  -->
+      <!-- ================================================================ -->
+      <div id="overview-view">
+        <!-- SECTION 1: CENTRAL HERO -->
+        <section class="hero" data-nebula-stage="0">
+          <div class="hero-inner">
+            <div class="hero-top-row">
+              <div class="eyebrow-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                AEGIS v0.1.0 &middot; LIVE BROWSER WORKBENCH &amp; CREDIT KERNEL
+              </div>
+              <button id="motion-toggle" type="button" class="motion-pill">
+                Pause motion
+              </button>
             </div>
-            <button id="motion-toggle" type="button" class="motion-pill">
-              Pause motion
+
+            <h1 class="hero-title">
+              One question. <em class="hero-accent">Parallel</em> AI analysts. Zero invented math.
+            </h1>
+
+            <p class="hero-lede">
+              Aegis turns official SEC EDGAR and ESEF filings into auditable corporate credit memos by splitting the job
+              in two: orchestrated Gemini specialist analysts write the research in parallel while deterministic Python
+              <code>Decimal</code> code computes every ratio. Explore all 7 interactive workspaces right in your browser
+              below, or connect your own local Gemini and PostgreSQL stack anytime.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#research" data-nav="research">Launch Research Run</a>
+              <a class="btn btn-secondary" href="#harness" data-nav="harness">Open Multi-Agent Harness</a>
+              <a class="btn btn-secondary" href="#portfolio" data-nav="portfolio">Try Portfolio Stress</a>
+            </div>
+
+            <!-- LIVE ORCHESTRATION TOPOLOGY CARD -->
+            <div class="glass-card topology-card" aria-label="Live orchestration topology preview">
+              <div class="topology-head">
+                <div class="topology-title-group">
+                  <span class="eyebrow-inline">Live Orchestration Topology</span>
+                  <span class="topology-badge">LangGraph 5-Stage State Machine &middot; Resumable SSE</span>
+                </div>
+                <span class="topology-formation" id="nebula-formation-label">
+                  Nebula: 01 Stratified Filing Lattice
+                </span>
+              </div>
+
+              <div class="topology-flow">
+                <div class="topo-node topo-planner">
+                  <div class="topo-kicker">01 &middot; Entry</div>
+                  <div class="topo-name">Planner</div>
+                  <div class="topo-meta">Decomposes peer query &amp; locks <code>as_of</code></div>
+                </div>
+
+                <div class="topo-arrow" aria-hidden="true">
+                  <span>&rarr;</span>
+                </div>
+
+                <div class="topo-lanes" aria-label="Parallel issuer analyst lanes">
+                  <div class="topo-lanes-label">02 &middot; Parallel Fan-Out (<code>Send</code>)</div>
+                  <div class="topo-lanes-grid">
+                    <div class="topo-lane">
+                      <span class="lane-dot emerald" aria-hidden="true"></span>
+                      <span class="lane-ticker">UPS</span>
+                      <span class="lane-std">US-GAAP</span>
+                    </div>
+                    <div class="topo-lane">
+                      <span class="lane-dot cobalt" aria-hidden="true"></span>
+                      <span class="lane-ticker">VOD</span>
+                      <span class="lane-std">IFRS</span>
+                    </div>
+                    <div class="topo-lane">
+                      <span class="lane-dot amber" aria-hidden="true"></span>
+                      <span class="lane-ticker">CMCSA</span>
+                      <span class="lane-std">US-GAAP</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="topo-arrow" aria-hidden="true">
+                  <span>&rarr;</span>
+                </div>
+
+                <div class="topo-node topo-verifier">
+                  <div class="topo-kicker">03 &middot; Audit</div>
+                  <div class="topo-name">9-Check Python Verifier</div>
+                  <div class="topo-meta">Recomputes <code>Decimal</code> &amp; checks cutoffs</div>
+                </div>
+
+                <div class="topo-arrow" aria-hidden="true">
+                  <span>&rarr;</span>
+                </div>
+
+                <div class="topo-node topo-gate">
+                  <div class="topo-kicker">04 &middot; Release</div>
+                  <div class="topo-name">Human Sign-Off</div>
+                  <div class="topo-meta">Exact <code>rev_&lt;sha256&gt;</code> &middot; 409 on stale</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-CELL KPI STRIP -->
+            <div class="kpi-strip" aria-label="Key engineering metrics">
+              <div class="kpi-cell">
+                <div class="kpi-val emerald">8</div>
+                <div class="kpi-label">Covered Companies</div>
+                <div class="kpi-sub">3 complete 8/8 &middot; 2 partial &middot; 3 planned</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-val">305</div>
+                <div class="kpi-label">Unit Tests</div>
+                <div class="kpi-sub">364 total pytest with PostgreSQL</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-val cobalt">10/10</div>
+                <div class="kpi-label">Playwright E2E</div>
+                <div class="kpi-sub">Full-stack live browser suite</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-val amber">9</div>
+                <div class="kpi-label">Verifier Checks</div>
+                <div class="kpi-sub">Deterministic Python + &le; 2 repairs</div>
+              </div>
+            </div>
+
+            <!-- UPFRONT DATA & INTEGRITY NOTE -->
+            <div class="integrity-note" role="note" aria-label="Data and integrity disclosure">
+              <div class="integrity-tag">Data &amp; Integrity Note</div>
+              <p>
+                Core credit metrics for <code>UPS</code>, <code>VOD</code>, and <code>CMCSA</code> are computed from real
+                <strong>SEC EDGAR</strong> and <strong>ESEF XBRL</strong> filings. The <code>Portfolio</code> engine
+                operates on an explicitly labelled 12-bond <code>[SYNTHETIC PORTFOLIO]</code> book, <code>Document RAG</code>
+                preloads 3 <code>[SYNTHETIC SAMPLE]</code> notes in memory, and <code>Harness</code> paired benchmarks
+                are flagged <code>PLACEHOLDER SIMULATION</code> until live paired graph runs are wired.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: 6-CARD INTERACTIVE WORKSPACE LAUNCHER -->
+        <section id="workspaces" class="section" data-nebula-stage="1">
+          <div class="section-head">
+            <div class="eyebrow">01 / Live Interactive Workspaces</div>
+            <h2>Launch any Aegis workspace right in your browser</h2>
+            <p class="section-sub">
+              Every module runs live in-browser against real SEC/ESEF credit snapshots and deterministic financial
+              calculators. Select any card below to switch directly into the interactive workbench, or inspect
+              <a href="#traces" data-nav="traces" class="inline-accent-link">Trace &amp; Audit Logs</a> in the top bar.
+            </p>
+          </div>
+
+          <div class="launcher-grid">
+            <button type="button" class="glass-card launcher-card" data-nav="research">
+              <div class="launcher-top">
+                <span class="card-badge badge-emerald">01 &middot; Live Research</span>
+                <span class="mono launcher-route">#research</span>
+              </div>
+              <h3>Research &amp; Peer Credit Runs</h3>
+              <p>
+                Launch a multi-issuer peer credit run across UPS, VOD, and CMCSA, watch the 5-stage LangGraph DAG execute,
+                and drill into verified claims, <code>calc_*</code> formulas, and verbatim SEC/ESEF evidence.
+              </p>
+              <div class="launcher-footer">
+                <span class="launcher-meta">Real SEC/ESEF 8-period metrics</span>
+                <span class="launcher-cta">Launch Research Run &rarr;</span>
+              </div>
+            </button>
+
+            <button type="button" class="glass-card launcher-card" data-nav="harness">
+              <div class="launcher-top">
+                <span class="card-badge badge-cobalt">02 &middot; Swarm Studio</span>
+                <span class="mono launcher-route">#harness</span>
+              </div>
+              <h3>Multi-Agent Harness &amp; Benchmarks</h3>
+              <p>
+                Compose issuer cohorts, lock point-in-time <code>as_of</code> cutoffs, preview live parallel fan-out
+                topology, and compare Single-Agent vs. Multi-Agent evaluation benchmarks.
+              </p>
+              <div class="launcher-footer">
+                <span class="launcher-meta">Parallel Send fan-out + evals</span>
+                <span class="launcher-cta">Open Multi-Agent Harness &rarr;</span>
+              </div>
+            </button>
+
+            <button type="button" class="glass-card launcher-card" data-nav="rag">
+              <div class="launcher-top">
+                <span class="card-badge badge-cobalt">03 &middot; 3-Agent BM25</span>
+                <span class="mono launcher-route">#rag</span>
+              </div>
+              <h3>Document RAG Workspace</h3>
+              <p>
+                Ingest custom credit memos or indentures alongside 3 preloaded <code>[SYNTHETIC SAMPLE]</code> notes,
+                run BM25 chunk retrieval, and inspect risk-extracted, chunk-cited (<code>chk_*</code>) answers.
+              </p>
+              <div class="launcher-footer">
+                <span class="launcher-meta">Retriever + Extractor + Synthesizer</span>
+                <span class="launcher-cta">Open Document RAG &rarr;</span>
+              </div>
+            </button>
+
+            <button type="button" class="glass-card launcher-card" data-nav="portfolio">
+              <div class="launcher-top">
+                <span class="card-badge badge-amber">04 &middot; Deterministic Math</span>
+                <span class="mono launcher-route">#portfolio</span>
+              </div>
+              <h3>Portfolio Stress Engine</h3>
+              <p>
+                Apply parallel rate and credit spread shocks or per-issuer overrides to the labelled 12-bond
+                <code>[SYNTHETIC PORTFOLIO]</code> book with exact modified duration, DV01, and separate USD/EUR P&amp;L.
+              </p>
+              <div class="launcher-footer">
+                <span class="launcher-meta">Full-revaluation bond shocks</span>
+                <span class="launcher-cta">Try Portfolio Stress &rarr;</span>
+              </div>
+            </button>
+
+            <button type="button" class="glass-card launcher-card" data-nav="approvals">
+              <div class="launcher-top">
+                <span class="card-badge badge-amber">05 &middot; SHA-256 Gate</span>
+                <span class="mono launcher-route">#approvals</span>
+              </div>
+              <h3>Human Approval Queue</h3>
+              <p>
+                Review verified memos paused in <code>WAITING_APPROVAL</code>, inspect the exact
+                <code>rev_&lt;sha256&gt;</code> revision digest, and test fail-closed <code>409 Conflict</code> stale-hash
+                protection.
+              </p>
+              <div class="launcher-footer">
+                <span class="launcher-meta">Exact-revision sign-off gate</span>
+                <span class="launcher-cta">Open Approval Queue &rarr;</span>
+              </div>
+            </button>
+
+            <button type="button" class="glass-card launcher-card" data-nav="issuers">
+              <div class="launcher-top">
+                <span class="card-badge badge-emerald">06 &middot; Coverage &amp; Filings</span>
+                <span class="mono launcher-route">#issuers</span>
+              </div>
+              <h3>Explore Issuers &amp; SEC Discovery</h3>
+              <p>
+                Inspect accounting standards (US-GAAP vs. IFRS), 8/8 period completeness across the tracked credit universe,
+                and search SEC EDGAR metadata with point-in-time ratio drill-downs.
+              </p>
+              <div class="launcher-footer">
+                <span class="launcher-meta">UPS, VOD, CMCSA + universe</span>
+                <span class="launcher-cta">Explore Issuers &rarr;</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 3: AEGIS IN 60 SECONDS -->
+        <section id="aegis-in-60s" class="section" data-nebula-stage="2">
+          <div class="section-head">
+            <div class="eyebrow">02 / Aegis in 60 Seconds</div>
+            <h2>Why standard chatbots break on financial filings, and how Aegis fixes it</h2>
+            <p class="section-sub">
+              Corporate credit analysts read audited 10-K, 10-Q, and 20-F filings to judge whether a borrower can repay
+              its debt. Asking a single chatbot to read filings and calculate ratios in one pass fails institutional
+              audit standards.
+            </p>
+          </div>
+
+          <div class="compare-grid">
+            <article class="glass-card compare-card compare-problem">
+              <div class="card-badge badge-danger">The Problem &middot; Standard Chatbots</div>
+              <h3>Free-text LLMs guess numbers and blur timelines</h3>
+              <ul class="compare-list">
+                <li>
+                  <strong>Approximated arithmetic:</strong> Language models predict digits as tokens instead of running
+                  exact financial formulas, causing subtle rounding drift and invented ratios.
+                </li>
+                <li>
+                  <strong>Look-ahead contamination:</strong> Without a hard filing acceptance cutoff, models blend
+                  numbers from different reporting dates into a single comparison.
+                </li>
+                <li>
+                  <strong>Accounting blind spots:</strong> US-GAAP (UPS, Comcast) and IFRS (Vodafone) treat leases and
+                  interest differently; chatbots merge them without flagging comparability caveats.
+                </li>
+                <li>
+                  <strong>Zero audit trail:</strong> When a portfolio manager asks where a leverage figure came from, a
+                  plain chatbot cannot point to the exact XBRL tag, accession number, and formula.
+                </li>
+              </ul>
+            </article>
+
+            <article class="glass-card compare-card compare-solution">
+              <div class="card-badge badge-emerald">The Solution &middot; Aegis Multi-Agent Kernel</div>
+              <h3>Orchestrated Gemini analysts backed by Python <code>Decimal</code> math</h3>
+              <ul class="compare-list">
+                <li>
+                  <strong>Deterministic calculation kernel:</strong> Pure Python <code>Decimal</code> computes every
+                  metric from raw filings filtered strictly at <code>accepted_at &lt;= as_of</code>, stamping each output
+                  with a SHA-256 <code>calculation_id</code>.
+                </li>
+                <li>
+                  <strong>Isolated parallel specialists:</strong> LangGraph fans out one Gemini analyst per issuer with
+                  policy-gated read tools scoped to that issuer (<code>extra="forbid"</code>, max 4 calls/turn).
+                </li>
+                <li>
+                  <strong>9-check independent verifier:</strong> Before any draft reaches a reviewer, pure Python
+                  recomputes every cited calculation, checks every prose number, and enforces US-GAAP vs. IFRS disclosures.
+                </li>
+                <li>
+                  <strong>Fail-closed human sign-off:</strong> Verified memos pause in <code>WAITING_APPROVAL</code>
+                  bound to an exact <code>rev_&lt;sha256&gt;</code> hash; approving a stale revision returns HTTP
+                  <code>409 Conflict</code>.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 4: INTERACTIVE 5-STAGE ORCHESTRATION EXPLORER -->
+        <section id="how-it-works" class="section" data-nebula-stage="3">
+          <div class="section-head">
+            <div class="eyebrow">03 / Interactive Architecture Explorer</div>
+            <h2>Five stages from raw filing to signed credit memo</h2>
+            <p class="section-sub">
+              Select any stage below to inspect the plain-English workflow, a concrete grounded example, and the
+              architectural blueprint. Switching stages also morphs the 3D point-cloud nebula behind the page. Every
+              diagram is explicitly labelled <code>ILLUSTRATIVE EXAMPLE</code>.
+            </p>
+          </div>
+
+          <div class="stage-pills" role="tablist" aria-label="Architecture stages" id="arch-tabs">
+            <button class="pill-tab" role="tab" aria-selected="true" data-step="0">
+              <span class="pill-num">01</span> Official Filings
+            </button>
+            <button class="pill-tab" role="tab" aria-selected="false" data-step="1">
+              <span class="pill-num">02</span> Parallel Analysts
+            </button>
+            <button class="pill-tab" role="tab" aria-selected="false" data-step="2">
+              <span class="pill-num">03</span> 9-Check Verifier
+            </button>
+            <button class="pill-tab" role="tab" aria-selected="false" data-step="3">
+              <span class="pill-num">04</span> RAG &amp; Portfolio
+            </button>
+            <button class="pill-tab" role="tab" aria-selected="false" data-step="4">
+              <span class="pill-num">05</span> Human Sign-Off
             </button>
           </div>
 
-          <h1 class="hero-title">
-            One question. <em class="hero-accent">Parallel</em> AI analysts. Zero invented math.
-          </h1>
-
-          <p class="hero-lede">
-            Aegis turns official SEC EDGAR and ESEF filings into auditable corporate credit memos by splitting the job
-            in two: orchestrated Gemini specialist analysts write the research in parallel while deterministic Python
-            <code>Decimal</code> code computes every ratio. Before anything can be published, a 9-check verifier audits
-            every claim against raw filings and a human signs off on the exact SHA-256 revision hash.
-          </p>
-
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#how-it-works">Explore Architecture</a>
-            <a class="btn btn-secondary" href="#workspaces">Platform Tour</a>
-            <a class="btn btn-secondary" href="#quickstart">Run Locally</a>
+          <div class="arch-grid">
+            <div class="glass-card arch-copy-card" id="arch-copy"></div>
+            <div class="glass-card arch-svg-card" id="arch-svg"></div>
           </div>
 
-          <!-- LIVE ORCHESTRATION TOPOLOGY CARD -->
-          <div class="glass-card topology-card" aria-label="Live orchestration topology preview">
-            <div class="topology-head">
-              <div class="topology-title-group">
-                <span class="eyebrow-inline">Live Orchestration Topology</span>
-                <span class="topology-badge">LangGraph 5-Stage State Machine &middot; Resumable SSE</span>
-              </div>
-              <span class="topology-formation" id="nebula-formation-label">
-                Nebula: 01 Stratified Filing Lattice
-              </span>
+          <div class="glass-card failover-banner">
+            <div class="failover-head">
+              <span class="card-badge badge-cobalt">Gemini Harness &middot; Disclosed Failover &amp; 30s Circuit Breaker</span>
+              <span class="mono failover-flag">AEGIS_MODEL_FAILOVER=off | disclosed</span>
             </div>
-
-            <div class="topology-flow">
-              <div class="topo-node topo-planner">
-                <div class="topo-kicker">01 &middot; Entry</div>
-                <div class="topo-name">Planner</div>
-                <div class="topo-meta">Decomposes peer query &amp; locks <code>as_of</code></div>
-              </div>
-
-              <div class="topo-arrow" aria-hidden="true">
-                <span>&rarr;</span>
-              </div>
-
-              <div class="topo-lanes" aria-label="Parallel issuer analyst lanes">
-                <div class="topo-lanes-label">02 &middot; Parallel Fan-Out (<code>Send</code>)</div>
-                <div class="topo-lanes-grid">
-                  <div class="topo-lane">
-                    <span class="lane-dot emerald" aria-hidden="true"></span>
-                    <span class="lane-ticker">UPS</span>
-                    <span class="lane-std">US-GAAP</span>
-                  </div>
-                  <div class="topo-lane">
-                    <span class="lane-dot cobalt" aria-hidden="true"></span>
-                    <span class="lane-ticker">VOD</span>
-                    <span class="lane-std">IFRS</span>
-                  </div>
-                  <div class="topo-lane">
-                    <span class="lane-dot amber" aria-hidden="true"></span>
-                    <span class="lane-ticker">CMCSA</span>
-                    <span class="lane-std">US-GAAP</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="topo-arrow" aria-hidden="true">
-                <span>&rarr;</span>
-              </div>
-
-              <div class="topo-node topo-verifier">
-                <div class="topo-kicker">03 &middot; Audit</div>
-                <div class="topo-name">9-Check Python Verifier</div>
-                <div class="topo-meta">Recomputes <code>Decimal</code> &amp; checks cutoffs</div>
-              </div>
-
-              <div class="topo-arrow" aria-hidden="true">
-                <span>&rarr;</span>
-              </div>
-
-              <div class="topo-node topo-gate">
-                <div class="topo-kicker">04 &middot; Release</div>
-                <div class="topo-name">Human Sign-Off</div>
-                <div class="topo-meta">Exact <code>rev_&lt;sha256&gt;</code> &middot; 409 on stale</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4-CELL KPI STRIP -->
-          <div class="kpi-strip" aria-label="Key engineering metrics">
-            <div class="kpi-cell">
-              <div class="kpi-val emerald">8</div>
-              <div class="kpi-label">Covered Companies</div>
-              <div class="kpi-sub">3 complete 8/8 &middot; 2 partial &middot; 3 planned</div>
-            </div>
-            <div class="kpi-cell">
-              <div class="kpi-val">305</div>
-              <div class="kpi-label">Unit Tests</div>
-              <div class="kpi-sub">364 total pytest with PostgreSQL</div>
-            </div>
-            <div class="kpi-cell">
-              <div class="kpi-val cobalt">10/10</div>
-              <div class="kpi-label">Playwright E2E</div>
-              <div class="kpi-sub">Full-stack live browser suite</div>
-            </div>
-            <div class="kpi-cell">
-              <div class="kpi-val amber">9</div>
-              <div class="kpi-label">Verifier Checks</div>
-              <div class="kpi-sub">Deterministic Python + &le; 2 repairs</div>
-            </div>
-          </div>
-
-          <!-- UPFRONT DATA & INTEGRITY NOTE -->
-          <div class="integrity-note" role="note" aria-label="Data and integrity disclosure">
-            <div class="integrity-tag">Data &amp; Integrity Note</div>
             <p>
-              Core credit metrics for <code>UPS</code>, <code>VOD</code>, and <code>CMCSA</code> are computed from real
-              <strong>SEC EDGAR</strong> and <strong>ESEF XBRL</strong> filings. The <code>/portfolio</code> engine
-              operates on an explicitly labelled 12-bond <code>[SYNTHETIC PORTFOLIO]</code> book, <code>/rag</code>
-              preloads 3 <code>[SYNTHETIC SAMPLE]</code> notes in memory, and <code>/harness</code> paired benchmarks
-              are flagged <code>PLACEHOLDER SIMULATION</code> until live paired graph runs are wired.
+              By default, <code>AEGIS_MODEL_FAILOVER=off</code> fails closed so models are never swapped silently.
+              Setting <code>AEGIS_MODEL_FAILOVER=disclosed</code> enables opt-in fallback across
+              <code>AEGIS_GEMINI_FALLBACK_MODELS</code> on transient HTTP <code>429</code>/<code>503</code> errors with a
+              <strong>30-second per-model cooldown circuit breaker</strong>. Every span and SSE event discloses the exact
+              answering model, while canonical SHA-256 request recording in <code>demo-flash-lite.json</code> enables
+              offline deterministic replay.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- SECTION 2: AEGIS IN 60 SECONDS -->
-      <section id="overview" class="section" data-nebula-stage="0">
-        <div class="section-head">
-          <div class="eyebrow">01 / Aegis in 60 Seconds</div>
-          <h2>Why standard chatbots break on financial filings, and how Aegis fixes it</h2>
-          <p class="section-sub">
-            Corporate credit analysts read audited 10-K, 10-Q, and 20-F filings to judge whether a borrower can repay
-            its debt. Asking a single chatbot to read filings and calculate ratios in one pass fails institutional
-            audit standards.
-          </p>
-        </div>
-
-        <div class="compare-grid">
-          <article class="glass-card compare-card compare-problem">
-            <div class="card-badge badge-danger">The Problem &middot; Standard Chatbots</div>
-            <h3>Free-text LLMs guess numbers and blur timelines</h3>
-            <ul class="compare-list">
-              <li>
-                <strong>Approximated arithmetic:</strong> Language models predict digits as tokens instead of running
-                exact financial formulas, causing subtle rounding drift and invented ratios.
-              </li>
-              <li>
-                <strong>Look-ahead contamination:</strong> Without a hard filing acceptance cutoff, models blend
-                numbers from different reporting dates into a single comparison.
-              </li>
-              <li>
-                <strong>Accounting blind spots:</strong> US-GAAP (UPS, Comcast) and IFRS (Vodafone) treat leases and
-                interest differently; chatbots merge them without flagging comparability caveats.
-              </li>
-              <li>
-                <strong>Zero audit trail:</strong> When a portfolio manager asks where a leverage figure came from, a
-                plain chatbot cannot point to the exact XBRL tag, accession number, and formula.
-              </li>
-            </ul>
-          </article>
-
-          <article class="glass-card compare-card compare-solution">
-            <div class="card-badge badge-emerald">The Solution &middot; Aegis Multi-Agent Kernel</div>
-            <h3>Orchestrated Gemini analysts backed by Python <code>Decimal</code> math</h3>
-            <ul class="compare-list">
-              <li>
-                <strong>Deterministic calculation kernel:</strong> Pure Python <code>Decimal</code> computes every
-                metric from raw filings filtered strictly at <code>accepted_at &lt;= as_of</code>, stamping each output
-                with a SHA-256 <code>calculation_id</code>.
-              </li>
-              <li>
-                <strong>Isolated parallel specialists:</strong> LangGraph fans out one Gemini analyst per issuer with
-                policy-gated read tools scoped to that issuer (<code>extra="forbid"</code>, max 4 calls/turn).
-              </li>
-              <li>
-                <strong>9-check independent verifier:</strong> Before any draft reaches a reviewer, pure Python
-                recomputes every cited calculation, checks every prose number, and enforces US-GAAP vs. IFRS disclosures.
-              </li>
-              <li>
-                <strong>Fail-closed human sign-off:</strong> Verified memos pause in <code>WAITING_APPROVAL</code>
-                bound to an exact <code>rev_&lt;sha256&gt;</code> hash; approving a stale revision returns HTTP
-                <code>409 Conflict</code>.
-              </li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- SECTION 3: INTERACTIVE 5-STAGE ORCHESTRATION EXPLORER -->
-      <section id="how-it-works" class="section" data-nebula-stage="1">
-        <div class="section-head">
-          <div class="eyebrow">02 / Interactive Architecture Explorer</div>
-          <h2>Five stages from raw filing to signed credit memo</h2>
-          <p class="section-sub">
-            Select any stage below to inspect the plain-English workflow, a concrete grounded example, and the
-            architectural blueprint. Switching stages also morphs the 3D point-cloud nebula behind the page. Every
-            diagram is explicitly labelled <code>ILLUSTRATIVE EXAMPLE</code>.
-          </p>
-        </div>
-
-        <div class="stage-pills" role="tablist" aria-label="Architecture stages" id="arch-tabs">
-          <button class="pill-tab" role="tab" aria-selected="true" data-step="0">
-            <span class="pill-num">01</span> Official Filings
-          </button>
-          <button class="pill-tab" role="tab" aria-selected="false" data-step="1">
-            <span class="pill-num">02</span> Parallel Analysts
-          </button>
-          <button class="pill-tab" role="tab" aria-selected="false" data-step="2">
-            <span class="pill-num">03</span> 9-Check Verifier
-          </button>
-          <button class="pill-tab" role="tab" aria-selected="false" data-step="3">
-            <span class="pill-num">04</span> RAG &amp; Portfolio
-          </button>
-          <button class="pill-tab" role="tab" aria-selected="false" data-step="4">
-            <span class="pill-num">05</span> Human Sign-Off
-          </button>
-        </div>
-
-        <div class="arch-grid">
-          <div class="glass-card arch-copy-card" id="arch-copy"></div>
-          <div class="glass-card arch-svg-card" id="arch-svg"></div>
-        </div>
-
-        <div class="glass-card failover-banner">
-          <div class="failover-head">
-            <span class="card-badge badge-cobalt">Gemini Harness &middot; Disclosed Failover &amp; 30s Circuit Breaker</span>
-            <span class="mono failover-flag">AEGIS_MODEL_FAILOVER=off | disclosed</span>
+        <!-- SECTION 5: HONEST v0.1.0 STATUS & SCOPE -->
+        <section id="status" class="section section-last" data-nebula-stage="4">
+          <div class="section-head">
+            <div class="eyebrow">04 / Honest Engineering Scope &amp; Data Integrity</div>
+            <h2>What is verified in v0.1.0, and what is not built yet</h2>
+            <p class="section-sub">
+              Backed by <strong>305 Python unit tests</strong>, <strong>59 PostgreSQL integration tests</strong>
+              (<strong>364 total pytest cases</strong>), and <strong>10/10 Playwright E2E browser tests</strong>. Every
+              synthetic dataset and simulation boundary is disclosed openly.
+            </p>
           </div>
-          <p>
-            By default, <code>AEGIS_MODEL_FAILOVER=off</code> fails closed so models are never swapped silently.
-            Setting <code>AEGIS_MODEL_FAILOVER=disclosed</code> enables opt-in fallback across
-            <code>AEGIS_GEMINI_FALLBACK_MODELS</code> on transient HTTP <code>429</code>/<code>503</code> errors with a
-            <strong>30-second per-model cooldown circuit breaker</strong>. Every span and SSE event discloses the exact
-            answering model, while canonical SHA-256 request recording in <code>demo-flash-lite.json</code> enables
-            offline deterministic replay.
-          </p>
-        </div>
-      </section>
 
-      <!-- SECTION 4: INTERACTIVE PLATFORM TOUR -->
-      <section id="workspaces" class="section" data-nebula-stage="2">
-        <div class="section-head">
-          <div class="eyebrow">03 / Platform Tour</div>
-          <h2>Inside the Aegis workbench</h2>
-          <p class="section-sub">
-            Real captures from the local Next.js 16 + FastAPI workbench. Inspect live LangGraph DAGs, parallel batch
-            swarms, deterministic bond stress testing, custom document RAG, and live SEC EDGAR discovery. Press
-            <code>Cmd+Shift+D</code> inside the app for raw SSE and hash telemetry.
-          </p>
-        </div>
+          <div class="status-grid">
+            <article class="glass-card status-card">
+              <div class="card-badge badge-emerald">Working &amp; Verified in v0.1.0</div>
+              <ul class="status-list">
+                <li>
+                  <strong>SEC / ESEF Credit Kernel:</strong> Complete 8/8 period point-in-time metrics for
+                  <code>UPS</code>, <code>VOD</code>, and <code>CMCSA</code> in Python <code>Decimal</code> with
+                  verbatim filing evidence drill-down.
+                </li>
+                <li>
+                  <strong>Durable Multi-Agent Runtime:</strong> LangGraph parallel analyst fan-out via <code>Send</code>,
+                  <code>PostgresSaver</code> checkpoints, leased worker with fencing, and resumable SSE
+                  (<code>Last-Event-ID</code>).
+                </li>
+                <li>
+                  <strong>9-Check Verifier &amp; Bounded Repair:</strong> Independent Python recomputation at
+                  <code>as_of</code>, cutoff and attribution checks, US-GAAP vs. IFRS comparability disclosures, and up
+                  to 2 bounded repair cycles.
+                </li>
+                <li>
+                  <strong>Gemini Harness &amp; 30s Circuit Breaker:</strong> Per-model RPM pacing, opt-in disclosed
+                  <code>429</code>/<code>503</code> failover with a 30-second cooldown, and canonical SHA-256 fixture
+                  replay in <code>demo-flash-lite.json</code>.
+                </li>
+                <li>
+                  <strong>Exact-Revision Approval Gate:</strong> <code>POST /v1/runs/{id}/approvals</code> requires
+                  <code>Idempotency-Key</code> and exact <code>rev_&lt;sha256&gt;</code>; stale hashes fail closed with
+                  HTTP <code>409 Conflict</code>.
+                </li>
+                <li>
+                  <strong>Portfolio Stress &amp; Document RAG:</strong> Exact <code>Decimal</code> DV01, duration, and
+                  full-revaluation shock P&amp;L (USD and EUR kept separate) plus 3-agent chunk-cited RAG with honest
+                  fallback labels.
+                </li>
+              </ul>
+            </article>
 
-        <div class="stage-pills" role="tablist" aria-label="Workbench screenshots" id="tour-tabs">
-          <button
-            class="pill-tab"
-            role="tab"
-            aria-selected="true"
-            data-img="assets/aegis-overview.png"
-            data-title="Overview Workspace"
-            data-desc="Editorial command overview featuring the 5-chapter interactive 3D point-cloud nebula, live orchestration topology strip, and custom theme-aware architecture blueprints."
-          >
-            Overview
-          </button>
-          <button
-            class="pill-tab"
-            role="tab"
-            aria-selected="false"
-            data-img="assets/aegis-live-run.png"
-            data-title="Live LangGraph DAG &amp; PM Peer Matrix"
-            data-desc="Pan-and-zoom LangGraph execution graph streaming over resumable SSE, paired with a node telemetry inspector, claim provenance drill-down, and side-by-side peer matrix."
-          >
-            Live Run DAG
-          </button>
-          <button
-            class="pill-tab"
-            role="tab"
-            aria-selected="false"
-            data-img="assets/aegis-harness.png"
-            data-title="Swarm Harness Studio"
-            data-desc="Split-pane multi-agent launcher for composing issuer cohorts, setting point-in-time as_of cutoffs, previewing live SVG fan-out topology, and monitoring batch runs."
-          >
-            Harness Studio
-          </button>
-          <button
-            class="pill-tab"
-            role="tab"
-            aria-selected="false"
-            data-img="assets/aegis-benchmarks.png"
-            data-title="Single-Agent vs. Multi-Agent Benchmarks"
-            data-desc="Paired evaluation harness comparing single-agent and multi-agent accuracy, verifier pass rates, and latency. Explicitly flagged PLACEHOLDER SIMULATION until live paired runs are wired."
-          >
-            Benchmarks
-          </button>
-          <button
-            class="pill-tab"
-            role="tab"
-            aria-selected="false"
-            data-img="assets/aegis-portfolio.png"
-            data-title="Deterministic Portfolio Stress Engine"
-            data-desc="Exact Python Decimal modified duration, DV01, and full-revaluation P&amp;L under parallel rate and spread shocks on a labelled 12-bond [SYNTHETIC PORTFOLIO] book (USD and EUR kept separate)."
-          >
-            Portfolio Stress
-          </button>
-          <button
-            class="pill-tab"
-            role="tab"
-            aria-selected="false"
-            data-img="assets/aegis-rag.png"
-            data-title="3-Agent Custom Document RAG"
-            data-desc="Upload credit memos or indentures (preloaded with 3 [SYNTHETIC SAMPLE] notes in memory) for BM25 retrieval, risk extraction, and chunk-cited (chk_*) grounded synthesis."
-          >
-            Document RAG
-          </button>
-          <button
-            class="pill-tab"
-            role="tab"
-            aria-selected="false"
-            data-img="assets/aegis-discovery.png"
-            data-title="Live SEC EDGAR Issuer Discovery"
-            data-desc="Search the public SEC EDGAR company_tickers.json directory by ticker, company name, or CIK and run an on-demand submissions and companyfacts preview."
-          >
-            SEC Discovery
-          </button>
-        </div>
+            <article class="glass-card status-card">
+              <div class="card-badge badge-amber">Known Limitations &amp; Roadmap</div>
+              <ul class="status-list">
+                <li>
+                  <strong>Issuer XBRL Mapping Gaps:</strong> <code>VZ</code> and <code>FDX</code> are ingested but yield
+                  0/8 complete periods pending XBRL tag mappings; <code>ATT</code>, <code>DHL</code>, and
+                  <code>DTE</code> filings are not yet ingested.
+                </li>
+                <li>
+                  <strong>Placeholder Benchmarks:</strong> Paired Single-Agent vs. Multi-Agent benchmarks on
+                  <code>Harness</code> are explicitly flagged <code>PLACEHOLDER SIMULATION</code>
+                  (<code>simulated=true</code>) until live paired graph runs are wired.
+                </li>
+                <li>
+                  <strong>Synthetic Portfolio &amp; In-Memory RAG:</strong> <code>Portfolio</code> uses a labelled
+                  12-bond <code>[SYNTHETIC PORTFOLIO]</code> book and <code>Document RAG</code> preloads 3
+                  <code>[SYNTHETIC SAMPLE]</code> notes in memory (<code>pgvector</code> persistence is planned).
+                </li>
+                <li>
+                  <strong>SEC Discovery Preview Only:</strong> Live SEC EDGAR lookup on <code>Issuers</code> returns
+                  <code>status="previewed"</code> without persisting newly discovered issuers to PostgreSQL yet.
+                </li>
+                <li>
+                  <strong>Auth, Cost &amp; Process Locks:</strong> Single-reviewer local mode (<code>reviewer="owner"</code>,
+                  no RBAC/SSO); model prices in <code>configs/models.yaml</code> remain <code>null</code>
+                  (<code>cost unknown</code>); RPM pacing locks are process-local.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </div>
 
-        <div class="glass-card tour-frame">
-          <div class="browser-bar" aria-hidden="true">
-            <div class="browser-dots">
-              <span></span><span></span><span></span>
+      <!-- ================================================================ -->
+      <!-- VIEW 2: LIVE INTERACTIVE BROWSER WORKBENCH                       -->
+      <!-- ================================================================ -->
+      <div id="workbench-view" class="workbench-view" hidden>
+        <div class="wb-status-bar">
+          <div class="wb-status-inner">
+            <div class="wb-status-left">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="mono wb-status-text">LIVE BROWSER WORKBENCH &middot; REAL SEC/ESEF SNAPSHOT</span>
             </div>
-            <div class="browser-url mono" id="tour-url">localhost:3000 &middot; Overview Workspace</div>
-            <div class="browser-res mono">1440 &times; 900</div>
+            <div class="wb-status-right">
+              <button type="button" class="wb-status-btn" data-open-local-modal>
+                Connect local Gemini/Postgres
+              </button>
+              <a href="#overview" data-nav="overview" class="wb-status-link">
+                &larr; Overview
+              </a>
+            </div>
           </div>
-          <div class="tour-image-wrap">
-            <img id="tour-img" src="./assets/aegis-overview.png" alt="Aegis Overview Workspace Screenshot" />
+        </div>
+
+        <div id="workbench-mount" class="wb-mount" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Aegis v0.1.0 &middot; MIT License &middot; Independent public-data portfolio project.</span>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-open-local-modal>
+            Local Setup &amp; API Reference
+          </button>
+          <span class="footer-sep" aria-hidden="true">&middot;</span>
+          <span>Not affiliated with any employer. No investment advice.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- OPTIONAL RUN LOCALLY & API REFERENCE MODAL -->
+    <div id="local-setup-modal" class="wb-modal-backdrop" hidden>
+      <div
+        class="wb-modal local-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="local-modal-title"
+      >
+        <div class="wb-modal-header">
+          <div>
+            <div class="eyebrow" style="margin-bottom: 4px">Optional Self-Host &amp; Backend Surface</div>
+            <h2 id="local-modal-title" class="local-modal-title">Run Aegis Locally &amp; API Reference</h2>
           </div>
-          <div class="tour-caption">
-            <div class="tour-caption-title" id="tour-title">Overview Workspace</div>
-            <p class="tour-caption-desc" id="tour-desc">
-              Editorial command overview featuring the 5-chapter interactive 3D point-cloud nebula, live orchestration
-              topology strip, and custom theme-aware architecture blueprints.
+          <button type="button" id="close-local-modal" class="wb-modal-close" aria-label="Close modal">
+            &times;
+          </button>
+        </div>
+
+        <div class="local-modal-tabs" role="tablist" aria-label="Local setup sections" id="local-modal-tabs">
+          <button type="button" class="pill-tab" role="tab" aria-selected="true" data-modal-tab="setup">
+            60-Second Local Setup
+          </button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" data-modal-tab="api">
+            REST &amp; SSE API Reference (18)
+          </button>
+        </div>
+
+        <div class="wb-modal-body">
+          <!-- TAB 1: LOCAL SETUP -->
+          <div id="local-tab-setup">
+            <p class="local-modal-desc">
+              You never need to install anything to explore the live browser workbench. If you want live Gemini
+              generation and PostgreSQL 18 durability on your own machine, boot the full FastAPI + Next.js stack in
+              60 seconds. Default <code>AEGIS_MODE=fixture</code> replays <code>demo-flash-lite.json</code> with zero
+              API keys.
             </p>
-          </div>
-        </div>
-      </section>
 
-      <!-- SECTION 5: HONEST v0.1.0 STATUS & SCOPE -->
-      <section id="status" class="section" data-nebula-stage="3">
-        <div class="section-head">
-          <div class="eyebrow">04 / Honest Engineering Scope</div>
-          <h2>What is verified in v0.1.0, and what is not built yet</h2>
-          <p class="section-sub">
-            Backed by <strong>305 Python unit tests</strong>, <strong>59 PostgreSQL integration tests</strong>
-            (<strong>364 total pytest cases</strong>), and <strong>10/10 Playwright E2E browser tests</strong>. Every
-            synthetic dataset and simulation boundary is disclosed openly.
-          </p>
-        </div>
-
-        <div class="status-grid">
-          <article class="glass-card status-card">
-            <div class="card-badge badge-emerald">Working &amp; Verified in v0.1.0</div>
-            <ul class="status-list">
-              <li>
-                <strong>SEC / ESEF Credit Kernel:</strong> Complete 8/8 period point-in-time metrics for
-                <code>UPS</code>, <code>VOD</code>, and <code>CMCSA</code> in Python <code>Decimal</code> with
-                verbatim filing evidence drill-down.
-              </li>
-              <li>
-                <strong>Durable Multi-Agent Runtime:</strong> LangGraph parallel analyst fan-out via <code>Send</code>,
-                <code>PostgresSaver</code> checkpoints, leased worker with fencing, and resumable SSE
-                (<code>Last-Event-ID</code>).
-              </li>
-              <li>
-                <strong>9-Check Verifier &amp; Bounded Repair:</strong> Independent Python recomputation at
-                <code>as_of</code>, cutoff and attribution checks, US-GAAP vs. IFRS comparability disclosures, and up
-                to 2 bounded repair cycles.
-              </li>
-              <li>
-                <strong>Gemini Harness &amp; 30s Circuit Breaker:</strong> Per-model RPM pacing, opt-in disclosed
-                <code>429</code>/<code>503</code> failover with a 30-second cooldown, and canonical SHA-256 fixture
-                replay in <code>demo-flash-lite.json</code>.
-              </li>
-              <li>
-                <strong>Exact-Revision Approval Gate:</strong> <code>POST /v1/runs/{id}/approvals</code> requires
-                <code>Idempotency-Key</code> and exact <code>rev_&lt;sha256&gt;</code>; stale hashes fail closed with
-                HTTP <code>409 Conflict</code>.
-              </li>
-              <li>
-                <strong>Portfolio Stress &amp; Document RAG:</strong> Exact <code>Decimal</code> DV01, duration, and
-                full-revaluation shock P&amp;L (USD and EUR kept separate) plus 3-agent chunk-cited RAG with honest
-                fallback labels.
-              </li>
-            </ul>
-          </article>
-
-          <article class="glass-card status-card">
-            <div class="card-badge badge-amber">Known Limitations &amp; Roadmap</div>
-            <ul class="status-list">
-              <li>
-                <strong>Issuer XBRL Mapping Gaps:</strong> <code>VZ</code> and <code>FDX</code> are ingested but yield
-                0/8 complete periods pending XBRL tag mappings; <code>ATT</code>, <code>DHL</code>, and
-                <code>DTE</code> filings are not yet ingested.
-              </li>
-              <li>
-                <strong>Placeholder Benchmarks:</strong> Paired Single-Agent vs. Multi-Agent benchmarks on
-                <code>/harness</code> are explicitly flagged <code>PLACEHOLDER SIMULATION</code>
-                (<code>simulated=true</code>) until live paired graph runs are wired.
-              </li>
-              <li>
-                <strong>Synthetic Portfolio &amp; In-Memory RAG:</strong> <code>/portfolio</code> uses a labelled
-                12-bond <code>[SYNTHETIC PORTFOLIO]</code> book and <code>/rag</code> preloads 3
-                <code>[SYNTHETIC SAMPLE]</code> notes in memory (<code>pgvector</code> persistence is planned).
-              </li>
-              <li>
-                <strong>SEC Discovery Preview Only:</strong> Live SEC EDGAR lookup on <code>/issuers</code> returns
-                <code>status="previewed"</code> without persisting newly discovered issuers to PostgreSQL yet.
-              </li>
-              <li>
-                <strong>Auth, Cost &amp; Process Locks:</strong> Single-reviewer local mode (<code>reviewer="owner"</code>,
-                no RBAC/SSO); model prices in <code>configs/models.yaml</code> remain <code>null</code>
-                (<code>cost unknown</code>); RPM pacing locks are process-local.
-              </li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- SECTION 6: FILTERABLE REST & SSE API REFERENCE -->
-      <section id="api" class="section" data-nebula-stage="4">
-        <div class="section-head">
-          <div class="eyebrow">05 / Backend Surface</div>
-          <h2>Filterable REST &amp; SSE API Reference</h2>
-          <p class="section-sub">
-            FastAPI v1 surface served on <code>127.0.0.1:8000</code> with strict Pydantic schemas, idempotent write
-            routes, and resumable Server-Sent Events.
-          </p>
-        </div>
-
-        <div class="stage-pills" role="tablist" aria-label="API categories" id="api-tabs">
-          <button class="pill-tab" role="tab" aria-selected="true" data-cat="all">All (18)</button>
-          <button class="pill-tab" role="tab" aria-selected="false" data-cat="kernel">Credit Kernel</button>
-          <button class="pill-tab" role="tab" aria-selected="false" data-cat="runs">Multi-Agent Runs</button>
-          <button class="pill-tab" role="tab" aria-selected="false" data-cat="portfolio">Portfolio Stress</button>
-          <button class="pill-tab" role="tab" aria-selected="false" data-cat="rag">Document RAG</button>
-          <button class="pill-tab" role="tab" aria-selected="false" data-cat="evals">Benchmarks &amp; Discovery</button>
-        </div>
-
-        <div class="glass-card table-card">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Method</th>
-                  <th>Endpoint</th>
-                  <th>Domain</th>
-                  <th>Description</th>
-                </tr>
-              </thead>
-              <tbody id="api-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 7: BOOT LOCALLY IN 60 SECONDS -->
-      <section id="quickstart" class="section section-last" data-nebula-stage="4">
-        <div class="section-head">
-          <div class="eyebrow">06 / Quickstart</div>
-          <h2>Boot locally in 60 seconds</h2>
-          <p class="section-sub">
-            Default <code>AEGIS_MODE=fixture</code> replays <code>data/model-fixtures/demo-flash-lite.json</code> with
-            zero API keys. Switch to <code>AEGIS_MODE=live</code> with <code>AEGIS_MODEL_FAILOVER=disclosed</code> for
-            live Gemini runs with 429/503 circuit-breaker failover.
-          </p>
-        </div>
-
-        <div class="glass-card code-card">
-          <div class="code-bar">
-            <span class="mono code-label">zsh &middot; PostgreSQL 18 + Python 3.12 (uv) + Next.js 16 (pnpm)</span>
-            <button type="button" class="copy-btn" data-copy="cmd-setup">Copy commands</button>
-          </div>
-          <pre id="cmd-setup"><code># 1. Bootstrap PostgreSQL 18, Python 3.12 (uv), and Next.js 16 (pnpm)
+            <div class="glass-card code-card">
+              <div class="code-bar">
+                <span class="mono code-label">zsh &middot; PostgreSQL 18 + Python 3.12 (uv) + Next.js 16 (pnpm)</span>
+                <button type="button" class="copy-btn" data-copy="cmd-setup">Copy commands</button>
+              </div>
+              <pre id="cmd-setup"><code># 1. Bootstrap PostgreSQL 18, Python 3.12 (uv), and Next.js 16 (pnpm)
 cp .env.example .env
 docker compose up -d --wait db
 uv sync --frozen &amp;&amp; uv run alembic upgrade head
@@ -586,17 +636,46 @@ AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite AEGIS_MODEL_FAILOVER=di
   uv run uvicorn aegis.api.app:create_app --factory --host 127.0.0.1 --port 8000
 AEGIS_MODE=live AEGIS_GEMINI_MODEL=gemini-3.5-flash-lite AEGIS_MODEL_FAILOVER=disclosed \
   uv run aegis worker</code></pre>
+            </div>
+          </div>
+
+          <!-- TAB 2: FILTERABLE API REFERENCE -->
+          <div id="local-tab-api" hidden>
+            <p class="local-modal-desc">
+              FastAPI v1 surface served on <code>127.0.0.1:8000</code> with strict Pydantic schemas, idempotent write
+              routes, and resumable Server-Sent Events.
+            </p>
+
+            <div class="stage-pills" role="tablist" aria-label="API categories" id="api-tabs">
+              <button type="button" class="pill-tab" role="tab" aria-selected="true" data-cat="all">All (18)</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="kernel">Credit Kernel</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="runs">Multi-Agent Runs</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="portfolio">Portfolio Stress</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="rag">Document RAG</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="evals">Benchmarks &amp; Discovery</button>
+            </div>
+
+            <div class="glass-card table-card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Endpoint</th>
+                      <th>Domain</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody id="api-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <span>Aegis v0.1.0 &middot; MIT License &middot; Independent public-data portfolio project.</span>
-        <span>Not affiliated with any employer. No investment advice.</span>
       </div>
-    </footer>
+    </div>
 
-    <script src="./app.js"></script>
+    <script src="./workbench.js" defer></script>
+    <script src="./app.js" defer></script>
   </body>
 </html>
