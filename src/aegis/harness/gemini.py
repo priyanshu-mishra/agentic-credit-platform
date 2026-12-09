@@ -31,6 +31,7 @@ MODELS_CONFIG = Path(__file__).resolve().parents[3] / "configs" / "models.yaml"
 TIMEOUT_MS = 60_000
 MAX_ATTEMPTS = 3
 BASE_DELAY_S = 1.0
+COOLDOWN_S = 30.0
 logger = logging.getLogger(__name__)
 
 
@@ -106,8 +107,8 @@ def to_config(request: ModelRequest) -> types.GenerateContentConfig:
     )
 
 
-def _is_quota_error(exc: Exception) -> bool:
-    return isinstance(exc, errors.APIError) and exc.code == 429
+def _is_transient_overload(exc: Exception) -> bool:
+    return isinstance(exc, errors.APIError) and exc.code in (429, 503)
 
 
 class GeminiProvider:
@@ -121,6 +122,7 @@ class GeminiProvider:
         fallback_models: tuple[str, ...] = (),
         client: Any | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        now: Callable[[], float] = time.monotonic,
         prices: dict[str, dict[str, Any]] | None = None,
     ) -> None:
         self.model: str | None = model
@@ -131,9 +133,29 @@ class GeminiProvider:
             http_options=types.HttpOptions(timeout=TIMEOUT_MS),
         )
         self._sleep = sleep
+        self._now = now
         self._prices = load_prices() if prices is None else prices
         self._next_slots: dict[str, float] = {}
         self._pace_lock = threading.Lock()
+        self._cooldown_until: dict[str, float] = {}
+        self._cooldown_lock = threading.Lock()
+
+    def _mark_cooldown(self, model_id: str) -> None:
+        with self._cooldown_lock:
+            self._cooldown_until[model_id] = self._now() + COOLDOWN_S
+
+    def _ordered_models(self) -> tuple[str, ...]:
+        now = self._now()
+        with self._cooldown_lock:
+            ready: list[str] = []
+            cooled: list[str] = []
+            for model_id in self._models:
+                until = self._cooldown_until.get(model_id)
+                if until is None or until <= now:
+                    ready.append(model_id)
+                else:
+                    cooled.append(model_id)
+        return tuple((*ready, *cooled))
 
     def _pace(self, model_id: str | None = None) -> None:
         """Space calls to the configured quota so parallel branches don't trip 429s.
@@ -146,7 +168,7 @@ class GeminiProvider:
         if not interval:
             return
         with self._pace_lock:
-            now = time.monotonic()
+            now = self._now()
             slot = max(now, self._next_slots.get(target, 0.0))
             self._next_slots[target] = slot + interval
         if slot > now:
@@ -168,32 +190,36 @@ class GeminiProvider:
 
     def complete(self, request: ModelRequest) -> ModelResponse:
         contents, config = to_contents(request.messages), to_config(request)
-        start = time.monotonic()
+        start = self._now()
         last_exc: Exception | None = None
-        for idx, model_id in enumerate(self._models):
-            has_fallback = idx < len(self._models) - 1
+        models = self._ordered_models()
+        for idx, model_id in enumerate(models):
+            has_fallback = idx < len(models) - 1
             for attempt in range(MAX_ATTEMPTS):
                 self._pace(model_id)
                 try:
                     raw = self._client.models.generate_content(
                         model=model_id, contents=contents, config=config
                     )
-                    return self._parse(raw, int((time.monotonic() - start) * 1000), model_id)
+                    return self._parse(raw, int((self._now() - start) * 1000), model_id)
                 except Exception as exc:
                     last_exc = exc
-                    if _is_quota_error(exc) and has_fallback:
-                        logger.warning(
-                            "gemini failover: %s -> %s (429)",
-                            model_id,
-                            self._models[idx + 1],
-                        )
-                        break  # immediately fail over to the next model with available quota
+                    if _is_transient_overload(exc):
+                        self._mark_cooldown(model_id)
+                        if has_fallback:
+                            logger.warning(
+                                "gemini failover: %s -> %s (%s)",
+                                model_id,
+                                models[idx + 1],
+                                getattr(exc, "code", type(exc).__name__),
+                            )
+                            break  # immediately fail over to the next healthy model
                     if attempt == MAX_ATTEMPTS - 1 or not _retryable(exc):
                         if has_fallback and _retryable(exc):
                             logger.warning(
                                 "gemini failover: %s -> %s (%s)",
                                 model_id,
-                                self._models[idx + 1],
+                                models[idx + 1],
                                 getattr(exc, "code", type(exc).__name__),
                             )
                             break
